@@ -1,0 +1,33 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageBanner from '../../components/PageBanner.astro';
+import { formatAddedDate } from '../../utils/reading';
+import { withBase } from '../../utils/base';
+export async function getStaticPaths() {
+  const entries = await getCollection('reading', ({ data }) => !data.draft && !data.slug?.startsWith('_'));
+  return entries.map((entry) => ({ params: { slug: entry.data.slug ?? entry.id.replace(/\.md$/, '') }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const hasBody = (entry.body?.trim().length ?? 0) > 0;
+---
+<BaseLayout title={entry.data.title} description={entry.data.summary ?? `Reading-list entry: ${entry.data.title}`}>
+  <PageBanner title={entry.data.title}><p><a href={withBase('/reading/')}>Reading list</a> · Added {formatAddedDate(entry.data.addedDate)}</p></PageBanner>
+  <article class="wrap article">
+    {entry.data.authors.length > 0 && <p class="authors">{entry.data.authors.join(', ')}</p>}
+    <dl>
+      {entry.data.year && <><dt>Year</dt><dd>{entry.data.year}</dd></>}
+      {entry.data.venue && <><dt>Publication</dt><dd>{entry.data.venue}</dd></>}
+      {entry.data.contributor && <><dt>Added by</dt><dd>{entry.data.contributor}</dd></>}
+      {entry.data.doi && <><dt>DOI</dt><dd><a href={`https://doi.org/${entry.data.doi}`}>{entry.data.doi}</a></dd></>}
+    </dl>
+    {entry.data.summary && <p class="summary">{entry.data.summary}</p>}
+    <p><a class="btn btn-accent" href={entry.data.url} target="_blank" rel="noopener noreferrer">Open publication ↗</a></p>
+    {entry.data.tags.length > 0 && <p class="tags">{entry.data.tags.map((tag) => <span>{tag}</span>)}</p>}
+    {hasBody && <section><h2>Notes</h2><div class="prose"><Content /></div></section>}
+  </article>
+</BaseLayout>
+<style>
+.article{max-width:52rem;padding-top:2rem;padding-bottom:4rem}.authors{font-size:1.15rem;font-weight:600;color:var(--color-text-muted)}dl{display:grid;grid-template-columns:9rem 1fr;gap:.5rem 1rem;padding:1rem 0;border-block:1px solid var(--color-border)}dt{font-weight:700;color:var(--color-text-muted)}dd{margin:0}.summary{font-size:1.15rem}.tags{display:flex;flex-wrap:wrap;gap:.5rem}.tags span{padding:.2rem .7rem;border-radius:99px;background:var(--color-bg-alt)}
+</style>

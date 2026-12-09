@@ -1,9 +1,9 @@
 {
-  "name": "web-blueprints",
+  "name": "reading-list",
   "type": "module",
   "version": "1.0.0",
   "private": true,
-  "description": "A static-site blueprint: Astro + GitHub Pages, with production deploys and per-pull-request preview sites.",
+  "description": "A collaborative reading list published with GitHub Pages and pull-request reviews.",
   "license": "MIT",
   "engines": {
     "node": ">=22.12.0"

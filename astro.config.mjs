@@ -19,8 +19,8 @@ import remarkBaseLinks from './remark-base-links.mjs';
  * When you copy this blueprint, change the two defaults below to your own
  * repository so `npm run dev` serves the site at the same paths it has live.
  */
-const DEFAULT_SITE_URL = 'https://federatedops.github.io';
-const DEFAULT_BASE_PATH = '/Web-Blueprints';
+const DEFAULT_SITE_URL = 'https://dzackgarza.github.io';
+const DEFAULT_BASE_PATH = '/reading-list';
 
 const site = process.env.SITE_URL || DEFAULT_SITE_URL;
 const base = normalizeBase(process.env.BASE_PATH ?? DEFAULT_BASE_PATH);
@@ -37,11 +37,6 @@ export default defineConfig({
 	site,
 	base,
 	trailingSlash: 'ignore',
-	// Old addresses that moved. A static build writes a small redirect page at
-	// each one. Destinations need the base path, as here.
-	redirects: {
-		'/about-us': `${base === '/' ? '' : base}/about/`,
-	},
 	markdown: {
 		remarkPlugins: [[remarkBaseLinks, base]],
 	},

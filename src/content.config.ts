@@ -46,33 +46,23 @@ const pages = defineCollection({
 	}),
 });
 
-const news = defineCollection({
-	loader: glob({ pattern: '**/*.md', base: './src/content/news' }),
+const reading = defineCollection({
+	loader: glob({ pattern: '**/*.md', base: './src/content/reading' }),
 	schema: z.object({
 		title: z.string(),
-		/** One or two sentences: the card excerpt and the meta description. */
-		description: z.string(),
-		pubDate: z.coerce.date(),
-		updatedDate: z.coerce.date().optional(),
-		/** Defaults to the site's defaultAuthor (src/data/site.ts). */
-		author: z.string().optional(),
-		/** URL slug. Defaults to the file name without its leading date. */
-		slug: z.string().optional(),
-		/** true: left out of every listing, the search index and the build. */
-		draft: z.boolean().default(false),
-		/** Category slugs, e.g. [announcements, guides]. Each one gets a
-		 *  listing page at /news/category/<slug>/. */
-		categories: z.array(z.string()).default([]),
+		authors: z.array(z.string()).default([]),
+		year: z.number().int().optional(),
+		venue: z.string().optional(),
+		url: z.string().url(),
+		doi: z.string().optional(),
+		addedDate: z.coerce.date(),
 		tags: z.array(z.string()).default([]),
-		/** 3:2, ideally 1920×1280 (README.md, "Images"). */
-		featuredImage: z.string().optional(),
-		featuredImageAlt: z.string().default(''),
-		/** A different image for the share card, e.g. a designed 1200×630 graphic. */
-		socialImage: z.string().optional(),
-		/** Which part of the image the 1.91:1 share crop keeps. */
-		socialFocus: z.enum(['top', 'center', 'bottom']).optional(),
-		cta: cta.optional(),
+		contributor: z.string().optional(),
+		summary: z.string().optional(),
+		notes: z.string().optional(),
+		slug: z.string().optional(),
+		draft: z.boolean().default(false),
 	}),
 });
 
-export const collections = { pages, news };
+export const collections = { pages, reading };

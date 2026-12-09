@@ -1,127 +1,41 @@
----
-/**
- * The homepage. Composed explicitly, top to bottom, the way it looks:
- * reusable components, but the order of sections lives right here where
- * it's easy to read and rearrange.
- */
+﻿---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import FeatureRow from '../components/FeatureRow.astro';
-import NewsCard from '../components/NewsCard.astro';
-import CtaBand from '../components/CtaBand.astro';
 import { site } from '../data/site';
+import { getReadingEntries, formatAddedDate, readingSlug } from '../utils/reading';
 import { withBase } from '../utils/base';
-import { getPublishedPosts } from '../utils/news';
-
-const latest = (await getPublishedPosts()).slice(0, 3);
+const entries = await getReadingEntries();
 ---
 
 <BaseLayout title={site.name}>
-	<section class="home-hero">
-		<div class="wrap home-hero-inner">
-			<p class="home-hero-eyebrow">{site.tagline}</p>
-			<h1>Ship a company website the way you ship code.</h1>
-			<p class="home-hero-lede">
-				Content in Markdown, pages built by Astro, hosting on GitHub Pages, and a live preview of every pull request before it merges.
-			</p>
-			<p class="home-hero-actions">
-				<a class="btn btn-accent" href={withBase('/how-it-works/')}>How it works</a>
-				<a class="btn" href="https://github.com/federatedops/Web-Blueprints" target="_blank" rel="noopener">View on GitHub</a>
-			</p>
-		</div>
-	</section>
-
-	<FeatureRow
-		heading="Every pull request gets its own site"
-		paragraphs={[
-			'Open a pull request and a full copy of the site is built and published at its own address, linked from a comment on the PR. Reviewers click through real pages instead of reading diffs.',
-			'Push again and the preview updates. Merge or close the PR and the preview is deleted.',
-		]}
-		image="/media/uploads/2026/11/preview-sites.jpg"
-		imageAlt=""
-		cta={{ label: 'See the CI/CD setup', href: '/how-it-works/' }}
-	/>
-
-	<FeatureRow
-		heading="Editors write Markdown"
-		paragraphs={[
-			'Pages and news posts are plain Markdown files with a few typed fields at the top. A missing or misspelled field fails the build with the file name, so mistakes surface in the pull request, not on the live site.',
-		]}
-		image="/media/uploads/2026/11/markdown-content.jpg"
-		imageAlt=""
-		reverse
-		variant="alt"
-	/>
-
-	<FeatureRow
-		heading="Images sized for you"
-		paragraphs={[
-			'Drop in one large photo. The build makes every size the site needs, in WebP, plus a 1200×630 crop for Facebook, LinkedIn and X share cards.',
-		]}
-		image="/media/uploads/2026/11/image-pipeline.jpg"
-		imageAlt=""
-	/>
-
-	<section class="section section-alt">
-		<div class="wrap">
-			<div class="section-header section-title-row">
-				<h2>Latest news</h2>
-				<span class="heading-line" aria-hidden="true"></span>
-			</div>
-			<div class="card-grid">
-				{latest.map((post) => <NewsCard post={post} />)}
-			</div>
-			<p class="home-more"><a class="btn" href={withBase('/news/')}>All news</a></p>
-		</div>
-	</section>
-
-	<CtaBand title="Start your own site from this blueprint" text="Use it as a GitHub template, change one settings file, and push." button="Get started" href="/how-it-works/" />
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">{site.tagline}</p>
+      <h1>A reading list built together.</h1>
+      <p class="lede">Papers, books, and articles collected by contributors. Every addition is reviewed in a pull request, and the list grows with every merge.</p>
+      <div class="actions">
+        <a class="btn btn-accent" href={withBase('/reading/')}>Browse the list</a>
+        <a class="btn" href="https://github.com/dzackgarza/reading-list/pulls" target="_blank" rel="noopener">Suggest a reading</a>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="section-header section-title-row"><h2>Recently added</h2><span class="heading-line" aria-hidden="true"></span></div>
+      {entries.length ? <div class="entries">
+        {entries.slice(0, 8).map((entry) => <article class="entry">
+          <div class="entry-main"><h3><a href={withBase(`/reading/${readingSlug(entry)}/`)}>{entry.data.title}</a></h3>
+            {entry.data.authors.length > 0 && <p class="authors">{entry.data.authors.join(', ')}</p>}
+            {entry.data.summary && <p>{entry.data.summary}</p>}
+            <p class="meta">{entry.data.year ?? ''}{entry.data.year && entry.data.venue ? ' · ' : ''}{entry.data.venue ?? ''}</p>
+            {entry.data.tags.length > 0 && <ul class="tags">{entry.data.tags.map((tag) => <li>{tag}</li>)}</ul>}
+          </div><time datetime={entry.data.addedDate.toISOString()}>{formatAddedDate(entry.data.addedDate)}</time>
+        </article>)}
+      </div> : <p class="empty">The list is ready for its first contribution.</p>}
+      <p class="more"><a class="btn" href={withBase('/reading/')}>View the full reading list</a></p>
+    </div>
+  </section>
 </BaseLayout>
 
 <style>
-	.home-hero {
-		background:
-			radial-gradient(circle at 82% 18%, rgba(255, 255, 255, 0.07) 0 13rem, transparent 13rem),
-			radial-gradient(circle at 96% 95%, rgba(255, 255, 255, 0.05) 0 20rem, transparent 20rem),
-			linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
-		color: #fff;
-	}
-
-	.home-hero-inner {
-		max-width: var(--max-width);
-		padding-top: clamp(3rem, 8vw, 6rem);
-		padding-bottom: clamp(3rem, 8vw, 6rem);
-	}
-
-	h1 {
-		max-width: 20ch;
-		margin: 0;
-		color: #fff;
-		font-size: clamp(2.25rem, 1.4rem + 3.5vw, 4rem);
-	}
-
-	.home-hero-eyebrow {
-		margin: 0 0 0.75rem;
-		font-weight: 700;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
-		color: var(--color-on-primary-muted);
-	}
-
-	.home-hero-lede {
-		max-width: 40rem;
-		font-size: 1.2rem;
-		color: var(--color-on-primary-muted);
-	}
-
-	.home-hero-actions {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.75rem;
-		margin: 2rem 0 0;
-	}
-
-	.home-more {
-		margin: 2rem 0 0;
-		text-align: center;
-	}
+.hero{background:linear-gradient(135deg,var(--color-primary),var(--color-primary-dark));color:white}.hero .wrap{padding-top:clamp(4rem,9vw,7rem);padding-bottom:clamp(4rem,9vw,7rem)}.hero h1{max-width:18ch;margin:0;color:white;font-size:clamp(2.5rem,6vw,4.5rem);line-height:1.05}.eyebrow{color:var(--color-on-primary-muted);font-weight:700;text-transform:uppercase;letter-spacing:.08em}.lede{max-width:42rem;color:var(--color-on-primary-muted);font-size:1.2rem}.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}.entries{display:grid;gap:1rem}.entry{display:flex;justify-content:space-between;gap:1.5rem;padding:1.4rem 0;border-bottom:1px solid var(--color-border)}.entry h3{margin:0;font-size:1.25rem}.entry p{margin:.4rem 0}.entry time,.meta,.authors{color:var(--color-text-muted);font-size:.9rem}.entry time{white-space:nowrap}.authors{font-weight:600}.tags{display:flex;flex-wrap:wrap;gap:.4rem;padding:0;list-style:none}.tags li{padding:.15rem .6rem;border-radius:99px;background:var(--color-bg-alt);font-size:.8rem}.empty{padding:2rem;background:var(--color-bg-alt);border-radius:var(--radius)}.more{text-align:center;margin-top:2rem}@media(max-width:600px){.entry{flex-direction:column;gap:.3rem}}
 </style>
