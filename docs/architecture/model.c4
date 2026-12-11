@@ -1,0 +1,241 @@
+// Canonical semantic model; native exports are generated with LikeC4 1.61.1.
+specification {
+  element repository
+  element application
+  element library
+  element subsystem
+  element datastore { style { shape cylinder } }
+  element externalProcess
+  element externalService
+  element actor
+  tag owned
+  tag upstream
+  tag external
+  tag generated
+  tag build
+  tag test
+  tag legacy
+}
+
+model {
+  project = repository "Reading list" {
+    #owned
+    description "Builds a static collaborative reading-list website from typed Markdown collections. Astro generates the home page, publication index, individual reading entries and general content pages; repository components own presentation, base-path handling and image choices. Contributions are Git changes, with GitHub Actions publishing production and pull-request preview sites."
+    technology "Astro; TypeScript; Markdown; GitHub Actions"
+    metadata {
+      sourcePaths ["astro.config.mjs", "src/content.config.ts", "src/pages/index.astro"]
+      ownership "Repository-maintained site code delegates content loading, static route generation and image transformation to Astro. News and social-sharing components remain in the tree from the broader site template, but the inspected reading-list routes do not import them. No commit-by-commit authorship claim is made."
+      sourceRevision "4a51fcde69ee7982bc59778823656cd3dbbab418"
+    }
+    link https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/astro.config.mjs "astro.config.mjs"
+    link https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/content.config.ts "src/content.config.ts"
+    link https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/pages/index.astro "src/pages/index.astro"
+    content = subsystem "Typed content and publication selection" {
+      #owned
+      description "Declares pages and reading Markdown collections with schemas for publication metadata, contributor, tags, dates, notes and draft status. Reading helpers remove drafts, sort by addedDate and derive slugs."
+      technology "Astro content loader; Zod"
+      metadata {
+        sourcePaths ["src/content.config.ts", "src/utils/reading.ts"]
+        state "Authored Markdown in src/content/pages and src/content/reading is the durable source of records."
+        ownership "Repository-maintained implementation in inspected tree"
+      }
+      link https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/content.config.ts "src/content.config.ts"
+      link https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/utils/reading.ts "src/utils/reading.ts"
+    }
+    routes = subsystem "Static page composition" {
+      #owned
+      description "Builds home and reading-list summaries, generates one detail route per eligible entry, renders general Markdown pages with optional CTA/feature rows, and supplies the 404 page. Detail routes additionally exclude explicit underscore-prefixed slugs."
+      technology "Astro getStaticPaths; getCollection; render"
+      metadata {
+        sourcePaths ["src/pages/index.astro", "src/pages/reading/[slug].astro", "src/pages/[...slug].astro"]
+        ownership "Repository-maintained implementation in inspected tree"
+      }
+      link https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/pages/index.astro "src/pages/index.astro"
+      link https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/pages/reading/[slug].astro "src/pages/reading/[slug].astro"
+      link https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/pages/[...slug].astro "src/pages/[...slug].astro"
+    }
+    shell = subsystem "Site shell and navigation" {
+      #owned
+      description "Owns the shared HTML head, canonical/OpenGraph metadata, preview ribbon/noindex policy, design tokens, header/footer, active navigation selection and CSS mobile menu. Reusable banner, CTA and feature-row components compose general content pages."
+      technology "Astro; TypeScript; CSS"
+      metadata {
+        sourcePaths ["src/layouts/BaseLayout.astro", "src/components/NavMenu.astro", "src/components/FeatureRow.astro"]
+        ownership "Repository-maintained implementation in inspected tree"
+      }
+      link https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/layouts/BaseLayout.astro "src/layouts/BaseLayout.astro"
+      link https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/components/NavMenu.astro "src/components/NavMenu.astro"
+      link https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/components/FeatureRow.astro "src/components/FeatureRow.astro"
+    }
+    paths = subsystem "Deployment-base URL adaptation" {
+      #owned
+      description "Normalizes configured SITE_URL/BASE_PATH, prefixes component URLs through withBase, and rewrites root-relative Markdown links, images and definitions through a remark visitor."
+      technology "Astro config; unist-util-visit"
+      metadata {
+        sourcePaths ["astro.config.mjs", "src/utils/base.ts", "remark-base-links.mjs"]
+        ownership "Repository-maintained implementation in inspected tree"
+      }
+      link https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/astro.config.mjs "astro.config.mjs"
+      link https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/utils/base.ts "src/utils/base.ts"
+      link https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/remark-base-links.mjs "remark-base-links.mjs"
+    }
+    images = subsystem "Media lookup and responsive/social images" {
+      #owned
+      description "Resolves content paths to imported image metadata, uses Astro to generate bounded responsive WebP copies and social JPEG crops, and passes GIFs or unresolvable paths through. MediaImage chooses the optimized Astro Image component or ordinary img output."
+      technology "Astro assets; import.meta.glob"
+      metadata {
+        sourcePaths ["src/utils/images.ts", "src/utils/media.ts", "src/components/MediaImage.astro"]
+        ownership "Repository-maintained implementation in inspected tree"
+      }
+      link https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/utils/images.ts "src/utils/images.ts"
+      link https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/utils/media.ts "src/utils/media.ts"
+      link https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/components/MediaImage.astro "src/components/MediaImage.astro"
+    }
+    retained = subsystem "Retained template features" {
+      #legacy
+      description "Contains executable template components that are not imported by the current route modules. These are part of the maintained source surface, but they do not establish active news routes or a news collection."
+      technology "Astro; browser JavaScript"
+      metadata {
+        sourcePaths ["src/utils/news.ts", "src/components/NewsSearch.astro", "src/components/ShareButtons.astro"]
+        ownership "Repository-maintained implementation in inspected tree"
+      }
+      link https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/utils/news.ts "src/utils/news.ts"
+      link https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/components/NewsSearch.astro "src/components/NewsSearch.astro"
+      link https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/components/ShareButtons.astro "src/components/ShareButtons.astro"
+      news = subsystem "News cards, categories and local search" {
+        #legacy
+        description "Implements news publication/category helpers, card markup, pagination and a client search widget. The widget lazily fetches a configured news index, normalizes tokens, filters cards, suppresses stale async responses and writes q into browser history. The current content configuration declares only pages and reading; no news route or index producer is tracked."
+        technology "Browser fetch/history; Astro"
+        metadata {
+          sourcePaths ["src/utils/news.ts", "src/components/NewsSearch.astro", "src/components/CategoryChips.astro"]
+          state "If mounted, caches an index promise and holds query state in the browser URL and DOM."
+          ownership "Repository-maintained implementation in inspected tree"
+        }
+        link https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/utils/news.ts "src/utils/news.ts"
+        link https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/components/NewsSearch.astro "src/components/NewsSearch.astro"
+        link https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/components/CategoryChips.astro "src/components/CategoryChips.astro"
+      }
+      sharing = subsystem "Social link and clipboard controls" {
+        #legacy
+        description "Builds Facebook/LinkedIn/X share URLs and a copy-link button with temporary success feedback. This component is implemented but is not imported by the inspected page routes."
+        technology "URLSearchParams; Clipboard API"
+        metadata {
+          sourcePaths ["src/utils/share.ts", "src/components/ShareButtons.astro"]
+          ownership "Repository-maintained implementation in inspected tree"
+        }
+        link https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/utils/share.ts "src/utils/share.ts"
+        link https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/components/ShareButtons.astro "src/components/ShareButtons.astro"
+      }
+    }
+    delivery = subsystem "Build configuration and Pages publication" {
+      #build
+      description "Declares Node/npm/TypeScript development configuration and two Actions workflows. Production builds publish dist while preserving PR preview directories; same-repository PRs build and deploy under a numbered base path, closed PRs remove previews, and fork PRs receive a build check."
+      technology "npm; GitHub Actions; GitHub Pages"
+      metadata {
+        sourcePaths ["package.json", ".github/workflows/deploy.yml", ".github/workflows/preview.yml"]
+        ownership "Repository-maintained implementation in inspected tree"
+      }
+      link https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/package.json "package.json"
+      link https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/.github/workflows/deploy.yml ".github/workflows/deploy.yml"
+      link https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/.github/workflows/preview.yml ".github/workflows/preview.yml"
+    }
+  }
+  astro = externalProcess "Astro build and image engine" {
+    #external
+    description "Loads Markdown collections, validates schemas, renders static routes and components, processes images, and emits the dist tree."
+    technology "Astro CLI and module APIs"
+    metadata {
+      ownership "External dependency; implementation is outside this repository"
+    }
+  }
+  pages = externalService "GitHub Actions and Pages" {
+    #external
+    description "Runs configured build jobs and serves production/preview static artifacts from gh-pages. Publishing actions own branch deployment mechanics."
+    technology "Workflow jobs; gh-pages branch; HTTP"
+    metadata {
+      ownership "External dependency; implementation is outside this repository"
+    }
+  }
+  project.routes -> project.content "Selects and renders publication/page entries" {
+    technology "Astro collection API"
+    metadata { evidence ["src/pages/index.astro:getReadingEntries", "src/pages/reading/[slug].astro:getStaticPaths", "src/pages/[...slug].astro:getStaticPaths"] }
+    link https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/pages/index.astro "src/pages/index.astro:getReadingEntries"
+  }
+  project.routes -> project.shell "Wraps content in shared page structure" {
+    technology "Astro components"
+    metadata { evidence ["src/pages/reading/index.astro:BaseLayout and PageBanner"] }
+    link https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/pages/reading/index.astro "src/pages/reading/index.astro:BaseLayout and PageBanner"
+  }
+  project.shell -> project.images "Builds OpenGraph crops and feature-row images" {
+    technology "Astro asset API"
+    metadata { evidence ["src/layouts/BaseLayout.astro:shareImage", "src/components/FeatureRow.astro:MediaImage"] }
+    link https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/layouts/BaseLayout.astro "src/layouts/BaseLayout.astro:shareImage"
+  }
+  project.shell -> project.paths "Prefixes navigation and asset links" {
+    technology "TypeScript helper"
+    metadata { evidence ["src/components/NavMenu.astro:withBase", "src/layouts/BaseLayout.astro:withBase"] }
+    link https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/components/NavMenu.astro "src/components/NavMenu.astro:withBase"
+  }
+  project.routes -> project.paths "Constructs reading-entry URLs" {
+    technology "TypeScript helper"
+    metadata { evidence ["src/pages/index.astro:withBase"] }
+    link https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/pages/index.astro "src/pages/index.astro:withBase"
+  }
+  project.content -> astro "Delegates loading and validation" {
+    technology "Astro content APIs"
+    metadata { evidence ["src/content.config.ts:defineCollection and glob"] }
+    link https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/content.config.ts "src/content.config.ts:defineCollection and glob"
+  }
+  project.images -> astro "Delegates image transformations" {
+    technology "Astro assets API"
+    metadata { evidence ["src/utils/images.ts:getImage", "src/components/MediaImage.astro:Image"] }
+    link https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/utils/images.ts "src/utils/images.ts:getImage"
+  }
+  project.paths -> astro "Installs build-time Markdown link visitor" {
+    technology "Remark plugin"
+    metadata { evidence ["astro.config.mjs:markdown.remarkPlugins"] }
+    link https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/astro.config.mjs "astro.config.mjs:markdown.remarkPlugins"
+  }
+  project.delivery -> astro "Builds static output with per-target environment" {
+    technology "npm CLI"
+    metadata { evidence ["package.json:scripts", ".github/workflows/preview.yml:npm run build"] }
+    link https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/package.json "package.json:scripts"
+  }
+  project.delivery -> pages "Publishes or removes branch-backed sites" {
+    technology "GitHub Actions"
+    metadata { evidence [".github/workflows/deploy.yml:JamesIves/github-pages-deploy-action", ".github/workflows/preview.yml:rossjrw/pr-preview-action"] }
+    link https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/.github/workflows/deploy.yml ".github/workflows/deploy.yml:JamesIves/github-pages-deploy-action"
+  }
+  project.retained.news -> project.images "Resolves card images if the retained feature is mounted" {
+    technology "TypeScript helper"
+    metadata { evidence ["src/components/NewsCard.astro:responsiveImage"] }
+    link https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/components/NewsCard.astro "src/components/NewsCard.astro:responsiveImage"
+  }
+}
+
+views {
+  view index {
+    title "Repository and external boundaries"
+    include project, astro, pages
+    autoLayout TopBottom
+  }
+  view subsystems of project {
+    title "Major subsystems"
+    include project.content, project.routes, project.shell, project.paths, project.images, project.retained, project.delivery
+    autoLayout TopBottom
+  }
+  view site_build {
+    title "Active static-site composition"
+    include project.routes, project.content, project.shell, project.paths, project.images, astro
+    autoLayout TopBottom
+  }
+  view publishing {
+    title "Production and preview publication"
+    include project.delivery, project.paths, astro, pages
+    autoLayout TopBottom
+  }
+  view retained_source of project.retained {
+    title "Retained but unmounted template source"
+    include project.retained.news, project.retained.sharing, project.images
+    autoLayout TopBottom
+  }
+}

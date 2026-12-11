@@ -1,5 +1,8 @@
 # Reading List
 
+[Architecture map](ARCHITECTURE.md) — implemented subsystems, source references, diagrams and machine-readable model.
+
+
 A collaborative, static reading list. Each publication is a Markdown file in `src/content/reading/`; additions arrive as pull requests, are checked by GitHub Actions, and appear on the live site automatically when merged to `main`.
 
 **Live site:** https://dzackgarza.github.io/reading-list/

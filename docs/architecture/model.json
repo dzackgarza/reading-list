@@ -1,0 +1,2214 @@
+{
+  "_stage": "computed",
+  "projectId": "reading-list",
+  "project": {
+    "id": "reading-list",
+    "title": "Reading list architecture",
+    "metadata": {
+      "description": "Source-derived semantic architecture at 4a51fcde69ee7982bc59778823656cd3dbbab418"
+    }
+  },
+  "specification": {
+    "tags": {
+      "build": {
+        "color": "tomato"
+      },
+      "external": {
+        "color": "grass"
+      },
+      "generated": {
+        "color": "blue"
+      },
+      "legacy": {
+        "color": "ruby"
+      },
+      "owned": {
+        "color": "orange"
+      },
+      "test": {
+        "color": "indigo"
+      },
+      "upstream": {
+        "color": "pink"
+      }
+    },
+    "elements": {
+      "repository": {
+        "style": {}
+      },
+      "application": {
+        "style": {}
+      },
+      "library": {
+        "style": {}
+      },
+      "subsystem": {
+        "style": {}
+      },
+      "datastore": {
+        "style": {
+          "shape": "cylinder"
+        }
+      },
+      "externalProcess": {
+        "style": {}
+      },
+      "externalService": {
+        "style": {}
+      },
+      "actor": {
+        "style": {}
+      }
+    },
+    "relationships": {},
+    "deployments": {},
+    "metadataKeys": [
+      "evidence",
+      "ownership",
+      "sourcePaths",
+      "sourceRevision",
+      "state"
+    ],
+    "customColors": {}
+  },
+  "elements": {
+    "project": {
+      "metadata": {
+        "sourcePaths": [
+          "astro.config.mjs",
+          "src/content.config.ts",
+          "src/pages/index.astro"
+        ],
+        "ownership": "Repository-maintained site code delegates content loading, static route generation and image transformation to Astro. News and social-sharing components remain in the tree from the broader site template, but the inspected reading-list routes do not import them. No commit-by-commit authorship claim is made.",
+        "sourceRevision": "4a51fcde69ee7982bc59778823656cd3dbbab418"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/astro.config.mjs",
+          "title": "astro.config.mjs"
+        },
+        {
+          "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/content.config.ts",
+          "title": "src/content.config.ts"
+        },
+        {
+          "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/pages/index.astro",
+          "title": "src/pages/index.astro"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "technology": "Astro; TypeScript; Markdown; GitHub Actions",
+      "description": {
+        "txt": "Builds a static collaborative reading-list website from typed Markdown collections. Astro generates the home page, publication index, individual reading entries and general content pages; repository components own presentation, base-path handling and image choices. Contributions are Git changes, with GitHub Actions publishing production and pull-request preview sites."
+      },
+      "title": "Reading list",
+      "kind": "repository",
+      "id": "project"
+    },
+    "astro": {
+      "metadata": {
+        "ownership": "External dependency; implementation is outside this repository"
+      },
+      "style": {},
+      "tags": [
+        "external"
+      ],
+      "technology": "Astro CLI and module APIs",
+      "description": {
+        "txt": "Loads Markdown collections, validates schemas, renders static routes and components, processes images, and emits the dist tree."
+      },
+      "title": "Astro build and image engine",
+      "kind": "externalProcess",
+      "id": "astro"
+    },
+    "pages": {
+      "metadata": {
+        "ownership": "External dependency; implementation is outside this repository"
+      },
+      "style": {},
+      "tags": [
+        "external"
+      ],
+      "technology": "Workflow jobs; gh-pages branch; HTTP",
+      "description": {
+        "txt": "Runs configured build jobs and serves production/preview static artifacts from gh-pages. Publishing actions own branch deployment mechanics."
+      },
+      "title": "GitHub Actions and Pages",
+      "kind": "externalService",
+      "id": "pages"
+    },
+    "project.content": {
+      "metadata": {
+        "sourcePaths": [
+          "src/content.config.ts",
+          "src/utils/reading.ts"
+        ],
+        "state": "Authored Markdown in src/content/pages and src/content/reading is the durable source of records.",
+        "ownership": "Repository-maintained implementation in inspected tree"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/content.config.ts",
+          "title": "src/content.config.ts"
+        },
+        {
+          "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/utils/reading.ts",
+          "title": "src/utils/reading.ts"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "technology": "Astro content loader; Zod",
+      "description": {
+        "txt": "Declares pages and reading Markdown collections with schemas for publication metadata, contributor, tags, dates, notes and draft status. Reading helpers remove drafts, sort by addedDate and derive slugs."
+      },
+      "title": "Typed content and publication selection",
+      "kind": "subsystem",
+      "id": "project.content"
+    },
+    "project.routes": {
+      "metadata": {
+        "sourcePaths": [
+          "src/pages/index.astro",
+          "src/pages/reading/[slug].astro",
+          "src/pages/[...slug].astro"
+        ],
+        "ownership": "Repository-maintained implementation in inspected tree"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/pages/index.astro",
+          "title": "src/pages/index.astro"
+        },
+        {
+          "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/pages/reading/[slug].astro",
+          "title": "src/pages/reading/[slug].astro"
+        },
+        {
+          "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/pages/[...slug].astro",
+          "title": "src/pages/[...slug].astro"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "technology": "Astro getStaticPaths; getCollection; render",
+      "description": {
+        "txt": "Builds home and reading-list summaries, generates one detail route per eligible entry, renders general Markdown pages with optional CTA/feature rows, and supplies the 404 page. Detail routes additionally exclude explicit underscore-prefixed slugs."
+      },
+      "title": "Static page composition",
+      "kind": "subsystem",
+      "id": "project.routes"
+    },
+    "project.shell": {
+      "metadata": {
+        "sourcePaths": [
+          "src/layouts/BaseLayout.astro",
+          "src/components/NavMenu.astro",
+          "src/components/FeatureRow.astro"
+        ],
+        "ownership": "Repository-maintained implementation in inspected tree"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/layouts/BaseLayout.astro",
+          "title": "src/layouts/BaseLayout.astro"
+        },
+        {
+          "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/components/NavMenu.astro",
+          "title": "src/components/NavMenu.astro"
+        },
+        {
+          "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/components/FeatureRow.astro",
+          "title": "src/components/FeatureRow.astro"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "technology": "Astro; TypeScript; CSS",
+      "description": {
+        "txt": "Owns the shared HTML head, canonical/OpenGraph metadata, preview ribbon/noindex policy, design tokens, header/footer, active navigation selection and CSS mobile menu. Reusable banner, CTA and feature-row components compose general content pages."
+      },
+      "title": "Site shell and navigation",
+      "kind": "subsystem",
+      "id": "project.shell"
+    },
+    "project.paths": {
+      "metadata": {
+        "sourcePaths": [
+          "astro.config.mjs",
+          "src/utils/base.ts",
+          "remark-base-links.mjs"
+        ],
+        "ownership": "Repository-maintained implementation in inspected tree"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/astro.config.mjs",
+          "title": "astro.config.mjs"
+        },
+        {
+          "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/utils/base.ts",
+          "title": "src/utils/base.ts"
+        },
+        {
+          "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/remark-base-links.mjs",
+          "title": "remark-base-links.mjs"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "technology": "Astro config; unist-util-visit",
+      "description": {
+        "txt": "Normalizes configured SITE_URL/BASE_PATH, prefixes component URLs through withBase, and rewrites root-relative Markdown links, images and definitions through a remark visitor."
+      },
+      "title": "Deployment-base URL adaptation",
+      "kind": "subsystem",
+      "id": "project.paths"
+    },
+    "project.images": {
+      "metadata": {
+        "sourcePaths": [
+          "src/utils/images.ts",
+          "src/utils/media.ts",
+          "src/components/MediaImage.astro"
+        ],
+        "ownership": "Repository-maintained implementation in inspected tree"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/utils/images.ts",
+          "title": "src/utils/images.ts"
+        },
+        {
+          "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/utils/media.ts",
+          "title": "src/utils/media.ts"
+        },
+        {
+          "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/components/MediaImage.astro",
+          "title": "src/components/MediaImage.astro"
+        }
+      ],
+      "tags": [
+        "owned"
+      ],
+      "technology": "Astro assets; import.meta.glob",
+      "description": {
+        "txt": "Resolves content paths to imported image metadata, uses Astro to generate bounded responsive WebP copies and social JPEG crops, and passes GIFs or unresolvable paths through. MediaImage chooses the optimized Astro Image component or ordinary img output."
+      },
+      "title": "Media lookup and responsive/social images",
+      "kind": "subsystem",
+      "id": "project.images"
+    },
+    "project.retained": {
+      "metadata": {
+        "sourcePaths": [
+          "src/utils/news.ts",
+          "src/components/NewsSearch.astro",
+          "src/components/ShareButtons.astro"
+        ],
+        "ownership": "Repository-maintained implementation in inspected tree"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/utils/news.ts",
+          "title": "src/utils/news.ts"
+        },
+        {
+          "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/components/NewsSearch.astro",
+          "title": "src/components/NewsSearch.astro"
+        },
+        {
+          "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/components/ShareButtons.astro",
+          "title": "src/components/ShareButtons.astro"
+        }
+      ],
+      "tags": [
+        "legacy"
+      ],
+      "technology": "Astro; browser JavaScript",
+      "description": {
+        "txt": "Contains executable template components that are not imported by the current route modules. These are part of the maintained source surface, but they do not establish active news routes or a news collection."
+      },
+      "title": "Retained template features",
+      "kind": "subsystem",
+      "id": "project.retained"
+    },
+    "project.delivery": {
+      "metadata": {
+        "sourcePaths": [
+          "package.json",
+          ".github/workflows/deploy.yml",
+          ".github/workflows/preview.yml"
+        ],
+        "ownership": "Repository-maintained implementation in inspected tree"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/package.json",
+          "title": "package.json"
+        },
+        {
+          "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/.github/workflows/deploy.yml",
+          "title": ".github/workflows/deploy.yml"
+        },
+        {
+          "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/.github/workflows/preview.yml",
+          "title": ".github/workflows/preview.yml"
+        }
+      ],
+      "tags": [
+        "build"
+      ],
+      "technology": "npm; GitHub Actions; GitHub Pages",
+      "description": {
+        "txt": "Declares Node/npm/TypeScript development configuration and two Actions workflows. Production builds publish dist while preserving PR preview directories; same-repository PRs build and deploy under a numbered base path, closed PRs remove previews, and fork PRs receive a build check."
+      },
+      "title": "Build configuration and Pages publication",
+      "kind": "subsystem",
+      "id": "project.delivery"
+    },
+    "project.retained.news": {
+      "metadata": {
+        "sourcePaths": [
+          "src/utils/news.ts",
+          "src/components/NewsSearch.astro",
+          "src/components/CategoryChips.astro"
+        ],
+        "state": "If mounted, caches an index promise and holds query state in the browser URL and DOM.",
+        "ownership": "Repository-maintained implementation in inspected tree"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/utils/news.ts",
+          "title": "src/utils/news.ts"
+        },
+        {
+          "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/components/NewsSearch.astro",
+          "title": "src/components/NewsSearch.astro"
+        },
+        {
+          "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/components/CategoryChips.astro",
+          "title": "src/components/CategoryChips.astro"
+        }
+      ],
+      "tags": [
+        "legacy"
+      ],
+      "technology": "Browser fetch/history; Astro",
+      "description": {
+        "txt": "Implements news publication/category helpers, card markup, pagination and a client search widget. The widget lazily fetches a configured news index, normalizes tokens, filters cards, suppresses stale async responses and writes q into browser history. The current content configuration declares only pages and reading; no news route or index producer is tracked."
+      },
+      "title": "News cards, categories and local search",
+      "kind": "subsystem",
+      "id": "project.retained.news"
+    },
+    "project.retained.sharing": {
+      "metadata": {
+        "sourcePaths": [
+          "src/utils/share.ts",
+          "src/components/ShareButtons.astro"
+        ],
+        "ownership": "Repository-maintained implementation in inspected tree"
+      },
+      "style": {},
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/utils/share.ts",
+          "title": "src/utils/share.ts"
+        },
+        {
+          "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/components/ShareButtons.astro",
+          "title": "src/components/ShareButtons.astro"
+        }
+      ],
+      "tags": [
+        "legacy"
+      ],
+      "technology": "URLSearchParams; Clipboard API",
+      "description": {
+        "txt": "Builds Facebook/LinkedIn/X share URLs and a copy-link button with temporary success feedback. This component is implemented but is not imported by the inspected page routes."
+      },
+      "title": "Social link and clipboard controls",
+      "kind": "subsystem",
+      "id": "project.retained.sharing"
+    }
+  },
+  "relations": {
+    "1lwq23f": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/pages/index.astro",
+          "title": "src/pages/index.astro:getReadingEntries"
+        }
+      ],
+      "metadata": {
+        "evidence": [
+          "src/pages/index.astro:getReadingEntries",
+          "src/pages/reading/[slug].astro:getStaticPaths",
+          "src/pages/[...slug].astro:getStaticPaths"
+        ]
+      },
+      "technology": "Astro collection API",
+      "source": {
+        "model": "project.routes"
+      },
+      "target": {
+        "model": "project.content"
+      },
+      "id": "1lwq23f",
+      "title": "Selects and renders publication/page entries"
+    },
+    "8jdqj": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/pages/reading/index.astro",
+          "title": "src/pages/reading/index.astro:BaseLayout and PageBanner"
+        }
+      ],
+      "metadata": {
+        "evidence": "src/pages/reading/index.astro:BaseLayout and PageBanner"
+      },
+      "technology": "Astro components",
+      "source": {
+        "model": "project.routes"
+      },
+      "target": {
+        "model": "project.shell"
+      },
+      "id": "8jdqj",
+      "title": "Wraps content in shared page structure"
+    },
+    "1p6gbsk": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/layouts/BaseLayout.astro",
+          "title": "src/layouts/BaseLayout.astro:shareImage"
+        }
+      ],
+      "metadata": {
+        "evidence": [
+          "src/layouts/BaseLayout.astro:shareImage",
+          "src/components/FeatureRow.astro:MediaImage"
+        ]
+      },
+      "technology": "Astro asset API",
+      "source": {
+        "model": "project.shell"
+      },
+      "target": {
+        "model": "project.images"
+      },
+      "id": "1p6gbsk",
+      "title": "Builds OpenGraph crops and feature-row images"
+    },
+    "8lenx9": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/components/NavMenu.astro",
+          "title": "src/components/NavMenu.astro:withBase"
+        }
+      ],
+      "metadata": {
+        "evidence": [
+          "src/components/NavMenu.astro:withBase",
+          "src/layouts/BaseLayout.astro:withBase"
+        ]
+      },
+      "technology": "TypeScript helper",
+      "source": {
+        "model": "project.shell"
+      },
+      "target": {
+        "model": "project.paths"
+      },
+      "id": "8lenx9",
+      "title": "Prefixes navigation and asset links"
+    },
+    "5bcw94": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/pages/index.astro",
+          "title": "src/pages/index.astro:withBase"
+        }
+      ],
+      "metadata": {
+        "evidence": "src/pages/index.astro:withBase"
+      },
+      "technology": "TypeScript helper",
+      "source": {
+        "model": "project.routes"
+      },
+      "target": {
+        "model": "project.paths"
+      },
+      "id": "5bcw94",
+      "title": "Constructs reading-entry URLs"
+    },
+    "1xguue2": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/content.config.ts",
+          "title": "src/content.config.ts:defineCollection and glob"
+        }
+      ],
+      "metadata": {
+        "evidence": "src/content.config.ts:defineCollection and glob"
+      },
+      "technology": "Astro content APIs",
+      "source": {
+        "model": "project.content"
+      },
+      "target": {
+        "model": "astro"
+      },
+      "id": "1xguue2",
+      "title": "Delegates loading and validation"
+    },
+    "cnrs1y": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/utils/images.ts",
+          "title": "src/utils/images.ts:getImage"
+        }
+      ],
+      "metadata": {
+        "evidence": [
+          "src/utils/images.ts:getImage",
+          "src/components/MediaImage.astro:Image"
+        ]
+      },
+      "technology": "Astro assets API",
+      "source": {
+        "model": "project.images"
+      },
+      "target": {
+        "model": "astro"
+      },
+      "id": "cnrs1y",
+      "title": "Delegates image transformations"
+    },
+    "rex48k": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/astro.config.mjs",
+          "title": "astro.config.mjs:markdown.remarkPlugins"
+        }
+      ],
+      "metadata": {
+        "evidence": "astro.config.mjs:markdown.remarkPlugins"
+      },
+      "technology": "Remark plugin",
+      "source": {
+        "model": "project.paths"
+      },
+      "target": {
+        "model": "astro"
+      },
+      "id": "rex48k",
+      "title": "Installs build-time Markdown link visitor"
+    },
+    "1yasxh3": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/package.json",
+          "title": "package.json:scripts"
+        }
+      ],
+      "metadata": {
+        "evidence": [
+          "package.json:scripts",
+          ".github/workflows/preview.yml:npm run build"
+        ]
+      },
+      "technology": "npm CLI",
+      "source": {
+        "model": "project.delivery"
+      },
+      "target": {
+        "model": "astro"
+      },
+      "id": "1yasxh3",
+      "title": "Builds static output with per-target environment"
+    },
+    "ni12zz": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/.github/workflows/deploy.yml",
+          "title": ".github/workflows/deploy.yml:JamesIves/github-pages-deploy-action"
+        }
+      ],
+      "metadata": {
+        "evidence": [
+          ".github/workflows/deploy.yml:JamesIves/github-pages-deploy-action",
+          ".github/workflows/preview.yml:rossjrw/pr-preview-action"
+        ]
+      },
+      "technology": "GitHub Actions",
+      "source": {
+        "model": "project.delivery"
+      },
+      "target": {
+        "model": "pages"
+      },
+      "id": "ni12zz",
+      "title": "Publishes or removes branch-backed sites"
+    },
+    "1ffl2k8": {
+      "links": [
+        {
+          "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/components/NewsCard.astro",
+          "title": "src/components/NewsCard.astro:responsiveImage"
+        }
+      ],
+      "metadata": {
+        "evidence": "src/components/NewsCard.astro:responsiveImage"
+      },
+      "technology": "TypeScript helper",
+      "source": {
+        "model": "project.retained.news"
+      },
+      "target": {
+        "model": "project.images"
+      },
+      "id": "1ffl2k8",
+      "title": "Resolves card images if the retained feature is mounted"
+    }
+  },
+  "globals": {
+    "predicates": {},
+    "dynamicPredicates": {},
+    "styles": {}
+  },
+  "views": {
+    "index": {
+      "_type": "element",
+      "tags": null,
+      "links": null,
+      "_stage": "computed",
+      "sourcePath": "model.c4",
+      "description": null,
+      "title": "Repository and external boundaries",
+      "id": "index",
+      "autoLayout": {
+        "direction": "TB"
+      },
+      "edges": [
+        {
+          "id": "1uld3t0",
+          "parent": null,
+          "source": "project",
+          "target": "astro",
+          "label": "[...]",
+          "relations": [
+            "1xguue2",
+            "cnrs1y",
+            "rex48k",
+            "1yasxh3"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal"
+        },
+        {
+          "id": "1uf7nun",
+          "parent": null,
+          "source": "project",
+          "target": "pages",
+          "label": "Publishes or removes branch-backed sites",
+          "relations": [
+            "ni12zz"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "GitHub Actions"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "project",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [
+            "1uld3t0",
+            "1uf7nun"
+          ],
+          "title": "Reading list",
+          "modelRef": "project",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Builds a static collaborative reading-list website from typed Markdown collections. Astro generates the home page, publication index, individual reading entries and general content pages; repository components own presentation, base-path handling and image choices. Contributions are Git changes, with GitHub Actions publishing production and pull-request preview sites."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "astro.config.mjs",
+              "src/content.config.ts",
+              "src/pages/index.astro"
+            ],
+            "ownership": "Repository-maintained site code delegates content loading, static route generation and image transformation to Astro. News and social-sharing components remain in the tree from the broader site template, but the inspected reading-list routes do not import them. No commit-by-commit authorship claim is made.",
+            "sourceRevision": "4a51fcde69ee7982bc59778823656cd3dbbab418"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/astro.config.mjs",
+              "title": "astro.config.mjs"
+            },
+            {
+              "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/content.config.ts",
+              "title": "src/content.config.ts"
+            },
+            {
+              "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/pages/index.astro",
+              "title": "src/pages/index.astro"
+            }
+          ],
+          "technology": "Astro; TypeScript; Markdown; GitHub Actions",
+          "kind": "repository",
+          "navigateTo": "subsystems"
+        },
+        {
+          "id": "astro",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "1uld3t0"
+          ],
+          "outEdges": [],
+          "title": "Astro build and image engine",
+          "modelRef": "astro",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Loads Markdown collections, validates schemas, renders static routes and components, processes images, and emits the dist tree."
+          },
+          "tags": [
+            "external"
+          ],
+          "metadata": {
+            "ownership": "External dependency; implementation is outside this repository"
+          },
+          "technology": "Astro CLI and module APIs",
+          "kind": "externalProcess"
+        },
+        {
+          "id": "pages",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "1uf7nun"
+          ],
+          "outEdges": [],
+          "title": "GitHub Actions and Pages",
+          "modelRef": "pages",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Runs configured build jobs and serves production/preview static artifacts from gh-pages. Publishing actions own branch deployment mechanics."
+          },
+          "tags": [
+            "external"
+          ],
+          "metadata": {
+            "ownership": "External dependency; implementation is outside this repository"
+          },
+          "technology": "Workflow jobs; gh-pages branch; HTTP",
+          "kind": "externalService"
+        }
+      ],
+      "hash": "fRW6lrHiUkb5FTScHRegv26oIvMpzGXSVdbr0xIFgvk"
+    },
+    "subsystems": {
+      "_type": "element",
+      "tags": null,
+      "links": null,
+      "viewOf": "project",
+      "_stage": "computed",
+      "sourcePath": "model.c4",
+      "description": null,
+      "title": "Major subsystems",
+      "id": "subsystems",
+      "autoLayout": {
+        "direction": "TB"
+      },
+      "edges": [
+        {
+          "id": "1nvt50p",
+          "parent": null,
+          "source": "project.routes",
+          "target": "project.content",
+          "label": "Selects and renders publication/page entries",
+          "relations": [
+            "1lwq23f"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "Astro collection API"
+        },
+        {
+          "id": "10fnhum",
+          "parent": null,
+          "source": "project.routes",
+          "target": "project.shell",
+          "label": "Wraps content in shared page structure",
+          "relations": [
+            "8jdqj"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "Astro components"
+        },
+        {
+          "id": "10hlz7i",
+          "parent": null,
+          "source": "project.routes",
+          "target": "project.paths",
+          "label": "Constructs reading-entry URLs",
+          "relations": [
+            "5bcw94"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "TypeScript helper"
+        },
+        {
+          "id": "1mtwwdm",
+          "parent": null,
+          "source": "project.shell",
+          "target": "project.paths",
+          "label": "Prefixes navigation and asset links",
+          "relations": [
+            "8lenx9"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "TypeScript helper"
+        },
+        {
+          "id": "125hhq8",
+          "parent": null,
+          "source": "project.shell",
+          "target": "project.images",
+          "label": "Builds OpenGraph crops and feature-row images",
+          "relations": [
+            "1p6gbsk"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "Astro asset API"
+        },
+        {
+          "id": "tt2s4a",
+          "parent": null,
+          "source": "project.retained",
+          "target": "project.images",
+          "label": "Resolves card images if the retained feature is mounted",
+          "relations": [
+            "1ffl2k8"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "TypeScript helper"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "project.routes",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [
+            "1nvt50p",
+            "10fnhum",
+            "10hlz7i"
+          ],
+          "title": "Static page composition",
+          "modelRef": "project.routes",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Builds home and reading-list summaries, generates one detail route per eligible entry, renders general Markdown pages with optional CTA/feature rows, and supplies the 404 page. Detail routes additionally exclude explicit underscore-prefixed slugs."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "src/pages/index.astro",
+              "src/pages/reading/[slug].astro",
+              "src/pages/[...slug].astro"
+            ],
+            "ownership": "Repository-maintained implementation in inspected tree"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/pages/index.astro",
+              "title": "src/pages/index.astro"
+            },
+            {
+              "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/pages/reading/[slug].astro",
+              "title": "src/pages/reading/[slug].astro"
+            },
+            {
+              "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/pages/[...slug].astro",
+              "title": "src/pages/[...slug].astro"
+            }
+          ],
+          "technology": "Astro getStaticPaths; getCollection; render",
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.retained",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [
+            "tt2s4a"
+          ],
+          "title": "Retained template features",
+          "modelRef": "project.retained",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Contains executable template components that are not imported by the current route modules. These are part of the maintained source surface, but they do not establish active news routes or a news collection."
+          },
+          "tags": [
+            "legacy"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "src/utils/news.ts",
+              "src/components/NewsSearch.astro",
+              "src/components/ShareButtons.astro"
+            ],
+            "ownership": "Repository-maintained implementation in inspected tree"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/utils/news.ts",
+              "title": "src/utils/news.ts"
+            },
+            {
+              "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/components/NewsSearch.astro",
+              "title": "src/components/NewsSearch.astro"
+            },
+            {
+              "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/components/ShareButtons.astro",
+              "title": "src/components/ShareButtons.astro"
+            }
+          ],
+          "technology": "Astro; browser JavaScript",
+          "kind": "subsystem",
+          "navigateTo": "retained_source"
+        },
+        {
+          "id": "project.content",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "1nvt50p"
+          ],
+          "outEdges": [],
+          "title": "Typed content and publication selection",
+          "modelRef": "project.content",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Declares pages and reading Markdown collections with schemas for publication metadata, contributor, tags, dates, notes and draft status. Reading helpers remove drafts, sort by addedDate and derive slugs."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "src/content.config.ts",
+              "src/utils/reading.ts"
+            ],
+            "state": "Authored Markdown in src/content/pages and src/content/reading is the durable source of records.",
+            "ownership": "Repository-maintained implementation in inspected tree"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/content.config.ts",
+              "title": "src/content.config.ts"
+            },
+            {
+              "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/utils/reading.ts",
+              "title": "src/utils/reading.ts"
+            }
+          ],
+          "technology": "Astro content loader; Zod",
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.shell",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "10fnhum"
+          ],
+          "outEdges": [
+            "1mtwwdm",
+            "125hhq8"
+          ],
+          "title": "Site shell and navigation",
+          "modelRef": "project.shell",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Owns the shared HTML head, canonical/OpenGraph metadata, preview ribbon/noindex policy, design tokens, header/footer, active navigation selection and CSS mobile menu. Reusable banner, CTA and feature-row components compose general content pages."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "src/layouts/BaseLayout.astro",
+              "src/components/NavMenu.astro",
+              "src/components/FeatureRow.astro"
+            ],
+            "ownership": "Repository-maintained implementation in inspected tree"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/layouts/BaseLayout.astro",
+              "title": "src/layouts/BaseLayout.astro"
+            },
+            {
+              "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/components/NavMenu.astro",
+              "title": "src/components/NavMenu.astro"
+            },
+            {
+              "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/components/FeatureRow.astro",
+              "title": "src/components/FeatureRow.astro"
+            }
+          ],
+          "technology": "Astro; TypeScript; CSS",
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.paths",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "10hlz7i",
+            "1mtwwdm"
+          ],
+          "outEdges": [],
+          "title": "Deployment-base URL adaptation",
+          "modelRef": "project.paths",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Normalizes configured SITE_URL/BASE_PATH, prefixes component URLs through withBase, and rewrites root-relative Markdown links, images and definitions through a remark visitor."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "astro.config.mjs",
+              "src/utils/base.ts",
+              "remark-base-links.mjs"
+            ],
+            "ownership": "Repository-maintained implementation in inspected tree"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/astro.config.mjs",
+              "title": "astro.config.mjs"
+            },
+            {
+              "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/utils/base.ts",
+              "title": "src/utils/base.ts"
+            },
+            {
+              "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/remark-base-links.mjs",
+              "title": "remark-base-links.mjs"
+            }
+          ],
+          "technology": "Astro config; unist-util-visit",
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.images",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "125hhq8",
+            "tt2s4a"
+          ],
+          "outEdges": [],
+          "title": "Media lookup and responsive/social images",
+          "modelRef": "project.images",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Resolves content paths to imported image metadata, uses Astro to generate bounded responsive WebP copies and social JPEG crops, and passes GIFs or unresolvable paths through. MediaImage chooses the optimized Astro Image component or ordinary img output."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "src/utils/images.ts",
+              "src/utils/media.ts",
+              "src/components/MediaImage.astro"
+            ],
+            "ownership": "Repository-maintained implementation in inspected tree"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/utils/images.ts",
+              "title": "src/utils/images.ts"
+            },
+            {
+              "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/utils/media.ts",
+              "title": "src/utils/media.ts"
+            },
+            {
+              "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/components/MediaImage.astro",
+              "title": "src/components/MediaImage.astro"
+            }
+          ],
+          "technology": "Astro assets; import.meta.glob",
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.delivery",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [],
+          "title": "Build configuration and Pages publication",
+          "modelRef": "project.delivery",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Declares Node/npm/TypeScript development configuration and two Actions workflows. Production builds publish dist while preserving PR preview directories; same-repository PRs build and deploy under a numbered base path, closed PRs remove previews, and fork PRs receive a build check."
+          },
+          "tags": [
+            "build"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "package.json",
+              ".github/workflows/deploy.yml",
+              ".github/workflows/preview.yml"
+            ],
+            "ownership": "Repository-maintained implementation in inspected tree"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/package.json",
+              "title": "package.json"
+            },
+            {
+              "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/.github/workflows/deploy.yml",
+              "title": ".github/workflows/deploy.yml"
+            },
+            {
+              "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/.github/workflows/preview.yml",
+              "title": ".github/workflows/preview.yml"
+            }
+          ],
+          "technology": "npm; GitHub Actions; GitHub Pages",
+          "kind": "subsystem"
+        }
+      ],
+      "hash": "A4aEXO3jxaAW3ui2NeK3uhwIss8W2hAghELZ6iSFZrw"
+    },
+    "site_build": {
+      "_type": "element",
+      "tags": null,
+      "links": null,
+      "_stage": "computed",
+      "sourcePath": "model.c4",
+      "description": null,
+      "title": "Active static-site composition",
+      "id": "site_build",
+      "autoLayout": {
+        "direction": "TB"
+      },
+      "edges": [
+        {
+          "id": "1nvt50p",
+          "parent": "project",
+          "source": "project.routes",
+          "target": "project.content",
+          "label": "Selects and renders publication/page entries",
+          "relations": [
+            "1lwq23f"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "Astro collection API"
+        },
+        {
+          "id": "10fnhum",
+          "parent": "project",
+          "source": "project.routes",
+          "target": "project.shell",
+          "label": "Wraps content in shared page structure",
+          "relations": [
+            "8jdqj"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "Astro components"
+        },
+        {
+          "id": "10hlz7i",
+          "parent": "project",
+          "source": "project.routes",
+          "target": "project.paths",
+          "label": "Constructs reading-entry URLs",
+          "relations": [
+            "5bcw94"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "TypeScript helper"
+        },
+        {
+          "id": "1mtwwdm",
+          "parent": "project",
+          "source": "project.shell",
+          "target": "project.paths",
+          "label": "Prefixes navigation and asset links",
+          "relations": [
+            "8lenx9"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "TypeScript helper"
+        },
+        {
+          "id": "125hhq8",
+          "parent": "project",
+          "source": "project.shell",
+          "target": "project.images",
+          "label": "Builds OpenGraph crops and feature-row images",
+          "relations": [
+            "1p6gbsk"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "Astro asset API"
+        },
+        {
+          "id": "qwkrn",
+          "parent": null,
+          "source": "project.content",
+          "target": "astro",
+          "label": "Delegates loading and validation",
+          "relations": [
+            "1xguue2"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "Astro content APIs"
+        },
+        {
+          "id": "3tmpis",
+          "parent": null,
+          "source": "project.paths",
+          "target": "astro",
+          "label": "Installs build-time Markdown link visitor",
+          "relations": [
+            "rex48k"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "Remark plugin"
+        },
+        {
+          "id": "njsbwe",
+          "parent": null,
+          "source": "project.images",
+          "target": "astro",
+          "label": "Delegates image transformations",
+          "relations": [
+            "cnrs1y"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "Astro assets API"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "project",
+          "parent": null,
+          "level": 0,
+          "children": [
+            "project.routes",
+            "project.content",
+            "project.shell",
+            "project.paths",
+            "project.images"
+          ],
+          "inEdges": [],
+          "outEdges": [
+            "qwkrn",
+            "3tmpis",
+            "njsbwe"
+          ],
+          "title": "Reading list",
+          "modelRef": "project",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Builds a static collaborative reading-list website from typed Markdown collections. Astro generates the home page, publication index, individual reading entries and general content pages; repository components own presentation, base-path handling and image choices. Contributions are Git changes, with GitHub Actions publishing production and pull-request preview sites."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "astro.config.mjs",
+              "src/content.config.ts",
+              "src/pages/index.astro"
+            ],
+            "ownership": "Repository-maintained site code delegates content loading, static route generation and image transformation to Astro. News and social-sharing components remain in the tree from the broader site template, but the inspected reading-list routes do not import them. No commit-by-commit authorship claim is made.",
+            "sourceRevision": "4a51fcde69ee7982bc59778823656cd3dbbab418"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/astro.config.mjs",
+              "title": "astro.config.mjs"
+            },
+            {
+              "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/content.config.ts",
+              "title": "src/content.config.ts"
+            },
+            {
+              "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/pages/index.astro",
+              "title": "src/pages/index.astro"
+            }
+          ],
+          "technology": "Astro; TypeScript; Markdown; GitHub Actions",
+          "kind": "repository",
+          "depth": 1,
+          "navigateTo": "subsystems"
+        },
+        {
+          "id": "project.routes",
+          "parent": "project",
+          "level": 1,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [
+            "1nvt50p",
+            "10fnhum",
+            "10hlz7i"
+          ],
+          "title": "Static page composition",
+          "modelRef": "project.routes",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Builds home and reading-list summaries, generates one detail route per eligible entry, renders general Markdown pages with optional CTA/feature rows, and supplies the 404 page. Detail routes additionally exclude explicit underscore-prefixed slugs."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "src/pages/index.astro",
+              "src/pages/reading/[slug].astro",
+              "src/pages/[...slug].astro"
+            ],
+            "ownership": "Repository-maintained implementation in inspected tree"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/pages/index.astro",
+              "title": "src/pages/index.astro"
+            },
+            {
+              "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/pages/reading/[slug].astro",
+              "title": "src/pages/reading/[slug].astro"
+            },
+            {
+              "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/pages/[...slug].astro",
+              "title": "src/pages/[...slug].astro"
+            }
+          ],
+          "technology": "Astro getStaticPaths; getCollection; render",
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.content",
+          "parent": "project",
+          "level": 1,
+          "children": [],
+          "inEdges": [
+            "1nvt50p"
+          ],
+          "outEdges": [
+            "qwkrn"
+          ],
+          "title": "Typed content and publication selection",
+          "modelRef": "project.content",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Declares pages and reading Markdown collections with schemas for publication metadata, contributor, tags, dates, notes and draft status. Reading helpers remove drafts, sort by addedDate and derive slugs."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "src/content.config.ts",
+              "src/utils/reading.ts"
+            ],
+            "state": "Authored Markdown in src/content/pages and src/content/reading is the durable source of records.",
+            "ownership": "Repository-maintained implementation in inspected tree"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/content.config.ts",
+              "title": "src/content.config.ts"
+            },
+            {
+              "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/utils/reading.ts",
+              "title": "src/utils/reading.ts"
+            }
+          ],
+          "technology": "Astro content loader; Zod",
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.shell",
+          "parent": "project",
+          "level": 1,
+          "children": [],
+          "inEdges": [
+            "10fnhum"
+          ],
+          "outEdges": [
+            "1mtwwdm",
+            "125hhq8"
+          ],
+          "title": "Site shell and navigation",
+          "modelRef": "project.shell",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Owns the shared HTML head, canonical/OpenGraph metadata, preview ribbon/noindex policy, design tokens, header/footer, active navigation selection and CSS mobile menu. Reusable banner, CTA and feature-row components compose general content pages."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "src/layouts/BaseLayout.astro",
+              "src/components/NavMenu.astro",
+              "src/components/FeatureRow.astro"
+            ],
+            "ownership": "Repository-maintained implementation in inspected tree"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/layouts/BaseLayout.astro",
+              "title": "src/layouts/BaseLayout.astro"
+            },
+            {
+              "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/components/NavMenu.astro",
+              "title": "src/components/NavMenu.astro"
+            },
+            {
+              "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/components/FeatureRow.astro",
+              "title": "src/components/FeatureRow.astro"
+            }
+          ],
+          "technology": "Astro; TypeScript; CSS",
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.paths",
+          "parent": "project",
+          "level": 1,
+          "children": [],
+          "inEdges": [
+            "10hlz7i",
+            "1mtwwdm"
+          ],
+          "outEdges": [
+            "3tmpis"
+          ],
+          "title": "Deployment-base URL adaptation",
+          "modelRef": "project.paths",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Normalizes configured SITE_URL/BASE_PATH, prefixes component URLs through withBase, and rewrites root-relative Markdown links, images and definitions through a remark visitor."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "astro.config.mjs",
+              "src/utils/base.ts",
+              "remark-base-links.mjs"
+            ],
+            "ownership": "Repository-maintained implementation in inspected tree"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/astro.config.mjs",
+              "title": "astro.config.mjs"
+            },
+            {
+              "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/utils/base.ts",
+              "title": "src/utils/base.ts"
+            },
+            {
+              "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/remark-base-links.mjs",
+              "title": "remark-base-links.mjs"
+            }
+          ],
+          "technology": "Astro config; unist-util-visit",
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.images",
+          "parent": "project",
+          "level": 1,
+          "children": [],
+          "inEdges": [
+            "125hhq8"
+          ],
+          "outEdges": [
+            "njsbwe"
+          ],
+          "title": "Media lookup and responsive/social images",
+          "modelRef": "project.images",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Resolves content paths to imported image metadata, uses Astro to generate bounded responsive WebP copies and social JPEG crops, and passes GIFs or unresolvable paths through. MediaImage chooses the optimized Astro Image component or ordinary img output."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "src/utils/images.ts",
+              "src/utils/media.ts",
+              "src/components/MediaImage.astro"
+            ],
+            "ownership": "Repository-maintained implementation in inspected tree"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/utils/images.ts",
+              "title": "src/utils/images.ts"
+            },
+            {
+              "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/utils/media.ts",
+              "title": "src/utils/media.ts"
+            },
+            {
+              "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/components/MediaImage.astro",
+              "title": "src/components/MediaImage.astro"
+            }
+          ],
+          "technology": "Astro assets; import.meta.glob",
+          "kind": "subsystem"
+        },
+        {
+          "id": "astro",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "qwkrn",
+            "3tmpis",
+            "njsbwe"
+          ],
+          "outEdges": [],
+          "title": "Astro build and image engine",
+          "modelRef": "astro",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Loads Markdown collections, validates schemas, renders static routes and components, processes images, and emits the dist tree."
+          },
+          "tags": [
+            "external"
+          ],
+          "metadata": {
+            "ownership": "External dependency; implementation is outside this repository"
+          },
+          "technology": "Astro CLI and module APIs",
+          "kind": "externalProcess"
+        }
+      ],
+      "hash": "AoCJcdo6IAJI6nR9PemNPAuuNC_Pae0W63v3Y2hNO2w"
+    },
+    "publishing": {
+      "_type": "element",
+      "tags": null,
+      "links": null,
+      "_stage": "computed",
+      "sourcePath": "model.c4",
+      "description": null,
+      "title": "Production and preview publication",
+      "id": "publishing",
+      "autoLayout": {
+        "direction": "TB"
+      },
+      "edges": [
+        {
+          "id": "li1a3a",
+          "parent": null,
+          "source": "project.delivery",
+          "target": "astro",
+          "label": "Builds static output with per-target environment",
+          "relations": [
+            "1yasxh3"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "npm CLI"
+        },
+        {
+          "id": "3tmpis",
+          "parent": null,
+          "source": "project.paths",
+          "target": "astro",
+          "label": "Installs build-time Markdown link visitor",
+          "relations": [
+            "rex48k"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "Remark plugin"
+        },
+        {
+          "id": "lxqb71",
+          "parent": null,
+          "source": "project.delivery",
+          "target": "pages",
+          "label": "Publishes or removes branch-backed sites",
+          "relations": [
+            "ni12zz"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "GitHub Actions"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "project",
+          "parent": null,
+          "level": 0,
+          "children": [
+            "project.delivery",
+            "project.paths"
+          ],
+          "inEdges": [],
+          "outEdges": [
+            "li1a3a",
+            "3tmpis",
+            "lxqb71"
+          ],
+          "title": "Reading list",
+          "modelRef": "project",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Builds a static collaborative reading-list website from typed Markdown collections. Astro generates the home page, publication index, individual reading entries and general content pages; repository components own presentation, base-path handling and image choices. Contributions are Git changes, with GitHub Actions publishing production and pull-request preview sites."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "astro.config.mjs",
+              "src/content.config.ts",
+              "src/pages/index.astro"
+            ],
+            "ownership": "Repository-maintained site code delegates content loading, static route generation and image transformation to Astro. News and social-sharing components remain in the tree from the broader site template, but the inspected reading-list routes do not import them. No commit-by-commit authorship claim is made.",
+            "sourceRevision": "4a51fcde69ee7982bc59778823656cd3dbbab418"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/astro.config.mjs",
+              "title": "astro.config.mjs"
+            },
+            {
+              "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/content.config.ts",
+              "title": "src/content.config.ts"
+            },
+            {
+              "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/pages/index.astro",
+              "title": "src/pages/index.astro"
+            }
+          ],
+          "technology": "Astro; TypeScript; Markdown; GitHub Actions",
+          "kind": "repository",
+          "depth": 1,
+          "navigateTo": "subsystems"
+        },
+        {
+          "id": "project.delivery",
+          "parent": "project",
+          "level": 1,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [
+            "li1a3a",
+            "lxqb71"
+          ],
+          "title": "Build configuration and Pages publication",
+          "modelRef": "project.delivery",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Declares Node/npm/TypeScript development configuration and two Actions workflows. Production builds publish dist while preserving PR preview directories; same-repository PRs build and deploy under a numbered base path, closed PRs remove previews, and fork PRs receive a build check."
+          },
+          "tags": [
+            "build"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "package.json",
+              ".github/workflows/deploy.yml",
+              ".github/workflows/preview.yml"
+            ],
+            "ownership": "Repository-maintained implementation in inspected tree"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/package.json",
+              "title": "package.json"
+            },
+            {
+              "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/.github/workflows/deploy.yml",
+              "title": ".github/workflows/deploy.yml"
+            },
+            {
+              "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/.github/workflows/preview.yml",
+              "title": ".github/workflows/preview.yml"
+            }
+          ],
+          "technology": "npm; GitHub Actions; GitHub Pages",
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.paths",
+          "parent": "project",
+          "level": 1,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [
+            "3tmpis"
+          ],
+          "title": "Deployment-base URL adaptation",
+          "modelRef": "project.paths",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Normalizes configured SITE_URL/BASE_PATH, prefixes component URLs through withBase, and rewrites root-relative Markdown links, images and definitions through a remark visitor."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "astro.config.mjs",
+              "src/utils/base.ts",
+              "remark-base-links.mjs"
+            ],
+            "ownership": "Repository-maintained implementation in inspected tree"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/astro.config.mjs",
+              "title": "astro.config.mjs"
+            },
+            {
+              "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/utils/base.ts",
+              "title": "src/utils/base.ts"
+            },
+            {
+              "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/remark-base-links.mjs",
+              "title": "remark-base-links.mjs"
+            }
+          ],
+          "technology": "Astro config; unist-util-visit",
+          "kind": "subsystem"
+        },
+        {
+          "id": "pages",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "lxqb71"
+          ],
+          "outEdges": [],
+          "title": "GitHub Actions and Pages",
+          "modelRef": "pages",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Runs configured build jobs and serves production/preview static artifacts from gh-pages. Publishing actions own branch deployment mechanics."
+          },
+          "tags": [
+            "external"
+          ],
+          "metadata": {
+            "ownership": "External dependency; implementation is outside this repository"
+          },
+          "technology": "Workflow jobs; gh-pages branch; HTTP",
+          "kind": "externalService"
+        },
+        {
+          "id": "astro",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "li1a3a",
+            "3tmpis"
+          ],
+          "outEdges": [],
+          "title": "Astro build and image engine",
+          "modelRef": "astro",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Loads Markdown collections, validates schemas, renders static routes and components, processes images, and emits the dist tree."
+          },
+          "tags": [
+            "external"
+          ],
+          "metadata": {
+            "ownership": "External dependency; implementation is outside this repository"
+          },
+          "technology": "Astro CLI and module APIs",
+          "kind": "externalProcess"
+        }
+      ],
+      "hash": "9KX8L-eRqbWmyTtuyoF01w_RCAKEOKg2Nv77wgkU-6E"
+    },
+    "retained_source": {
+      "_type": "element",
+      "tags": null,
+      "links": null,
+      "viewOf": "project.retained",
+      "_stage": "computed",
+      "sourcePath": "model.c4",
+      "description": null,
+      "title": "Retained but unmounted template source",
+      "id": "retained_source",
+      "autoLayout": {
+        "direction": "TB"
+      },
+      "edges": [
+        {
+          "id": "1k949uj",
+          "parent": null,
+          "source": "project.retained.news",
+          "target": "project.images",
+          "label": "Resolves card images if the retained feature is mounted",
+          "relations": [
+            "1ffl2k8"
+          ],
+          "color": "gray",
+          "line": "dashed",
+          "head": "normal",
+          "technology": "TypeScript helper"
+        }
+      ],
+      "nodes": [
+        {
+          "id": "project.retained.news",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [
+            "1k949uj"
+          ],
+          "title": "News cards, categories and local search",
+          "modelRef": "project.retained.news",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Implements news publication/category helpers, card markup, pagination and a client search widget. The widget lazily fetches a configured news index, normalizes tokens, filters cards, suppresses stale async responses and writes q into browser history. The current content configuration declares only pages and reading; no news route or index producer is tracked."
+          },
+          "tags": [
+            "legacy"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "src/utils/news.ts",
+              "src/components/NewsSearch.astro",
+              "src/components/CategoryChips.astro"
+            ],
+            "state": "If mounted, caches an index promise and holds query state in the browser URL and DOM.",
+            "ownership": "Repository-maintained implementation in inspected tree"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/utils/news.ts",
+              "title": "src/utils/news.ts"
+            },
+            {
+              "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/components/NewsSearch.astro",
+              "title": "src/components/NewsSearch.astro"
+            },
+            {
+              "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/components/CategoryChips.astro",
+              "title": "src/components/CategoryChips.astro"
+            }
+          ],
+          "technology": "Browser fetch/history; Astro",
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.retained.sharing",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [],
+          "outEdges": [],
+          "title": "Social link and clipboard controls",
+          "modelRef": "project.retained.sharing",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Builds Facebook/LinkedIn/X share URLs and a copy-link button with temporary success feedback. This component is implemented but is not imported by the inspected page routes."
+          },
+          "tags": [
+            "legacy"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "src/utils/share.ts",
+              "src/components/ShareButtons.astro"
+            ],
+            "ownership": "Repository-maintained implementation in inspected tree"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/utils/share.ts",
+              "title": "src/utils/share.ts"
+            },
+            {
+              "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/components/ShareButtons.astro",
+              "title": "src/components/ShareButtons.astro"
+            }
+          ],
+          "technology": "URLSearchParams; Clipboard API",
+          "kind": "subsystem"
+        },
+        {
+          "id": "project.images",
+          "parent": null,
+          "level": 0,
+          "children": [],
+          "inEdges": [
+            "1k949uj"
+          ],
+          "outEdges": [],
+          "title": "Media lookup and responsive/social images",
+          "modelRef": "project.images",
+          "shape": "rectangle",
+          "color": "primary",
+          "style": {
+            "opacity": 15,
+            "size": "md"
+          },
+          "description": {
+            "txt": "Resolves content paths to imported image metadata, uses Astro to generate bounded responsive WebP copies and social JPEG crops, and passes GIFs or unresolvable paths through. MediaImage chooses the optimized Astro Image component or ordinary img output."
+          },
+          "tags": [
+            "owned"
+          ],
+          "metadata": {
+            "sourcePaths": [
+              "src/utils/images.ts",
+              "src/utils/media.ts",
+              "src/components/MediaImage.astro"
+            ],
+            "ownership": "Repository-maintained implementation in inspected tree"
+          },
+          "links": [
+            {
+              "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/utils/images.ts",
+              "title": "src/utils/images.ts"
+            },
+            {
+              "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/utils/media.ts",
+              "title": "src/utils/media.ts"
+            },
+            {
+              "url": "https://github.com/dzackgarza/reading-list/blob/4a51fcde69ee7982bc59778823656cd3dbbab418/src/components/MediaImage.astro",
+              "title": "src/components/MediaImage.astro"
+            }
+          ],
+          "technology": "Astro assets; import.meta.glob",
+          "kind": "subsystem"
+        }
+      ],
+      "hash": "tSzxaifTwtQPNXEaW-9T8iPRe38LEG9MxmOvjcS32wQ"
+    }
+  },
+  "deployments": {
+    "elements": {},
+    "relations": {}
+  },
+  "imports": {},
+  "manualLayouts": {}
+}
