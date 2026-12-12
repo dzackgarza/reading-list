@@ -20,11 +20,11 @@ Copy [the entry template](src/content/reading/_template.md) to a descriptive fil
 
 Write `reason` as a self-contained mathematical annotation. Begin with the objects, hypotheses and result. Give the theorem, section or example number in the cited version. For a construction, specify its input and output. For an algorithm, state what it computes or certifies. For a book or survey, identify a specific construction or comparison and its chapter.
 
-Use declarative sentences. Omit rhetorical questions, suspense, instructions to the reader and promises of usefulness. State a genuine open problem with its known hypotheses and identify what remains open. Distinguish the source’s result from a proposed application.
+State the result directly. A genuine mathematical question can follow it when the connection is clear. Omit rhetorical openings, suspense and promises of usefulness.
 
 Typeset the mathematical content in MathJax in both the index and the notes. Define symbols locally. Write a map with its domain and codomain, an action with its group and space, or a bound with its range of validity. Put each complete expression inside one pair of delimiters. Typesetting a parameter alone leaves the main assertion unspecified.
 
-State the exact result before giving its application. Preserve the hypotheses, the map and every asserted property when adding research context. If the source proves injectivity and identifies the image, state both. Give a separate consequence for the research problem in the annotation itself, including any additional hypotheses.
+Preserve the hypotheses, the map and every asserted property when adding research context. If the source proves injectivity and identifies the image, state both. Explain the connection to a current problem in the annotation itself. A consequence, an analogy or a natural follow-up question can supply that connection.
 
 For example, [Allcock and Dolgachev, Theorem 5.7(2)](https://arxiv.org/pdf/1809.07819#page=21) determines the restriction homomorphism. The second paragraph applies it to the [realization of finite actions on Coble covers](https://github.com/dzackgarza/research/issues/860).
 
@@ -32,7 +32,7 @@ For example, [Allcock and Dolgachev, Theorem 5.7(2)](https://arxiv.org/pdf/1809.
 >
 > Over $\mathbb C$, let $\pi:X\to S$ be the K3 double cover with deck involution $\iota$. A finite subgroup $H\subseteq\operatorname{Aut}(X)$ commuting with $\iota$ descends to $S$. By injectivity of restriction, an element of $H$ acts trivially on $C$ precisely when it descends to the identity on $S$, hence precisely when it is a deck transformation. Thus $H/(H\cap\langle\iota\rangle)$ embeds in $(\mathbb Z/2)^{\ast 4}\rtimes S_4$. In particular, if $\iota\notin H$, the action of $H$ on $C$ is faithful.
 >
-> Suppose a polarization-preserving involution of $S$ admits an involutive lift $g$ to $X$. The lifts $g$ and $\iota g$ induce the same action on $C$. On the anti-invariant period lattice $T_{\mathrm{Co}}$, their actions are $g^*$ and $-g^*$. Thus the fixed lattice of $\iota g$ is exactly $\ker(g^*+1)$ in $T_{\mathrm{Co}}$. If $g^*=1$ there, $\langle g\rangle$ acts faithfully on $C$ and trivially on the period lattice.
+> Suppose a polarization-preserving involution of $S$ admits an involutive lift $g$ to $X$. The lifts $g$ and $\iota g$ induce the same action on $C$. On the anti-invariant period lattice $T_{\mathrm{Co}}$, their actions are $g^*$ and $-g^*$. Thus the fixed lattice of $\iota g$ is exactly $\ker(g^*+1)$ in $T_{\mathrm{Co}}$. If $g^*=1$ there, $\langle g\rangle$ acts faithfully on $C$ and trivially on the period lattice. It would be interesting to determine which involutions of $S$ admit such a lift.
 
 Use a YAML block scalar (`reason: >-`) to preserve TeX backslashes. Put longer derivations and source links in the Markdown body. Check that the index alone states the result and that the notation renders there and on the entry page.
 
@@ -44,13 +44,13 @@ Name the hypotheses behind a consequence. Attribute a published conjecture to it
 
 ## READ006 · Distinguish results, deductions and conjectures
 
-Cite the source at the statement it establishes. Derive consequences from the stated hypotheses. For a conjecture, give the precise assertion and the evidence for it. For a research direction, name the construction or calculation and explain what its outcome would decide. Attribute a suggestion to the authors only when the source makes it.
+Cite the source at the statement it establishes. Give the argument for a deduction. “The calculation suggests…” introduces an inference from the mathematics. “The authors conjecture…” attributes a claim to the authors and requires a citation.
 
-## READ007 · Develop the idea and locate the uncertainty
+## READ007 · Let the mathematics motivate the question
 
-State what you expect to happen and why. Give a calculation, a construction or an example that bears on the proposal. Explain what its outcome would settle for the research problem. If the evidence supports competing possibilities, identify a case that distinguishes them.
+A specific follow-up question can stand on its own. When the preceding result makes the motivation clear, one sentence can suffice. For example, “The two lifts act with opposite signs on the period lattice. This suggests comparing their fixed lattices.” A prediction or a proposed method is optional.
 
-Qualify the exact step that needs proof. In the example above, the opposite signs follow from the deck action. The existence of a lift acting trivially on the period lattice needs investigation. Cut qualifications whose only purpose is to distance the source or the writer from the proposal.
+Use ordinary scientific language. “It would be interesting to determine whether…” expresses interest in a question. “The proof leaves open whether…” identifies a limit of that argument. “The problem remains open” makes a broader claim about the literature. Check the current literature before making that claim.
 
 ## READ003 · Identify the work
 

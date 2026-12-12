@@ -9,6 +9,6 @@ Give the citation, source URL and date added. Choose a `format` and mathematical
 
 In `reason`, state the objects, hypotheses and result directly. Cite its theorem or section and specify how it bears on a current research problem. Use MathJax for complete expressions. Put longer arguments and links below the front matter.
 
-For a research direction, state the mathematical problem, the evidence for a proposed answer and what would settle it. See READ001 and READ005–READ007 in the contributor guide.
+A natural follow-up question can explain the relevance of a result. State what suggests the question if the connection needs explanation. See READ001 and READ005–READ007 in the contributor guide.
 
 Remove `draft: true`, open a pull request and check the preview.
