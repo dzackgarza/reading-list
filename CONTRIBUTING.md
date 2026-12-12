@@ -20,13 +20,13 @@ Use the Markdown body for further reading notes. Give the section, theorem or ex
 
 ## READ002 · Separate evidence from interpretation
 
-Keep the authors’ abstract or preface separate from the recommendation. Include the complete text when available for reuse. Preserve wording, paragraph breaks, notation and attribution. Use `abstract` or `preface` for supplied text and `abstractUrl` or `prefaceUrl` for the original passage. Link directly to the source when the text must be read there. Check the version against the citation. Use MathJax delimiters for mathematical expressions.
+Keep the authors’ abstract or preface separate from the recommendation. Include the complete text when available for reuse. Preserve wording, paragraph breaks, notation and attribution. Use `abstract` or `preface` for supplied text and `abstractUrl` or `prefaceUrl` for the original passage. Link directly to the source when the text must be read there. When you supply only part of the text, set `excerpt: true` and link to the complete passage. Check the version against the citation. The site retrieves the arXiv abstract automatically when the entry identifies an arXiv version and supplies no abstract of its own. Use MathJax delimiters for mathematical expressions.
 
 Name the hypotheses behind a consequence. Attribute a conjecture to its source and check its present status before calling it open. If the question is yours, say so. A paper can be worth reading for a method even after someone has settled its main question.
 
 ## READ003 · Identify the work
 
-Give the full `title`, ordered `authors`, publication `year`, `venue`, canonical `url`, and the date you added it as `addedDate` in YYYY-MM-DD form. Use the cited version’s year. Supply the bare `doi` when available. For an arXiv version, use its abstract page as the primary URL or put the identifier in `arxiv` alongside the publisher URL. Keep legacy identifiers such as `math/0311048` intact.
+The template requires `title`, `url`, `addedDate`, `format`, at least one tag and a `reason`. Give the full `title`, ordered `authors`, publication `year`, `venue`, canonical `url`, and the date you added it as `addedDate` in YYYY-MM-DD form. Use the cited version’s year. Supply the bare `doi` when available. For an arXiv version, use its abstract page as the primary URL or put the identifier in `arxiv` alongside the publisher URL. Keep legacy identifiers such as `math/0311048` intact.
 
 Choose one `format` for the cited work. An arXiv deposit can be a published paper, a survey or a book.
 
