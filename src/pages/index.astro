@@ -8,27 +8,16 @@ const entries = await getReadingEntries();
 ---
 
 <BaseLayout title={site.name}>
-  <section class="hero">
-    <div class="wrap">
-      <p class="eyebrow">{site.tagline}</p>
-      <h1>My math reading list</h1>
-      <p class="lede">Papers, books, and notes I want to come back to.</p>
-      <div class="actions">
-        <a class="btn btn-accent" href={withBase('/reading/')}>Browse the list</a>
-      </div>
-    </div>
-  </section>
-  <section class="section">
-    <div class="wrap">
-      <div class="section-header section-title-row"><h2>Recently added</h2><span class="heading-line" aria-hidden="true"></span></div>
-      {entries.length ? <div class="entries">
-        {entries.slice(0, 8).map((entry) => <ReadingEntryCard entry={entry} heading="h3" />)}
-      </div> : <p class="empty">The list is ready for its first contribution.</p>}
-      <p class="more"><a class="btn" href={withBase('/reading/')}>View the full reading list</a></p>
-    </div>
-  </section>
+  <div class="index-heading">
+    <h1>Reading list</h1>
+    <a href={withBase('/reading/')}>Browse all {entries.length} works →</a>
+  </div>
+  <h2 class="label">Recently added</h2>
+  {entries.length
+    ? entries.slice(0, 8).map(entry => <ReadingEntryCard entry={entry} heading="h3" />)
+    : <p>The list is ready for its first contribution.</p>}
 </BaseLayout>
 
 <style>
-.hero{background:linear-gradient(135deg,var(--color-primary),var(--color-primary-dark));color:white}.hero .wrap{padding-top:clamp(4rem,9vw,7rem);padding-bottom:clamp(4rem,9vw,7rem)}.hero h1{max-width:18ch;margin:0;color:white;font-size:clamp(2.5rem,6vw,4.5rem);line-height:1.05}.eyebrow{color:var(--color-on-primary-muted);font-weight:700;text-transform:uppercase;letter-spacing:.08em}.lede{max-width:42rem;color:var(--color-on-primary-muted);font-size:1.2rem}.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}.entries{display:grid;gap:1rem}.empty{padding:2rem;background:var(--color-bg-alt);border-radius:var(--radius)}.more{text-align:center;margin-top:2rem}
+  h2 { border-bottom: 1px solid var(--ink); padding-bottom: .9rem; margin: 0; }
 </style>

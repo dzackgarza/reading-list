@@ -29,5 +29,12 @@ const hasBody = (entry.body?.trim().length ?? 0) > 0;
   </article>
 </BaseLayout>
 <style>
-.article{max-width:52rem;padding-top:2rem;padding-bottom:4rem}.authors{font-size:1.15rem;font-weight:600;color:var(--color-text-muted)}dl{display:grid;grid-template-columns:9rem 1fr;gap:.5rem 1rem;padding:1rem 0;border-block:1px solid var(--color-border)}dt{font-weight:700;color:var(--color-text-muted)}dd{margin:0}.summary{font-size:1.15rem}.tags{display:flex;flex-wrap:wrap;gap:.5rem}.tags span{padding:.2rem .7rem;border-radius:99px;background:var(--color-bg-alt)}
+  .article { max-width: 68ch; margin-inline: auto; padding-block: 1.75rem; overflow-wrap: anywhere; }
+  .authors { font-weight: 500; font-size: 1.1rem; }
+  dl { display: grid; grid-template-columns: auto 1fr; gap: .5rem 1.5rem; padding-block: 1rem; border-block: 1px solid var(--color-border); font-size: .93rem; }
+  dt { color: var(--color-text-muted); }
+  dd { margin: 0; }
+  .summary { font: 1.35rem/1.45 var(--book); }
+  .tags { display: flex; gap: .4rem 1rem; flex-wrap: wrap; font-size: .9rem; color: var(--color-text-muted); }
+  h2 { margin: 2rem 0 0; font-size: 2rem; }
 </style>
