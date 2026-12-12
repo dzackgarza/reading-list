@@ -1,6 +1,18 @@
 # Contributing a reading
 
-A reader has time for one paper. What will they know how to do after reading yours?
+If Zack has time for one paper, which question could he make progress on after reading it?
+
+## READ005 · Choose a work for a current question
+
+Start with [Zack’s recent GitHub activity](https://github.com/dzackgarza). Read the issues, discussions and changes behind the activity. Look for a problem he keeps returning to. A burst of maintenance commits tells you little about what he wants to read.
+
+Give particular weight to the [research book](https://github.com/dzackgarza/research/blob/HEAD/writing/index.md). Follow an open question into the chapter that develops it. Check what the chapter already proves, which step remains and what the bibliography already covers. Look at related computations and drafts in the research repository. Use [Zack’s website](https://dzackgarza.com/), [papers and preprints](https://dzackgarza.com/papers/), and talks to trace longer-running interests.
+
+Choose the work that adds the most to what he already has. For example, if the question is how two compactifications compare, look for a paper that describes what happens to the same degeneration in both. A paper on a different class of surfaces may supply the missing argument. Check which hypotheses carry over.
+
+Make that connection explicit in `reason`. Name the question and the specific contribution of the work. Link to a public statement of the question when available. If the only connection is a shared subject tag, keep looking.
+
+## Add the entry
 
 Copy [the entry template](src/content/reading/_template.md) to a descriptive filename in `src/content/reading/`. Use one file per work. Open a pull request and inspect the entry in the index and on its own page.
 
