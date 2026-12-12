@@ -15,7 +15,7 @@ const home = withBase('/');
 // Which top-level item is active: the one whose own link (or one of its
 // children's) is the longest prefix of the current URL. Taking only the
 // most specific match means a section nested under another's URL (say
-// /news/category/guides/ under /news/) lights up its own item, not both.
+// /reading/example/ under /reading/) lights up its own item, not both.
 // Home only matches itself, or every page would match it.
 function matchLength(href: string): number {
 	const full = withBase(href);

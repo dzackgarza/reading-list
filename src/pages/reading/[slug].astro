@@ -1,12 +1,12 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageBanner from '../../components/PageBanner.astro';
-import { formatAddedDate } from '../../utils/reading';
+import { formatAddedDate, getReadingEntries, readingSlug } from '../../utils/reading';
 import { withBase } from '../../utils/base';
 export async function getStaticPaths() {
-  const entries = await getCollection('reading', ({ data }) => !data.draft && !data.slug?.startsWith('_'));
-  return entries.map((entry) => ({ params: { slug: entry.data.slug ?? entry.id.replace(/\.md$/, '') }, props: { entry } }));
+  const entries = await getReadingEntries({ forRoutes: true });
+  return entries.map((entry) => ({ params: { slug: readingSlug(entry) }, props: { entry } }));
 }
 const { entry } = Astro.props;
 const { Content } = await render(entry);

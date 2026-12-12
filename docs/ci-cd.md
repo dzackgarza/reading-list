@@ -8,7 +8,7 @@ For the click-by-click setup see the [README](../README.md#start-a-new-site-from
 
 ```
                      ┌──────────────────────── gh-pages branch ────────────────────────┐
-push to main ──────► │  index.html, news/, _astro/, 404.html …     ← deploy.yml        │
+push to main ──────► │  index.html, reading/, _astro/, 404.html …     ← deploy.yml        │
                      │  .nojekyll                                                      │
 PR #12 opened/push ► │  pr-preview/pr-12/  (a full site built for that subpath)        │ ◄── preview.yml
 PR #12 closed ─────► │  pr-preview/pr-12/  removed                                     │
@@ -46,7 +46,7 @@ Every internal URL the site emits is built against Astro's `base`:
 
 | Build | `BASE_PATH` | Site served at |
 | --- | --- | --- |
-| Local `npm run dev` | default in `astro.config.mjs` (`/Web-Blueprints`) | `http://localhost:4321/Web-Blueprints/` |
+| Local `npm run dev` | default in `astro.config.mjs` (`/reading-list`) | `http://localhost:4321/reading-list/` |
 | Production (`deploy.yml`) | `/${{ repo name }}` | `https://<owner>.github.io/<repo>/` |
 | Preview (`preview.yml`) | `/${{ repo name }}/pr-preview/pr-<n>` | `…/<repo>/pr-preview/pr-<n>/` |
 | Custom domain | repository variable `BASE_PATH=/` | `https://www.example.com/` |

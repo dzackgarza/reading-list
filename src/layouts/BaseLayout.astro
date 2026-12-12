@@ -20,7 +20,7 @@ interface Props {
 	image?: string;
 	/** Which part of the image the share crop keeps (default center). */
 	imageFocus?: SocialFocus;
-	/** "article" for news posts, otherwise "website". */
+	/** "article" for articles, otherwise "website". */
 	type?: 'website' | 'article';
 }
 
@@ -387,7 +387,7 @@ const noindex = !site.indexable || Boolean(prNumber);
 	}
 
 	/* ------------------------------------------------------------------
-	   Long-form text (Markdown pages and news posts)
+	   Long-form text (Markdown pages and reading entries)
 	   ------------------------------------------------------------------ */
 	.prose {
 		font-size: 1.125rem;

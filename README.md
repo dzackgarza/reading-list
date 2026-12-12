@@ -1,6 +1,6 @@
 # Reading List
 
-[Architecture map](ARCHITECTURE.md) — implemented subsystems, source references, diagrams and machine-readable model.
+[Architecture snapshot](ARCHITECTURE.md) — source-pinned diagrams and model of the initial reading-list conversion. See the [developer guide](docs/developer-guide.md) for the current publication model.
 
 
 A collaborative, static reading list. Each publication is a Markdown file in `src/content/reading/`; additions arrive as pull requests, are checked by GitHub Actions, and appear on the live site automatically when merged to `main`.

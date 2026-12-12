@@ -15,7 +15,7 @@ npx astro dev --background
 Manage it with `astro dev stop`, `astro dev status`, and `astro dev logs`.
 
 The site is served under its base path: open
-`http://localhost:4321/Web-Blueprints/`. The bare root 404s; that's expected.
+`http://localhost:4321/reading-list/`. The bare root 404s; that's expected.
 
 `npm run build` is the correctness check CI runs; it also validates every
 content file against `src/content.config.ts`.
