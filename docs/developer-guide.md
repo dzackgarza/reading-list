@@ -87,6 +87,9 @@ and Markdown notes.
 
 ## Styling
 
+Use [The annotated index](design.md) for the visual direction, browsing
+examples and [responsive study](reading-list.html).
+
 **Design tokens** live in the `:root` block of `src/layouts/BaseLayout.astro`
 (`--color-primary`, `--color-accent`, fonts, radius, shadows, max width,
 section padding, button colors). Components use the tokens, never raw
