@@ -2,7 +2,7 @@
 
 Use [the specification](spec.md) and [contribution guide](../../CONTRIBUTING.md) together. Deliver the collection, schema, cards, details, archive and contributor examples as one unit so that published records always match their reader.
 
-Use Astro’s collection schema to validate a single vocabulary for formats and topics. Keep canonical publication links separate from arXiv identifiers. Obtain abstract metadata from the [arXiv API](https://info.arxiv.org/help/api/user-manual.html) by identifier. Preserve source text and provide direct links to original passages. Use the shared layout and MathJax. Retain search and URL state. Use standard array ordering and slicing in the browser to page the filtered set.
+Use Astro’s collection schema to validate a single vocabulary for formats and topics. Keep canonical publication links separate from arXiv identifiers. Obtain abstract metadata from the [arXiv API](https://info.arxiv.org/help/api/user-manual.html) by identifier. For other editions use attributed abstract and preface fields or links to publisher front matter. Follow the display defaults in the specification. Preserve source text and provide direct links to original passages. Use the shared layout and MathJax. Retain search and URL state. Use standard array ordering and slicing in the browser to page the filtered set.
 
 ## Acceptance
 

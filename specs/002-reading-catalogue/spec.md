@@ -19,3 +19,11 @@ Keep the search, subject, format and order controls together, wrapping on phones
 Exercise the published bibliography and a separate collection of several hundred works through the same archive. Check first, middle, last and partial pages, counts, sorting across page boundaries, combined filters, empty results, reset, detail navigation, reload and return. Inspect the visible icons, source text, mathematical notation and recommendations at desktop and phone widths.
 
 [arXiv](https://arxiv.org/list/math/recent) shows subjects and bounded pages. [Zotero](https://www.zotero.org/support/searching) narrows results during typing. Keep these familiar interactions together. A single catalogue lets a paper belong to several subjects without duplicating it. Separate [source abstracts](https://arxiv.org/abs/math/0311048) from the personal reason to read so the reader can judge each independently.
+
+## Display defaults
+
+Show the abstract first and the preface second when both exist. For each, use supplied source text and its attribution link, or a direct passage link when only a link is available. An arXiv abstract belongs to the linked arXiv version. Omit a section when neither text nor a passage link exists. The recommendation and citation stand on their own.
+
+Use an open book for a textbook, a printed page for a paper, a clock on a page for a preprint, a bound volume for a monograph, a notebook for lecture notes, a compass for a survey, a graduation cap for a thesis and a pen for a manuscript.
+
+Compare titles and first authors as printed with English numeric collation at base sensitivity. Resolve final ties by identifier in code point order. Reload restores the selected page, query, subject, format and order. Leave scroll restoration to the browser, with the selected entry in view on Back.
