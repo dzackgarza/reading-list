@@ -32,7 +32,7 @@ For example, [Allcock and Dolgachev, Theorem 5.7(2)](https://arxiv.org/pdf/1809.
 >
 > Over $\mathbb C$, let $\pi:X\to S$ be the K3 double cover with deck involution $\iota$. A finite subgroup $H\subseteq\operatorname{Aut}(X)$ commuting with $\iota$ descends to $S$. By injectivity of restriction, an element of $H$ acts trivially on $C$ precisely when it descends to the identity on $S$, hence precisely when it is a deck transformation. Thus $H/(H\cap\langle\iota\rangle)$ embeds in $(\mathbb Z/2)^{\ast 4}\rtimes S_4$. In particular, if $\iota\notin H$, the action of $H$ on $C$ is faithful.
 >
-> For an action preserving the pullback of a degree-two polarization, the separate question is whether $H$ acts faithfully on the Coble period lattice $T_{\mathrm{Co}}$. The restriction theorem determines the kernel on $C$ and leaves $\ker(H\to O(T_{\mathrm{Co}}))$ to be computed.
+> I propose comparing the two lifts of a polarization-preserving involution of $S$ that admits an involutive lift $g$ to $X$. The lifts $g$ and $\iota g$ induce the same action on $C$. On the anti-invariant period lattice $T_{\mathrm{Co}}$, their actions are $g^*$ and $-g^*$. Thus the fixed lattice of $\iota g$ is exactly $\ker(g^*+1)$ in $T_{\mathrm{Co}}$. If $g^*=1$ there, $\langle g\rangle$ acts faithfully on $C$ and trivially on the period lattice.
 
 Use a YAML block scalar (`reason: >-`) to preserve TeX backslashes. Put longer derivations and source links in the Markdown body. Check that the index alone states the result and that the notation renders there and on the entry page.
 
@@ -40,7 +40,17 @@ Use a YAML block scalar (`reason: >-`) to preserve TeX backslashes. Put longer d
 
 Keep the authors’ abstract or preface separate from the recommendation. Include the complete passage whenever it is available. Preserve wording, paragraph breaks, notation and attribution. Use `abstract` or `preface` for supplied text and `abstractUrl` or `prefaceUrl` for the original passage. To display the original pages in place, supply a direct PDF link with its page anchor and set `sourcePdf` to `abstract` or `preface`. For an abstract indexed by OpenAlex, set `openAlex` to the work identifier and verify the text against the original. Check the version against the citation. The site retrieves the arXiv abstract automatically when the entry identifies an arXiv version and supplies no abstract of its own. Use MathJax delimiters for mathematical expressions.
 
-Name the hypotheses behind a consequence. Attribute a conjecture to its source and check its present status before calling it open. If the question is yours, say so. A paper can be worth reading for a method even after someone has settled its main question.
+Name the hypotheses behind a consequence. Attribute a published conjecture to its source and check its present status before calling it open. A paper can be worth reading for a method even after someone has settled its main question.
+
+## READ006 · Take responsibility for the research proposal
+
+Cite the authors at the claim they establish. Give the argument for any consequence you draw. When you propose a direction, mark the change of voice once, for example with “I propose” or “I conjecture”. Develop the idea on its mathematical merits. You need no evidence that the authors envisaged your application. Credit them with suggesting it only if the text supports that attribution.
+
+## READ007 · Develop the idea and locate the uncertainty
+
+State what you expect to happen and why. Give a calculation, a construction or an example that bears on the proposal. Explain what its outcome would settle for the research problem. If the evidence supports competing possibilities, identify a case that distinguishes them.
+
+Qualify the exact step that needs proof. In the example above, the opposite signs follow from the deck action. The existence of a lift acting trivially on the period lattice needs investigation. Cut qualifications whose only purpose is to distance the source or the writer from the proposal.
 
 ## READ003 · Identify the work
 
