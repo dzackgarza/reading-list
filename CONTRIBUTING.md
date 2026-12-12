@@ -44,13 +44,11 @@ Name the hypotheses behind a consequence. Attribute a published conjecture to it
 
 ## READ006 · Distinguish results, deductions and conjectures
 
-Cite the source at the statement it establishes. Give the argument for a deduction. “The calculation suggests…” introduces an inference from the mathematics. “The authors conjecture…” attributes a claim to the authors and requires a citation.
+Apply [STANCE-22 in the shared mathematical writing policy](https://github.com/dzackgarza/ai/blob/main/opencode/skills/mathematics/writing/policy/references/authorial-stance.md#stance-22-follow-a-result-with-a-mathematical-question) to both the index annotation and the notes. Cite the source at the statement it establishes. Give the reason for a deduction in the annotation or the notes.
 
 ## READ007 · Let the mathematics motivate the question
 
-A specific follow-up question can stand on its own. When the preceding result makes the motivation clear, one sentence can suffice. For example, “The two lifts act with opposite signs on the period lattice. This suggests comparing their fixed lattices.” A prediction or a proposed method is optional.
-
-Use ordinary scientific language. “It would be interesting to determine whether…” expresses interest in a question. “The proof leaves open whether…” identifies a limit of that argument. “The problem remains open” makes a broader claim about the literature. Check the current literature before making that claim.
+For examples, see the [arXiv passages in STANCE-22](https://github.com/dzackgarza/ai/blob/main/opencode/skills/mathematics/writing/policy/references/authorial-stance.md#stance-22-follow-a-result-with-a-mathematical-question). In the Coble example, the opposite signs explain why the action on the curve can conceal a difference on the period lattice. The question about lifts can stand on its own. Check the current literature before describing a question as open.
 
 ## READ003 · Identify the work
 
