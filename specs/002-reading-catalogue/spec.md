@@ -6,7 +6,7 @@ Use the [annotated index](../../docs/design.md) on the home page and archive. Ea
 
 The title opens the citation and reading recommendation. Show the original abstract or preface separately with attribution and a source link. Include the full text when available for reuse. Link directly to the relevant passage for material restricted to the source. Prefer the original to an editorial synopsis. Preserve mathematical notation and use MathJax for expressions.
 
-The contribution guide, template and public instructions must agree on the entry fields. The guide explains how to give a researcher a reason to choose one work over another. Locate a specific mathematical move, explain what it makes possible, and distinguish results from conjecture and the reader’s own questions. Apply this to every current entry, including the zero-dispersion argument of Christ, Colliander and Tao.
+Require guidance in root `CONTRIBUTING.md`. Compare it with the template and public instructions to verify that all three agree on entry fields and their use. The guide explains how to give a researcher a reason to choose one work over another. Locate a specific mathematical move, explain what it makes possible, and distinguish results from conjecture and the reader’s own questions. Apply this to every current entry, including the zero-dispersion argument of Christ, Colliander and Tao.
 
 ## Browse a large collection
 
