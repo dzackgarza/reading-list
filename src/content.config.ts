@@ -20,7 +20,11 @@ const row = z.object({
 });
 
 const pages = defineCollection({
-	loader: glob({ pattern: '**shareImage: z.string().optional(),
+	loader: glob({ pattern: '**/*.md', base: './src/content/pages' }),
+	schema: z.object({
+		title: z.string(),
+		description: z.string().optional(),
+		shareImage: z.string().optional(),
 		cta: cta.optional(),
 		rows: z.array(row).optional(),
 	}),
