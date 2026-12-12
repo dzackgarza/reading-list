@@ -81,8 +81,8 @@ an ending `.md`. `src/utils/reading.ts` owns collection filtering, descending
 `addedDate` order, slugs and base-aware entry links. Listings exclude drafts;
 detail routes also exclude explicit slugs beginning with `_`. Home shows the
 latest eight; the archive shows all published entries. Both use
-`ReadingEntryCard.astro` for the same card, with page-specific heading level
-and date prefix. The detail page renders its own full publication metadata
+`ReadingEntryCard.astro`. Pass `entry` and set `heading` to `h3` on the
+home page or `h2` in the archive. The card labels the date added. The detail page renders its own full publication metadata
 and Markdown notes.
 
 ## Styling
@@ -111,12 +111,11 @@ specificity contest. Button colors work the same way: `.btn` reads `--btn-*`,
 and `.btn-primary` / `.btn-accent` only reassign them, so hover and focus
 rules are written once.
 
-**Per-page variations of a shared component: pass a class in.** Components
-accept `class` and put it on their root or inner wrapper (`PageBanner`,
-`FeatureRow`, `CtaBand`); the variant's styles live in that component, e.g.
-`.page-banner-narrow` in `PageBanner.astro`. A parent's scoped `<style>`
-can't reach elements a child component renders, so don't try to restyle a
-child's internals from the page.
+**Page banners.** Pass a title and optional eyebrow to `PageBanner`. Put
+supporting text in its default slot. Keep banner styling in the component.
+
+`FeatureRow` and `CtaBand` accept a `class` prop for per-page variations.
+Define each variant in the component’s scoped styles.
 
 **Absolutely positioned images:** `position: absolute; inset: …` doesn't
 stretch an `<img>` the way it stretches a `<div>`; replaced elements fall
