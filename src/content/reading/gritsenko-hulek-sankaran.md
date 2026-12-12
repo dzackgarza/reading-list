@@ -12,6 +12,6 @@ reason: >-
   For the Coble period lattice $T$, the discriminant group $T^\vee/T$ has exponent two. Hence $\sigma_r$ belongs to the stable group exactly when $-\sigma_r$ does, so every branch mirror for that group comes from a reflection in the group itself.
 ---
 
-For the [stable Coble group](https://github.com/dzackgarza/research/issues/876), the branch arrangement determines which reflections occur. Whether they generate the group is a further question. A product of reflections must reproduce the specified integral isometry, including its sign.
+For the [stable Coble group](https://github.com/dzackgarza/research/issues/876), the branch arrangement determines which reflections occur. The central element $-1$ acts trivially on the projective domain. Even if the reflections generate the projective image, generation of the stable group then hinges on whether a product of these reflections equals $-1$.
 
 In the survey’s quasi-pullback construction, a Borcherds product vanishing identically on a smaller domain is divided by the linear factors of the mirrors containing that domain before restriction. Each factor removed increases the weight by one. As in Dolgachev’s mirror construction, the relevant lattice is the orthogonal complement of the polarization. Here the arithmetic group determines which forms descend.
