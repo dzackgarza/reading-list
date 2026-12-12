@@ -24,13 +24,15 @@ Use declarative sentences. Omit rhetorical questions, suspense, instructions to 
 
 Typeset the mathematical content in MathJax in both the index and the notes. Define symbols locally. Write a map with its domain and codomain, an action with its group and space, or a bound with its range of validity. Put each complete expression inside one pair of delimiters. Typesetting a parameter alone leaves the main assertion unspecified.
 
-Give a concrete consequence for the research problem in the annotation itself. Identify what the result determines, rules out or leaves to compute. If the application needs another hypothesis, state it. A theorem statement and a link to a related question alone do not establish relevance.
+State the exact result before giving its application. Preserve the hypotheses, the map and every asserted property when adding research context. If the source proves injectivity and identifies the image, state both. Give a separate consequence for the research problem in the annotation itself, including any additional hypotheses.
 
-For example, [Allcock and Dolgachev, Theorem 5.7(2)](https://arxiv.org/pdf/1809.07819#page=21) gives a way to distinguish two kernels in the [geometric realization problem for finite actions on Coble covers](https://github.com/dzackgarza/research/issues/860).
+For example, [Allcock and Dolgachev, Theorem 5.7(2)](https://arxiv.org/pdf/1809.07819#page=21) determines the restriction homomorphism. The second paragraph applies it to the [realization of finite actions on Coble covers](https://github.com/dzackgarza/research/issues/860).
 
-> For the complex Hessian Coble surface $S$ with $t=1/16$, restriction to the invariant rational curve $C$ gives an injection $\operatorname{Aut}(S)\hookrightarrow\operatorname{Aut}(C)\cong\operatorname{PGL}_2(\mathbb C)$ (Theorem 5.7(2)). Thus for a finite group $H$ acting faithfully on the K3 double cover $\pi:X\to S$ and commuting with its deck involution $\iota$, the induced action on $C$ has kernel exactly $H\cap\langle\iota\rangle$. Indeed, an element acting trivially on $C$ descends to the identity on $S$, so it is a deck transformation.
+> Let $S$ be the Hessian Coble surface with $t=1/16$ over an algebraically closed field $k$ of characteristic zero. For the invariant rational curve $C$, restriction $\operatorname{Aut}(S)\to\operatorname{Aut}(C)\cong\operatorname{PGL}_2(k)$ is injective (Theorem 5.7(2)). Its image is $(\mathbb Z/2)^{\ast 4}\rtimes S_4$, where $S_4$ permutes the four free factors.
 >
-> For the degree-two realization problem, the remaining comparison is with $\ker(H\to O(T_{\mathrm{Co}}))$ on the Coble period lattice. If the action preserves the pulled-back polarization, an element acting nontrivially on $C$ but trivially on $T_{\mathrm{Co}}$ would exhibit a symmetry of the polarized surface invisible on the period lattice.
+> Over $\mathbb C$, let $\pi:X\to S$ be the K3 double cover with deck involution $\iota$. A finite subgroup $H\subseteq\operatorname{Aut}(X)$ commuting with $\iota$ descends to $S$. By injectivity of restriction, an element of $H$ acts trivially on $C$ precisely when it descends to the identity on $S$, hence precisely when it is a deck transformation. Thus $H/(H\cap\langle\iota\rangle)$ embeds in $(\mathbb Z/2)^{\ast 4}\rtimes S_4$. In particular, if $\iota\notin H$, the action of $H$ on $C$ is faithful.
+>
+> For an action preserving the pullback of a degree-two polarization, the separate question is whether $H$ acts faithfully on the Coble period lattice $T_{\mathrm{Co}}$. The restriction theorem determines the kernel on $C$ and leaves $\ker(H\to O(T_{\mathrm{Co}}))$ to be computed.
 
 Use a YAML block scalar (`reason: >-`) to preserve TeX backslashes. Put longer derivations and source links in the Markdown body. Check that the index alone states the result and that the notation renders there and on the entry page.
 
