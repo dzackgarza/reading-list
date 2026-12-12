@@ -32,7 +32,7 @@ For example, [Allcock and Dolgachev, Theorem 5.7(2)](https://arxiv.org/pdf/1809.
 >
 > Over $\mathbb C$, let $\pi:X\to S$ be the K3 double cover with deck involution $\iota$. A finite subgroup $H\subseteq\operatorname{Aut}(X)$ commuting with $\iota$ descends to $S$. By injectivity of restriction, an element of $H$ acts trivially on $C$ precisely when it descends to the identity on $S$, hence precisely when it is a deck transformation. Thus $H/(H\cap\langle\iota\rangle)$ embeds in $(\mathbb Z/2)^{\ast 4}\rtimes S_4$. In particular, if $\iota\notin H$, the action of $H$ on $C$ is faithful.
 >
-> I propose comparing the two lifts of a polarization-preserving involution of $S$ that admits an involutive lift $g$ to $X$. The lifts $g$ and $\iota g$ induce the same action on $C$. On the anti-invariant period lattice $T_{\mathrm{Co}}$, their actions are $g^*$ and $-g^*$. Thus the fixed lattice of $\iota g$ is exactly $\ker(g^*+1)$ in $T_{\mathrm{Co}}$. If $g^*=1$ there, $\langle g\rangle$ acts faithfully on $C$ and trivially on the period lattice.
+> Suppose a polarization-preserving involution of $S$ admits an involutive lift $g$ to $X$. The lifts $g$ and $\iota g$ induce the same action on $C$. On the anti-invariant period lattice $T_{\mathrm{Co}}$, their actions are $g^*$ and $-g^*$. Thus the fixed lattice of $\iota g$ is exactly $\ker(g^*+1)$ in $T_{\mathrm{Co}}$. If $g^*=1$ there, $\langle g\rangle$ acts faithfully on $C$ and trivially on the period lattice.
 
 Use a YAML block scalar (`reason: >-`) to preserve TeX backslashes. Put longer derivations and source links in the Markdown body. Check that the index alone states the result and that the notation renders there and on the entry page.
 
@@ -42,9 +42,9 @@ Keep the authors’ abstract or preface separate from the recommendation. Includ
 
 Name the hypotheses behind a consequence. Attribute a published conjecture to its source and check its present status before calling it open. A paper can be worth reading for a method even after someone has settled its main question.
 
-## READ006 · Take responsibility for the research proposal
+## READ006 · Distinguish results, deductions and conjectures
 
-Cite the authors at the claim they establish. Give the argument for any consequence you draw. When you propose a direction, mark the change of voice once, for example with “I propose” or “I conjecture”. Develop the idea on its mathematical merits. You need no evidence that the authors envisaged your application. Credit them with suggesting it only if the text supports that attribution.
+Cite the source at the statement it establishes. Derive consequences from the stated hypotheses. For a conjecture, give the precise assertion and the evidence for it. For a research direction, name the construction or calculation and explain what its outcome would decide. Attribute a suggestion to the authors only when the source makes it.
 
 ## READ007 · Develop the idea and locate the uncertainty
 

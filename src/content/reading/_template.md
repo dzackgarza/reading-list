@@ -10,7 +10,7 @@ tags: ["Arithmetic geometry", "Class field theory"]
 reason: >-
   State the objects, hypotheses and result, with a theorem or section number.
   Typeset complete expressions in MathJax. Specify the connection to a current research problem.
-  If you propose a direction, give your prediction, its basis and what it would settle.
+  For a research direction, give a concrete calculation and explain what it would decide.
 draft: true
 ---
 
