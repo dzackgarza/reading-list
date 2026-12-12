@@ -7,5 +7,6 @@ url: "https://arxiv.org/abs/1809.07819"
 addedDate: 2026-12-11
 tags: [Coble-surfaces, Enriques-surfaces, automorphisms, nef-cones, K3-surfaces]
 summary: "Studies nef cones, negative curves, and automorphism groups for Enriques and Coble surfaces arising from Hessian surfaces of cubic surfaces."
-notes: "A concrete geometric case study linking Coble surfaces, their automorphism groups, and the configuration of negative curves."
 ---
+
+A concrete geometric case study linking Coble surfaces, their automorphism groups, and the configuration of negative curves.
