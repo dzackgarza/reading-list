@@ -29,6 +29,8 @@ These are starting values for the shared layout tokens. Use the same type hierar
 
 ## Browsing a long list
 
+Apply this design to the full published collection at `/reading/`. Use the same masthead and annotated rows for the eight latest additions on the home page. Keep a prominent link from there to the full index. Carry the typography and palette through to each work’s detail page.
+
 Show the full collection with the newest additions first. Give the reader a single field labelled “Search by author, title, or topic” next to a Subject selector. [Numdam](https://www.numdam.org/journals/PMIHES/) separates search by field. A personal collection can combine those fields while keeping subjects available for exploration.
 
 Use the entries’ tags for the subject options. Start at “All subjects”. Match a typed fragment against titles, authors or tags without regard to case, then restrict the results to the selected subject. Update the count and rows together as the reader types. Keep the controls in place even when nothing matches. “Clear filters” restores the full list.
@@ -36,6 +38,8 @@ Use the entries’ tags for the subject options. Start at “All subjects”. Ma
 Try searching for Schramm. Select Probability, then clear the text. Other probability papers can now appear beside Schramm’s. Open his title for the full citation, date added, reading notes and source link. Browser Back restores the subject, search text and scroll position. The direct source link on the list lets the reader skip the detail page.
 
 ## Judging a change
+
+Verify the actual site with the complete collection. On the home page, follow the link to the index. Check the initial count against the published entries. Try the Schramm example, a query with no matches and a reset. Open a title partway down the list and return with Back. Check that the same entry is in view with the previous filters. Follow a publication link and compare its destination with the entry’s URL.
 
 Compare a short title such as *Higher Topos Theory* with Schramm’s long title at 390 and 1280 pixels. Can the reader follow the author line down the page, recognise a familiar work and see why to open an unfamiliar one? Check the filtered, empty and return views with the same entries.
 
