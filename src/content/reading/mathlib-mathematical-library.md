@@ -11,7 +11,7 @@ arxiv: "1910.09336"
 format: "paper"
 reason: >-
   Lean synthesizes an instance of a type class by applying a registered instance and recursively solving its instance arguments (§4).
-  For a first-quadrant double complex $K$ in an abelian category, the antidiagonal $i+j=n$ has $n+1$ terms. A local finiteness instance lets Lean infer the existence of the sums $\bigoplus_{i+j=n}K_{i,j}$ defining the total complex, using only finite coproducts.
+  For a first-quadrant double complex $K$ in an abelian category, the antidiagonal $i+j=n$ has $n+1$ terms. A local finiteness instance lets Lean infer the existence of the coproduct $\bigoplus_{i+j=n}K_{i,j}$. For an unbounded double complex with finite support on each antidiagonal, indexing the sum by the nonzero terms again requires only finite coproducts.
 ---
 
 In the [first-quadrant formalization](https://github.com/dzackgarza/lean-categories/blob/HEAD/FC05U045Probe.lean), both coordinates of each pair lie between $0$ and $n$. The injection into the finite square supplies the local `Finite` instance used by `firstQuadrantHasTotal`. The construction uses finiteness of the indexing set without choosing an ordering of its elements.

@@ -12,7 +12,7 @@ sourcePdf: preface
 format: "textbook"
 reason: >-
   On a projective K3 surface, reflections $s_R(x)=x+(x\cdot R)R$ in smooth rational curves $R$ generate the Weyl group. The intersection of the nef cone with the positive cone is a fundamental chamber (§4.2).
-  On a Coble cover with involution $\iota$, a reflection with $\iota(R)\ne R$ can move an invariant fibre candidate $f$ out of the invariant lattice. Indeed, if $f\cdot R<0$, then $\iota^*s_R(f)\ne s_R(f)$. This restricts which chamber changes preserve the two invariant fibre types.
+  Let $f$ be an isotropic class fixed by the Coble involution $\iota$, with $f\cdot R<0$ and $\iota(R)\ne R$. The reflection $s_R$ moves $f$ out of the invariant lattice. If the curves are disjoint, however, their reflections commute, so $s_Rs_{\iota(R)}$ preserves the invariant lattice and reverses both negative pairings.
 ---
 
 The [two fibre types](https://github.com/dzackgarza/research/issues/789) are orbits in the invariant lattice. For an invariant class $f$, the difference $\iota^*s_R(f)-s_R(f)$ equals $(f\cdot R)([\iota(R)]-[R])$. Distinct smooth rational curves on a K3 surface cannot have the same class, since their intersection is nonnegative and their self-intersections are negative.

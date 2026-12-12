@@ -11,7 +11,7 @@ doi: "10.4171/RMI/1449"
 format: "paper"
 reason: >-
   For a complex elliptic K3 surface $X$ with a zero section, Shimada computes the action $t_P^*$ on $\operatorname{NS}(X)$ of translation by a section $P$ in a fixed lattice basis (§4).
-  For two elliptic pencils with sections on a Coble cover, a translation in the first with $t_P^*F\ne F$ for the second fibre class $F$ preserves the first pencil and moves the second. It induces an automorphism of the Coble surface exactly when it commutes with the deck involution.
+  For two elliptic pencils with sections on a Coble cover, a translation in the first moves the second precisely when $t_P^*F\ne F$, where $F$ is the second fibre class. A translation descends precisely when it commutes with the deck involution. Which sections give translations that descend and move the second pencil?
 ---
 
 The [two invariant fibre types](https://github.com/dzackgarza/research/issues/789) give genus-one pencils. Applying the calculation to both requires a section of each. A class fixed by both translation groups lies in the intersection of $\ker(t_P^*-1)$ over their generators.

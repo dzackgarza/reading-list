@@ -12,7 +12,7 @@ sourcePdf: preface
 format: "textbook"
 reason: >-
   For a complex K3 surface $X$, an integral Hodge isometry of $H^2(X,\mathbb Z)$ is induced by a unique automorphism exactly when it takes a Kähler class to a Kähler class (Chapters 7–8).
-  Thus a finite group of Hodge isometries extending a prescribed Coble period action is realized on the cover if it fixes a common ample class. If these isometries commute with the deck action on cohomology, uniqueness forces the automorphisms to commute with the deck involution. They therefore descend to the Coble surface. If the common ample class is the pullback of the degree-two polarization, the descended action preserves its numerical class.
+  On a Coble cover, a finite group of integral Hodge isometries fixing a common ample class therefore acts by automorphisms. Commutation with the deck involution on cohomology implies commutation on the cover by uniqueness. If the fixed class is the pullback of an ample degree-two polarization, the action descends to the polarized surface. For a nef and big pullback, a reflection in a contracted curve can fix the class while exchanging adjacent chambers.
 ---
 
 In the [degree-two Coble family](https://github.com/dzackgarza/research/issues/860), let $\pi:X\to S$ be the cover and $h$ the polarization. If $\pi^*h$ is ample and fixed, it supplies the common class. A nef class on a wall can be fixed even by the reflection exchanging the adjacent chambers. In that case preserving the class alone does not establish the cone condition.

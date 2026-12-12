@@ -9,7 +9,7 @@ tags: ["Moduli spaces","K3 surfaces","Automorphic forms","Hodge theory"]
 format: "survey"
 reason: >-
   For a lattice $L$ of signature $(2,n)$ with $n\geq 6$ and an arithmetic subgroup $\Gamma\subset O^+(L)$, the branch locus in the type IV domain is the union of mirrors $r^\perp$ for negative vectors $r$ with $\sigma_r\in\Gamma$ or $-\sigma_r\in\Gamma$, where $\sigma_r$ is reflection in $r$ (formula (32)).
-  For the Coble period lattice $T$, the discriminant group $T^\vee/T$ has exponent two. Hence $\sigma_r$ belongs to the stable group exactly when $-\sigma_r$ does, so every branch mirror for that group comes from a reflection in the group itself.
+  For the Coble period lattice $T$, the discriminant group $T^\vee/T$ has exponent two, so both signs give the same action on it. Every branch mirror for the stable group therefore comes from a reflection in that group. Is the central isometry $-1$ itself a product of these reflections?
 ---
 
 For the [stable Coble group](https://github.com/dzackgarza/research/issues/876), the branch arrangement determines which reflections occur. The central element $-1$ acts trivially on the projective domain. Even if the reflections generate the projective image, generation of the stable group then hinges on whether a product of these reflections equals $-1$.
