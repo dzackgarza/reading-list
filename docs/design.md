@@ -8,7 +8,7 @@ Open the [visual study](reading-list.html) in a browser. It shows four sample ro
 
 **Recognition.** Keep the publication year, title, authors and annotation in the same places from one entry to the next. Borrow the repeated citation structure of [arXiv](https://arxiv.org/list/math/recent). A cover gallery gives too much weight to books with artwork. A bare citation table loses the reason someone saved a work.
 
-**Curiosity.** Write one invitation into the mathematics. For Green and Tao, explain how a pseudorandom majorant lets a density argument apply to the primes. For a long book, suggest a chapter to start with. Let the reader follow an idea into another field. Use the work’s own terms and preserve the title, accents and notation. Typeset each mathematical expression as a unit with MathJax.
+**Precision.** Follow [READ001](../CONTRIBUTING.md#read001--state-the-mathematics-directly) for the annotation. Preserve the title, accents and notation. Keep the mathematical statement legible in the index and on the detail page.
 
 **Continuity.** A reader who stops to look at one paper should return to the same place among its neighbours. Keep the list, the search and the current subject together.
 
@@ -25,7 +25,7 @@ Use the conventions of a printed journal. Set the name and “Mathematics” on 
 | Labels and authors | Plain sans serif, 14 px on 20 px |
 | Dates and interaction | Tabular years, underlined links on hover and a visible focus outline |
 
-These are starting values for the shared layout tokens. Use the same type hierarchy and text measure on detail pages. At desktop width, align years down the left margin. In the centre, stack the linked title, authors and invitation. Put the direct publication link on the right. Use “Open paper” or “Open book” when the format is known and “Open source” otherwise. On a phone, stack the controls, move the year beside the authors and place the source link after the annotation. Keep all actions visible without hover.
+These are starting values for the shared layout tokens. Use the same type hierarchy and text measure on detail pages. At desktop width, align years down the left margin. In the centre, stack the linked title, authors and annotation. Put the direct publication link on the right. Use “Open paper” or “Open book” when the format is known and “Open source” otherwise. On a phone, stack the controls, move the year beside the authors and place the source link after the annotation. Keep all actions visible without hover.
 
 ## Browsing a long list
 

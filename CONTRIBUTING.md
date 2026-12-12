@@ -1,6 +1,6 @@
 # Contributing a reading
 
-If Zack has time for one paper, which question could he make progress on after reading it?
+Select a work for its bearing on a current research problem. State the relevant mathematics in the index annotation.
 
 ## READ005 · Choose a work for a current question
 
@@ -10,25 +10,25 @@ Give particular weight to the [research book](https://github.com/dzackgarza/rese
 
 Choose the work that adds the most to what he already has. For example, if the question is how two compactifications compare, look for a paper that describes what happens to the same degeneration in both. A paper on a different class of surfaces may supply the missing argument. Check which hypotheses carry over.
 
-Make that connection explicit in `reason`. Name the question and the specific contribution of the work. Link to a public statement of the question when available. If the only connection is a shared subject tag, keep looking.
+In `reason`, identify the part of the problem that the result addresses. Give the precise connection, including any hypothesis that limits the application. Link to the public statement of the problem in the notes when available. A shared subject tag alone is insufficient.
 
 ## Add the entry
 
 Copy [the entry template](src/content/reading/_template.md) to a descriptive filename in `src/content/reading/`. Use one file per work. Open a pull request and inspect the entry in the index and on its own page.
 
-## READ001 · Give a mathematical reason to open the work
+## READ001 · State the mathematics directly
 
-Write `reason` for a researcher who knows the subject but has not read this text. Start with a difficulty, identify the step that resolves it, and say what the reader can carry into another problem. A single precise sentence can suffice. The index shows this passage.
+Write `reason` as a self-contained mathematical annotation. Begin with the objects, hypotheses and result. Give the theorem, section or example number in the cited version. For a construction, specify its input and output. For an algorithm, state what it computes or certifies. For a book or survey, identify a specific construction or comparison and its chapter.
 
-For example, a reader studying instability might want to know how to produce it when solitons are unavailable. In [Christ, Colliander and Tao](https://arxiv.org/abs/math/0311048), the defocusing nonlinear Schrödinger equation offers a way in.
+Use declarative sentences. Omit rhetorical questions, suspense, instructions to the reader and promises of usefulness. State a genuine open problem with its known hypotheses and identify what remains open. Distinguish the source’s result from a proposed application.
 
-> With dispersion suppressed, each spatial point evolves by a phase rotation whose speed depends on the initial amplitude. Nearly identical amplitudes drift out of phase. The small-dispersion estimate keeps that separation alive when the spatial term returns, giving a way to test uniform continuity of the solution map.
+Typeset the mathematical content in MathJax in both the index and the notes. Define symbols locally. Write a map with its domain and codomain, an action with its group and space, or a bound with its range of validity. Put each complete expression inside one pair of delimiters. Typesetting a parameter alone leaves the main assertion unspecified.
 
-“Compare the two equations” could accompany hundreds of papers. The phase rotation tells a reader which calculation to look for and why it matters.
+For example, [Allcock and Dolgachev, Theorem 5.7(2)](https://arxiv.org/pdf/1809.07819#page=21) identifies the action on the invariant curve.
 
-For a book, name the chapter or construction that would justify opening it. For a survey, identify a correspondence it makes clear. For a computational paper, explain what makes an infinite search finite or what the algorithm certifies. Choose the question that fits the work.
+> Let $S$ be the Hessian Coble surface with $t=1/16$ over an algebraically closed field $k$ of characteristic zero. For the invariant rational curve $C$, restriction $\operatorname{Aut}(S)\to\operatorname{Aut}(C)\cong\operatorname{PGL}_2(k)$ is injective (Theorem 5.7(2)). Its image is $(\mathbb Z/2)^{\ast 4}\rtimes S_4$, where $S_4$ permutes the four free factors.
 
-Use the Markdown body for further reading notes. Give the section, theorem or example where the argument turns. Explain which hypothesis a related result needs, how a construction changes under a different choice, or which obstruction survives. Link to another entry when the connection saves the reader a derivation. A long note earns its space by making those connections explicit.
+Use a YAML block scalar (`reason: >-`) to preserve TeX backslashes. Put longer derivations and source links in the Markdown body. Check that the index alone states the result and that the notation renders there and on the entry page.
 
 ## READ002 · Separate evidence from interpretation
 
