@@ -1,10 +1,4 @@
 ---
-/**
- * The page shell every page uses: <head> (title, description, canonical URL,
- * share-card tags), the header, the footer, the pull-request preview ribbon,
- * and the site's design tokens and shared styles (the <style is:global>
- * block below). See docs/developer-guide.md, "Styling".
- */
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import { site } from '../data/site';
@@ -15,12 +9,8 @@ import { shareImage, type SocialFocus } from '../utils/images';
 interface Props {
 	title: string;
 	description?: string;
-	/** Root-relative image path for the share card (og:image). Defaults to
-	 *  site.defaultShareImage. A 1200×630 crop is generated at build time. */
 	image?: string;
-	/** Which part of the image the share crop keeps (default center). */
 	imageFocus?: SocialFocus;
-	/** "article" for news posts, otherwise "website". */
 	type?: 'website' | 'article';
 }
 
@@ -29,14 +19,10 @@ const { title, description = site.description, image, imageFocus = 'center', typ
 const fullTitle = title === site.name ? title : `${title} | ${site.name}`;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
-// Share previews get a generated 1.91:1 crop (1200×630 from a large enough
-// original: the size Facebook, LinkedIn and X all display well). If the
-// image can't be processed, the original is used as-is and no size claimed.
 const sharePath = image ?? site.defaultShareImage;
 const share = await shareImage(sharePath, imageFocus);
 const ogImageURL = new URL(share?.src ?? withBase(sharePath), Astro.site);
 
-// Pull-request preview builds (preview.yml) set these.
 const prNumber = import.meta.env.PUBLIC_PR_NUMBER;
 const repoUrl = import.meta.env.PUBLIC_REPO_URL;
 const noindex = !site.indexable || Boolean(prNumber);
@@ -119,11 +105,6 @@ const noindex = !site.indexable || Boolean(prNumber);
 </html>
 
 <style is:global>
-	/* ------------------------------------------------------------------
-	   Design tokens. Change the look of the whole site here. Components
-	   only ever use these variables, never raw colors, so a rebrand is an
-	   edit to this block (docs/developer-guide.md, "Styling").
-	   ------------------------------------------------------------------ */
 	:root {
 		--color-primary: #1d4e89;
 		--color-primary-dark: #133761;
@@ -136,7 +117,6 @@ const noindex = !site.indexable || Boolean(prNumber);
 		--color-text: #2b2f36;
 		--color-text-muted: #6b7380;
 		--color-border: #e3e7ed;
-		/* Muted text on the dark primary background (banners). */
 		--color-on-primary-muted: #c9d8ec;
 
 		--font-heading: 'Avenir Next', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
@@ -148,13 +128,8 @@ const noindex = !site.indexable || Boolean(prNumber);
 
 		--max-width: 75rem;
 
-		/* Vertical padding of standard content sections. Change it here to
-		   adjust every section at once; add .pad-sm to one section to make
-		   that section tighter (see .pad-sm below for why it works this way). */
 		--content-section-padding: 3.5rem;
 
-		/* Button colors. .btn reads these; .btn-primary/.btn-accent only
-		   swap them, so hover/focus rules are written once. */
 		--btn-text: var(--color-primary);
 		--btn-bg: #ffffff;
 		--btn-border: var(--color-border);
@@ -213,9 +188,6 @@ const noindex = !site.indexable || Boolean(prNumber);
 		outline-offset: 2px;
 	}
 
-	/* ------------------------------------------------------------------
-	   Layout helpers
-	   ------------------------------------------------------------------ */
 	.wrap {
 		max-width: var(--max-width);
 		margin: 0 auto;
@@ -230,13 +202,6 @@ const noindex = !site.indexable || Boolean(prNumber);
 		background: var(--color-bg-alt);
 	}
 
-	/* Opts one section into tighter vertical padding: class="section pad-sm".
-	   It overrides the custom property, not `padding` itself. That matters:
-	   Astro adds a hidden attribute to every selector in a component's own
-	   <style> block, which makes them more specific than any plain global
-	   class, so a global `padding:` override would lose. Feeding the
-	   component's single padding rule a different value sidesteps that
-	   fight. Reuse this pattern for any global override of a scoped style. */
 	.pad-sm {
 		--content-section-padding: 1.5rem;
 	}
@@ -261,9 +226,6 @@ const noindex = !site.indexable || Boolean(prNumber);
 		margin: 0;
 	}
 
-	/* Opt-in fading accent rule after a heading. Put an empty
-	   <span class="heading-line" aria-hidden="true"></span> right after the
-	   heading inside a flex row (.section-title-row). */
 	.heading-line {
 		flex: 1 1 3rem;
 		min-width: 3rem;
@@ -309,10 +271,6 @@ const noindex = !site.indexable || Boolean(prNumber);
 		color: #fff;
 	}
 
-	/* ------------------------------------------------------------------
-	   Buttons: one rule, colored by custom properties. A new button color
-	   is a new class that only sets --btn-* values.
-	   ------------------------------------------------------------------ */
 	.btn {
 		display: inline-flex;
 		align-items: center;
@@ -359,9 +317,6 @@ const noindex = !site.indexable || Boolean(prNumber);
 		--btn-border-hover: var(--color-accent-dark);
 	}
 
-	/* ------------------------------------------------------------------
-	   Chips (category filters, tags)
-	   ------------------------------------------------------------------ */
 	.chip {
 		display: inline-flex;
 		align-items: center;
@@ -386,9 +341,6 @@ const noindex = !site.indexable || Boolean(prNumber);
 		color: #fff;
 	}
 
-	/* ------------------------------------------------------------------
-	   Long-form text (Markdown pages and news posts)
-	   ------------------------------------------------------------------ */
 	.prose {
 		font-size: 1.125rem;
 		line-height: 1.7;
@@ -458,9 +410,6 @@ const noindex = !site.indexable || Boolean(prNumber);
 		color: var(--color-text-muted);
 	}
 
-	/* ------------------------------------------------------------------
-	   Header pieces shared with the footer
-	   ------------------------------------------------------------------ */
 	.brand {
 		display: flex;
 		align-items: center;
@@ -513,7 +462,6 @@ const noindex = !site.indexable || Boolean(prNumber);
 		color: var(--color-accent);
 	}
 
-	/* Pull-request previews only (see preview.yml). */
 	.preview-ribbon {
 		padding: 0.45rem 1.5rem;
 		background: #fff4d6;

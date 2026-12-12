@@ -1,7 +1,8 @@
-﻿---
+---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { site } from '../data/site';
-import { getReadingEntries, formatAddedDate, readingSlug } from '../utils/reading';
+import ReadingEntryCard from '../components/ReadingEntryCard.astro';
+import { getReadingEntries } from '../utils/reading';
 import { withBase } from '../utils/base';
 const entries = await getReadingEntries();
 ---
@@ -10,11 +11,10 @@ const entries = await getReadingEntries();
   <section class="hero">
     <div class="wrap">
       <p class="eyebrow">{site.tagline}</p>
-      <h1>A reading list built together.</h1>
-      <p class="lede">Papers, books, and articles collected by contributors. Every addition is reviewed in a pull request, and the list grows with every merge.</p>
+      <h1>My math reading list</h1>
+      <p class="lede">Papers, books, and notes I want to come back to.</p>
       <div class="actions">
         <a class="btn btn-accent" href={withBase('/reading/')}>Browse the list</a>
-        <a class="btn" href="https://github.com/dzackgarza/reading-list/pulls" target="_blank" rel="noopener">Suggest a reading</a>
       </div>
     </div>
   </section>
@@ -22,14 +22,7 @@ const entries = await getReadingEntries();
     <div class="wrap">
       <div class="section-header section-title-row"><h2>Recently added</h2><span class="heading-line" aria-hidden="true"></span></div>
       {entries.length ? <div class="entries">
-        {entries.slice(0, 8).map((entry) => <article class="entry">
-          <div class="entry-main"><h3><a href={withBase(`/reading/${readingSlug(entry)}/`)}>{entry.data.title}</a></h3>
-            {entry.data.authors.length > 0 && <p class="authors">{entry.data.authors.join(', ')}</p>}
-            {entry.data.summary && <p>{entry.data.summary}</p>}
-            <p class="meta">{entry.data.year ?? ''}{entry.data.year && entry.data.venue ? ' · ' : ''}{entry.data.venue ?? ''}</p>
-            {entry.data.tags.length > 0 && <ul class="tags">{entry.data.tags.map((tag) => <li>{tag}</li>)}</ul>}
-          </div><time datetime={entry.data.addedDate.toISOString()}>{formatAddedDate(entry.data.addedDate)}</time>
-        </article>)}
+        {entries.slice(0, 8).map((entry) => <ReadingEntryCard entry={entry} heading="h3" />)}
       </div> : <p class="empty">The list is ready for its first contribution.</p>}
       <p class="more"><a class="btn" href={withBase('/reading/')}>View the full reading list</a></p>
     </div>
@@ -37,5 +30,5 @@ const entries = await getReadingEntries();
 </BaseLayout>
 
 <style>
-.hero{background:linear-gradient(135deg,var(--color-primary),var(--color-primary-dark));color:white}.hero .wrap{padding-top:clamp(4rem,9vw,7rem);padding-bottom:clamp(4rem,9vw,7rem)}.hero h1{max-width:18ch;margin:0;color:white;font-size:clamp(2.5rem,6vw,4.5rem);line-height:1.05}.eyebrow{color:var(--color-on-primary-muted);font-weight:700;text-transform:uppercase;letter-spacing:.08em}.lede{max-width:42rem;color:var(--color-on-primary-muted);font-size:1.2rem}.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}.entries{display:grid;gap:1rem}.entry{display:flex;justify-content:space-between;gap:1.5rem;padding:1.4rem 0;border-bottom:1px solid var(--color-border)}.entry h3{margin:0;font-size:1.25rem}.entry p{margin:.4rem 0}.entry time,.meta,.authors{color:var(--color-text-muted);font-size:.9rem}.entry time{white-space:nowrap}.authors{font-weight:600}.tags{display:flex;flex-wrap:wrap;gap:.4rem;padding:0;list-style:none}.tags li{padding:.15rem .6rem;border-radius:99px;background:var(--color-bg-alt);font-size:.8rem}.empty{padding:2rem;background:var(--color-bg-alt);border-radius:var(--radius)}.more{text-align:center;margin-top:2rem}@media(max-width:600px){.entry{flex-direction:column;gap:.3rem}}
+.hero{background:linear-gradient(135deg,var(--color-primary),var(--color-primary-dark));color:white}.hero .wrap{padding-top:clamp(4rem,9vw,7rem);padding-bottom:clamp(4rem,9vw,7rem)}.hero h1{max-width:18ch;margin:0;color:white;font-size:clamp(2.5rem,6vw,4.5rem);line-height:1.05}.eyebrow{color:var(--color-on-primary-muted);font-weight:700;text-transform:uppercase;letter-spacing:.08em}.lede{max-width:42rem;color:var(--color-on-primary-muted);font-size:1.2rem}.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}.entries{display:grid;gap:1rem}.empty{padding:2rem;background:var(--color-bg-alt);border-radius:var(--radius)}.more{text-align:center;margin-top:2rem}
 </style>

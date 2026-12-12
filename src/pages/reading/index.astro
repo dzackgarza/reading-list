@@ -1,23 +1,16 @@
-﻿---
+---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageBanner from '../../components/PageBanner.astro';
-import { getReadingEntries, formatAddedDate, readingSlug } from '../../utils/reading';
-import { withBase } from '../../utils/base';
+import ReadingEntryCard from '../../components/ReadingEntryCard.astro';
+import { getReadingEntries } from '../../utils/reading';
 const entries = await getReadingEntries();
 ---
-<BaseLayout title="Reading list" description="The shared reading list.">
-  <PageBanner title="Reading list"><p>Browse everything contributors have added.</p></PageBanner>
+<BaseLayout title="Reading list" description="My mathematics reading list.">
+  <PageBanner title="Reading list"><p>Newest additions first.</p></PageBanner>
   <section class="section"><div class="wrap">
-    {entries.length ? <div class="entries">{entries.map((entry) => <article class="entry">
-      <div><h2><a href={withBase(`/reading/${readingSlug(entry)}/`)}>{entry.data.title}</a></h2>
-        {entry.data.authors.length > 0 && <p class="authors">{entry.data.authors.join(', ')}</p>}
-        {entry.data.summary && <p>{entry.data.summary}</p>}
-        <p class="meta">{entry.data.year ?? ''}{entry.data.year && entry.data.venue ? ' · ' : ''}{entry.data.venue ?? ''}</p>
-        {entry.data.tags.length > 0 && <ul class="tags">{entry.data.tags.map((tag) => <li>{tag}</li>)}</ul>}
-      </div><time datetime={entry.data.addedDate.toISOString()}>Added {formatAddedDate(entry.data.addedDate)}</time>
-    </article>)}</div> : <p>No entries yet. <a href="https://github.com/dzackgarza/reading-list">Contribute the first one on GitHub.</a></p>}
+    {entries.length ? <div class="entries">{entries.map((entry) => <ReadingEntryCard entry={entry} heading="h2" datePrefix="Added " />)}</div> : <p>No entries yet. <a href="https://github.com/dzackgarza/reading-list">Contribute the first one on GitHub.</a></p>}
   </div></section>
 </BaseLayout>
 <style>
-.entries{display:grid;gap:1rem}.entry{display:flex;justify-content:space-between;gap:1.5rem;padding:1.4rem 0;border-bottom:1px solid var(--color-border)}.entry h2{margin:0;font-size:1.35rem}.entry p{margin:.4rem 0}.entry time,.meta{color:var(--color-text-muted);font-size:.9rem}.entry time{white-space:nowrap}.authors{font-weight:600;color:var(--color-text-muted)}.tags{display:flex;flex-wrap:wrap;gap:.4rem;padding:0;list-style:none}.tags li{padding:.15rem .6rem;border-radius:99px;background:var(--color-bg-alt);font-size:.8rem}@media(max-width:600px){.entry{flex-direction:column;gap:.3rem}}
+.entries{display:grid;gap:1rem}
 </style>

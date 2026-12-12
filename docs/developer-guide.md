@@ -7,7 +7,7 @@ the [README](../README.md) instead; the deploy pipeline is in
 ## Stack
 
 - [Astro](https://docs.astro.build/) 7, static output. No client-side
-  framework; the few interactive bits (mobile menu, news search, copy link)
+  framework; the few interactive bits (mobile menu, copy link)
   are small `<script>` blocks in their components.
 - Content collections with Zod schemas (`src/content.config.ts`).
 - `astro:assets` / Sharp for images.
@@ -19,8 +19,8 @@ The bare root 404s, which is expected.
 
 ## Links: always go through the base path
 
-The same build runs at `/Web-Blueprints/`, at
-`/Web-Blueprints/pr-preview/pr-12/`, and at `/` on a custom domain
+The same build runs at `/reading-list/`, at
+`/reading-list/pr-preview/pr-12/`, and at `/` on a custom domain
 ([ci-cd.md](ci-cd.md#one-build-any-base-path)). So:
 
 - In `.astro`/`.ts` files, wrap every internal href and src in
@@ -60,7 +60,13 @@ only in `public/`.
 
 ## Content schemas
 
-`src/content.config.ts` defines `pages` and `news`. Adding a field:
+Run `node --test tests/reading-publication.test.mjs` after `npm ci` to check
+empty listings, published and draft fixtures, slug handling, date order,
+publication details, the 404 link, and all three deployment base paths in a
+temporary build directory.
+
+
+`src/content.config.ts` defines `pages` and `reading`. Adding a field:
 
 1. Add it to the schema with a doc comment (editors read these). Prefer
    `.optional()` or `.default()` so existing files stay valid.
@@ -70,15 +76,14 @@ only in `public/`.
 Bad frontmatter fails `astro build` with the file and field named. That's the
 safety net for browser-based editors, so keep schemas strict about types.
 
-News URL slugs come from `slug:` or, by default, the file name minus its
-`YYYY-MM-DD-` prefix (`postSlug()` in `src/utils/news.ts`). Category pages are
-generated from whatever categories posts use; `categoryLabel()` title-cases
-slugs, with an override map for exceptions such as `faq` → `FAQ`.
-
-Search: `src/pages/news/search-index.json.ts` emits every published post's
-searchable fields at build time; `NewsSearch.astro` fetches it on first
-keystroke and filters client-side. That's fine into the low thousands of
-posts. Beyond that, consider [Pagefind](https://pagefind.app/).
+Reading entries use `slug:` when set, otherwise their collection ID without
+an ending `.md`. `src/utils/reading.ts` owns collection filtering, descending
+`addedDate` order, slugs and base-aware entry links. Listings exclude drafts;
+detail routes also exclude explicit slugs beginning with `_`. Home shows the
+latest eight; the archive shows all published entries. Both use
+`ReadingEntryCard.astro` for the same card, with page-specific heading level
+and date prefix. The detail page renders its own full publication metadata
+and Markdown notes.
 
 ## Styling
 
@@ -90,8 +95,6 @@ colors, so a rebrand is an edit to that block.
 **Global vs scoped:** shared building blocks (`.btn`, `.wrap`, `.section`,
 `.card-grid`, `.chip`, `.prose`, `.heading-line`, `.sr-only`) are global, in
 `BaseLayout.astro`. Everything else is scoped in its component's `<style>`.
-Markup that's also generated in the browser (news cards in search results)
-must have global styles, which is why `NewsCard.astro` uses `<style is:global>`.
 
 **Overriding a scoped style from outside: change a custom property, not the
 property.** Astro adds a hidden attribute selector to every rule in a
@@ -122,7 +125,7 @@ back to their intrinsic size. Set `width`/`height` explicitly
 A class name should say what the thing is and where it sits, without opening
 the CSS.
 
-- **Component or page first, then the part:** `news-card`, `news-card-media`,
+- **Component or page first, then the part:** `reading-entry`, `reading-entry-title`,
   `feature-row-text`, `site-footer-legal`.
 - **One prefix per component, spelled out:** `feature-row-…`, not `fr-…`.
   Shared site-wide pieces have no prefix: `btn`, `wrap`, `chip`, `section`.

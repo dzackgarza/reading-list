@@ -12,11 +12,6 @@ const { items, ariaLabel } = Astro.props;
 const pathname = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
 const home = withBase('/');
 
-// Which top-level item is active: the one whose own link (or one of its
-// children's) is the longest prefix of the current URL. Taking only the
-// most specific match means a section nested under another's URL (say
-// /news/category/guides/ under /news/) lights up its own item, not both.
-// Home only matches itself, or every page would match it.
 function matchLength(href: string): number {
 	const full = withBase(href);
 	if (full === home) return pathname === home ? full.length : -1;
@@ -155,9 +150,6 @@ const linkAttrs = (link: NavLink) =>
 		background: var(--color-bg-alt);
 	}
 
-	/* Phones: a stacked list, each dropdown a click-to-open accordion (see
-	   the script). Hover reveals are switched off so a lingering touch
-	   "hover" can't fight with .is-open. */
 	@media (max-width: 860px) {
 		.nav-menu > ul {
 			flex-direction: column;
@@ -199,8 +191,6 @@ const linkAttrs = (link: NavLink) =>
 </style>
 
 <script>
-	// Phones: tapping a top-level item with a dropdown opens it (and closes
-	// any other) instead of following its link.
 	const MOBILE = window.matchMedia('(max-width: 860px)');
 
 	document.querySelectorAll<HTMLElement>('.nav-menu').forEach((nav) => {

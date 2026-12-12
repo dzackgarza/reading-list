@@ -1,8 +1,0 @@
-{
-  "$schema": "https://likec4.dev/schemas/config.json",
-  "name": "reading-list",
-  "title": "Reading list architecture",
-  "metadata": {
-    "description": "Source-derived semantic architecture at 4a51fcde69ee7982bc59778823656cd3dbbab418"
-  }
-}
