@@ -4,16 +4,11 @@
 
 ## Contribute an entry
 
-1. Create `src/content/reading/short-title.md` (copy `_template.md`).
-2. Fill in the title, authors, publication details, canonical URL, date added, and useful tags. `title`, `url`, and `addedDate` are required.
-3. Open a pull request against `main`.
-4. The pull request gets an automated build check and a live preview. Merge it to publish.
-
-You can do this entirely in GitHub's web editor. See [How to contribute](https://dzackgarza.github.io/reading-list/contribute/) for the entry format.
+Follow [CONTRIBUTING.md](CONTRIBUTING.md) for citation fields, source attribution, formats and mathematical recommendations. Start with [the template](src/content/reading/_template.md). The [visual guide](docs/design.md) explains the reading experience.
 
 ## Local development
 
-Requires Node.js 22.12 or newer.
+Requires Node.js 22.12 or newer and Python 3. The build uses the [arXiv API](https://info.arxiv.org/help/api/user-manual.html) for abstracts of linked arXiv records. The arXiv symbol comes from [Simple Icons](https://github.com/simple-icons/simple-icons/blob/14.15.0/icons/arxiv.svg).
 
 ```sh
 npm ci

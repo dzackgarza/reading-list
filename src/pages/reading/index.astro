@@ -2,9 +2,11 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ReadingEntryCard from '../../components/ReadingEntryCard.astro';
 import { getReadingEntries } from '../../utils/reading';
+import { formats } from '../../data/catalogue';
 
 const entries = await getReadingEntries();
 const subjects = [...new Set(entries.flatMap(entry => entry.data.tags))].sort((a, b) => a.localeCompare(b));
+const available = [...new Set(entries.map(entry => entry.data.format))].sort();
 ---
 
 <BaseLayout title="Reading list">
@@ -19,73 +21,150 @@ const subjects = [...new Set(entries.flatMap(entry => entry.data.tags))].sort((a
       </svg>
       <input type="search" placeholder="Search by author, title, or topic" aria-label="Search by author, title, or topic" />
     </label>
-    <select aria-label="Subject">
-      <option value="">All subjects</option>
-      {subjects.map(tag => <option value={tag}>{tag[0].toUpperCase() + tag.slice(1).replaceAll('-', ' ')}</option>)}
-    </select>
     <button hidden>Clear filters</button>
+    <div class="catalogue-options">
+      <select name="subject" aria-label="Subject">
+        <option value="">All subjects</option>
+        {subjects.map(tag => <option value={tag}>{tag}</option>)}
+      </select>
+      <select name="format" aria-label="Format">
+        <option value="">All formats</option>
+        {available.map(key => <option value={key}>{formats[key][0]}</option>)}
+      </select>
+      <select name="sort" aria-label="Sort by">
+        <option value="">Recently added</option>
+        <option value="newest">Year · newest first</option>
+        <option value="oldest">Year · oldest first</option>
+        <option value="title">Title · A–Z</option>
+        <option value="author">First author · A–Z</option>
+      </select>
+    </div>
   </search>
   <p id="empty" hidden>No matching works.</p>
-  {entries.length
-    ? entries.map(entry => <ReadingEntryCard entry={entry} heading="h2" />)
-    : <p>No entries yet.</p>}
+  <div id="works">
+    {entries.map(entry => <ReadingEntryCard entry={entry} heading="h2" />)}
+  </div>
+  {!entries.length && <p>No entries yet.</p>}
+  <nav hidden aria-label="Reading list pages">
+    <button id="previous">← Previous</button>
+    <label>Page <select name="page" aria-label="Page"></select></label>
+    <button id="next">Next →</button>
+  </nav>
 </BaseLayout>
 
 <script>
-  const query = document.querySelector('search input') as HTMLInputElement;
-  const subject = document.querySelector('search select') as HTMLSelectElement;
-  const clear = document.querySelector('search button') as HTMLButtonElement;
+  const size = 20;
+  const query = document.querySelector<HTMLInputElement>('search input')!;
+  const subject = document.querySelector<HTMLSelectElement>('[name=subject]')!;
+  const format = document.querySelector<HTMLSelectElement>('[name=format]')!;
+  const order = document.querySelector<HTMLSelectElement>('[name=sort]')!;
+  const clear = document.querySelector<HTMLButtonElement>('search button')!;
   const count = document.querySelector('output')!;
   const empty = document.getElementById('empty')!;
-  const rows = Array.from(document.querySelectorAll<HTMLElement>('article[data-tags]'), row => {
+  const list = document.getElementById('works')!;
+  const pager = document.querySelector<HTMLElement>('nav[aria-label="Reading list pages"]')!;
+  const page = pager.querySelector('select')!;
+  const previous = pager.querySelector<HTMLButtonElement>('#previous')!;
+  const next = pager.querySelector<HTMLButtonElement>('#next')!;
+  const collator = new Intl.Collator('en', { sensitivity: 'base', numeric: true });
+  const rows = Array.from(list.querySelectorAll('article'), row => {
     const tags: string[] = JSON.parse(row.dataset.tags!);
-    const fields = [row.querySelector('h2')!.textContent, row.querySelector('.reading-entry-authors')!.textContent, ...tags, ...tags.map(tag => tag.replaceAll('-', ' '))];
-    return { row, tags, text: fields.join(' ').toLowerCase() };
+    const title = row.querySelector('h2')!.textContent!.trim();
+    const authors = row.querySelector('.reading-entry-authors')!.textContent!.trim();
+    const text = [title, authors, ...tags].join(' ').toLowerCase();
+    const added = row.querySelector('time')!.dateTime;
+    return { row, tags, title, text, added, author: authors.split(', ')[0], year: Number(row.dataset.year), id: row.dataset.id! };
   });
+  const controls = { q: query, subject, format, sort: order };
+  const initial = new URLSearchParams(location.search);
+  for (const [key, control] of Object.entries(controls)) control.value = initial.get(key) ?? '';
+  let current = 1;
+  let matches = rows;
 
-  function filter() {
-    const term = query.value.trim().toLowerCase();
-    let matches = 0;
-    for (const { row, tags, text } of rows) {
-      row.hidden = !text.includes(term) || Boolean(subject.value && !tags.includes(subject.value));
-      if (!row.hidden) matches++;
-    }
-    count.value = matches === 1 ? '1 work' : matches + ' works';
-    clear.hidden = !query.value && !subject.value;
-    empty.hidden = matches > 0 || rows.length === 0;
+  function display(requested: number) {
+    const pages = Math.ceil(matches.length / size);
+    current = Math.max(1, Math.min(pages, Math.trunc(requested) || 1));
+    const start = (current - 1) * size;
+    const visible = matches.slice(start, start + size);
+    list.replaceChildren(...visible.map(item => item.row));
+    const range = pages > 1 ? `${start + 1}–${start + visible.length} of ` : '';
+    count.value = range + (matches.length === 1 ? '1 work' : matches.length + ' works');
+    pager.hidden = pages < 2;
+    previous.disabled = current === 1;
+    next.disabled = current >= pages;
+    page.value = String(current);
     const url = new URL(location.href);
-    for (const [key, value] of [['q', query.value], ['subject', subject.value]]) {
-      if (value) url.searchParams.set(key, value);
+    for (const [key, control] of Object.entries(controls)) {
+      if (control.value) url.searchParams.set(key, control.value);
       else url.searchParams.delete(key);
     }
+    if (current > 1) url.searchParams.set('page', String(current));
+    else url.searchParams.delete('page');
     history.replaceState(history.state, '', url);
   }
 
-  const params = new URLSearchParams(location.search);
-  query.value = params.get('q') ?? '';
-  subject.value = params.get('subject') ?? '';
-  query.addEventListener('input', filter);
-  subject.addEventListener('change', filter);
+  function filter(requested = 1) {
+    const term = query.value.trim().toLowerCase();
+    matches = rows.filter(item => item.text.includes(term)
+      && (!subject.value || item.tags.includes(subject.value))
+      && (!format.value || item.row.dataset.format === format.value));
+    matches.sort((a,b) => {
+      if (order.value === 'oldest' || order.value === 'newest') {
+        if (!a.year !== !b.year) return a.year ? -1 : 1;
+        if (a.year && a.year !== b.year) return order.value === 'oldest' ? a.year - b.year : b.year - a.year;
+      }
+      if (order.value === 'author') {
+        const byAuthor = collator.compare(a.author, b.author);
+        if (byAuthor) return byAuthor;
+      }
+      if (!order.value && a.added !== b.added) return b.added.localeCompare(a.added);
+      return collator.compare(a.title, b.title) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+    });
+    clear.hidden = !Object.values(controls).some(control => control.value);
+    empty.hidden = matches.length > 0 || rows.length === 0;
+    const pages = Math.ceil(matches.length / size);
+    page.replaceChildren(...Array.from({ length: pages }, (_, i) => new Option(`${i+1} of ${pages}`, String(i+1))));
+    display(requested);
+  }
+
+  function jump(target: number) {
+    display(target);
+    document.querySelector('search')!.scrollIntoView();
+  }
+
+  query.addEventListener('input', () => filter());
+  for (const control of [subject, format, order]) control.addEventListener('change', () => filter());
   clear.addEventListener('click', () => {
-    query.value = subject.value = '';
+    for (const control of Object.values(controls)) control.value = '';
     filter();
     query.focus();
   });
-  filter();
+  previous.addEventListener('click', () => jump(current - 1));
+  next.addEventListener('click', () => jump(current + 1));
+  page.addEventListener('change', () => jump(Number(page.value)));
+  filter(Number(initial.get('page')));
 </script>
 
 <style>
-  search { display: flex; align-items: center; gap: 1rem; padding-block: .75rem; border-block: 1px solid var(--color-text-muted); }
-  label { display: flex; align-items: center; gap: .7rem; flex: 1; min-width: 0; color: var(--color-primary); }
-  input, select, button { font: 1rem var(--sans); background: var(--paper); color: var(--ink); border: none; padding-block: .45rem; }
-  input { flex: 1; min-width: 0; }
+  search, nav:not([hidden]), label, .catalogue-options { display: flex; align-items: center; gap: .7rem; }
+  search { flex-wrap: wrap; padding-block: .7rem; border-block: 1px solid var(--color-text-muted); }
+  search label { flex: 1 1 17rem; min-width: 0; color: var(--color-primary); }
+  input, select, button { font: .93rem var(--sans); background: var(--paper); color: var(--ink); border: none; padding: .5rem 0; }
+  input { flex: 1; min-width: 0; font-size: 1rem; }
   input::placeholder { color: var(--color-text-muted); }
   select, button { cursor: pointer; }
-  button { color: var(--accent); text-decoration: underline; text-underline-offset: .2em; }
-  @media (max-width: 45rem) {
-    search { flex-wrap: wrap; gap: .5rem; justify-content: space-between; }
-    label { flex-basis: 100%; }
-    select { max-width: 60%; }
-    button { font-size: .85rem; }
+  select { min-width: 0; text-overflow: ellipsis; }
+  button { color: var(--accent); text-underline-offset: .2em; }
+  button:hover { text-decoration: underline; }
+  button:disabled { color: var(--color-text-muted); opacity: .6; cursor: default; }
+  .catalogue-options { flex: 1 1 33rem; justify-content: space-between; min-width: 0; }
+  nav { padding-top: 1.25rem; justify-content: space-between; }
+  @media (max-width: 42rem) {
+    search { display: grid; grid-template-columns: 1fr 1fr; }
+    search label { grid-column: 1 / -1; }
+    .catalogue-options { display: contents; }
+    [name=sort] { grid-column: 1; }
+    button, nav, nav select { font-size: .82rem; }
+    search button { grid-column: 2; grid-row: 3; justify-self: end; }
   }
 </style>

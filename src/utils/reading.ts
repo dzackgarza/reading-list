@@ -20,3 +20,7 @@ export function readingHref(entry: ReadingEntry): string {
 export function formatAddedDate(date: Date): string {
   return date.toLocaleDateString('en', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
 }
+
+export function arxivId(entry: ReadingEntry): string | undefined {
+  return entry.data.arxiv ?? entry.data.url.match(/^https?:\/\/(?:www\.)?arxiv\.org\/(?:abs|pdf)\/(.+?)(?:\.pdf)?(?:[?#].*)?$/i)?.[1];
+}

@@ -34,10 +34,10 @@ test('reading publication at each deployment base', () => {
     for (let i = 0; i < 12; i++) {
       const date = String(i === 11 ? 31 : i < 7 ? 12 - i : i < 9 ? 5 : 12 - i).padStart(2, '0');
       const fields = [
-        'title: Fixture ' + i, 'url: https://example.com/' + i, 'addedDate: 2026-12-' + date,
+        'format: paper', 'tags: [Lattices]', 'reason: Full metadata', 'title: Fixture ' + i, 'url: https://example.com/' + i, 'addedDate: 2026-12-' + date,
       ];
       if (i === 0) fields.push('slug: custom-entry', 'authors: [Alice, Bob]', 'year: 2020',
-        'venue: Example Journal', 'doi: 10.1234/fixture', 'contributor: Contributor', 'summary: Full metadata', 'tags: [k3, lattices]');
+        'venue: Example Journal', 'doi: 10.1234/fixture', 'contributor: Contributor');
       if (i === 1) fields.push('year: 2021');
       if (i === 2) fields.push('venue: Venue only');
       if (i === 10) fields.push('slug: _excluded-explicit');

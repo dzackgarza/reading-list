@@ -51,6 +51,15 @@ const noindex = !site.indexable || Boolean(prNumber);
 		<meta name="twitter:title" content={title} />
 		<meta name="twitter:description" content={description} />
 		<meta name="twitter:image" content={ogImageURL} />
+		<script is:inline>
+			window.MathJax = {
+				tex: {
+					inlineMath: [['$', '$'], ['\\(', '\\)']],
+					macros: { U: '\\mathbb{U}', C: '\\mathbb{C}', st: '\\,\\colon\\,', B: 'B' }
+				}
+			}
+		</script>
+		<script is:inline defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
 	</head>
 	<body>
 		<a class="skip-link" href="#main">Skip to content</a>

@@ -1,30 +1,49 @@
 ---
+import { execFileSync } from 'node:child_process';
+import WorkLabels from '../../components/WorkLabels.astro';
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageBanner from '../../components/PageBanner.astro';
-import { formatAddedDate, getReadingEntries, readingSlug } from '../../utils/reading';
+import { arxivId, formatAddedDate, getReadingEntries, readingSlug } from '../../utils/reading';
 import { withBase } from '../../utils/base';
 export async function getStaticPaths() {
   const entries = await getReadingEntries({ forRoutes: true });
-  return entries.map((entry) => ({ params: { slug: readingSlug(entry) }, props: { entry } }));
+  const ids = entries.filter(entry => !entry.data.abstract).map(arxivId).filter(Boolean);
+  const abstracts: Record<string, string> = ids.length ? JSON.parse(execFileSync('python3', ['scripts/abstracts.py'], {
+    input: JSON.stringify(ids), encoding: 'utf8', maxBuffer: 8 * 1024 * 1024
+  })) : {};
+  return entries.map(entry => ({ params: { slug: readingSlug(entry) }, props: { entry, imported: abstracts[arxivId(entry) ?? ''] } }));
 }
-const { entry } = Astro.props;
+const { entry, imported } = Astro.props;
+const { abstract, abstractUrl, preface, prefaceUrl, excerpt, reason } = entry.data;
+const sources = [
+  { name: 'Abstract', text: abstract ?? imported, link: imported ? 'https://arxiv.org/abs/' + arxivId(entry) : abstractUrl },
+  { name: 'Preface', text: preface, link: prefaceUrl },
+].filter(item => item.text || item.link);
 const { Content } = await render(entry);
 const hasBody = (entry.body?.trim().length ?? 0) > 0;
 ---
-<BaseLayout title={entry.data.title} description={entry.data.summary ?? `Reading-list entry: ${entry.data.title}`}>
+<BaseLayout title={entry.data.title} description={reason}>
   <PageBanner title={entry.data.title}><p><a href={withBase('/reading/')}>Reading list</a> · Added {formatAddedDate(entry.data.addedDate)}</p></PageBanner>
   <article class="wrap article">
     {entry.data.authors.length > 0 && <p class="authors">{entry.data.authors.join(', ')}</p>}
+    <WorkLabels entry={entry} />
     <dl>
       {entry.data.year && <><dt>Year</dt><dd>{entry.data.year}</dd></>}
       {entry.data.venue && <><dt>Publication</dt><dd>{entry.data.venue}</dd></>}
       {entry.data.contributor && <><dt>Added by</dt><dd>{entry.data.contributor}</dd></>}
       {entry.data.doi && <><dt>DOI</dt><dd><a href={`https://doi.org/${entry.data.doi}`}>{entry.data.doi}</a></dd></>}
     </dl>
-    {entry.data.summary && <p class="summary">{entry.data.summary}</p>}
+    <h2>Why read this</h2>
+    <p class="summary">{reason}</p>
     <p><a class="btn btn-accent" href={entry.data.url} target="_blank" rel="noopener noreferrer">Open publication ↗</a></p>
-    {entry.data.tags.length > 0 && <p class="tags">{entry.data.tags.map((tag) => <span>{tag}</span>)}</p>}
+    {sources.map(({name, text, link}) => (
+      <section>
+        <h2>{name}{excerpt && text && ' · excerpt'}</h2>
+        {text && <blockquote>{text}</blockquote>}
+        <a href={link ?? entry.data.url}>{imported && name === 'Abstract' ? 'Abstract on arXiv' : 'Read the full ' + name.toLowerCase()} ↗</a>
+      </section>
+    ))}
     {hasBody && <section><h2>Notes</h2><div class="prose"><Content /></div></section>}
   </article>
 </BaseLayout>
@@ -35,6 +54,6 @@ const hasBody = (entry.body?.trim().length ?? 0) > 0;
   dt { color: var(--color-text-muted); }
   dd { margin: 0; }
   .summary { font: 1.35rem/1.45 var(--book); }
-  .tags { display: flex; gap: .4rem 1rem; flex-wrap: wrap; font-size: .9rem; color: var(--color-text-muted); }
+  blockquote { margin: 1rem 0; padding-left: 1.2rem; border-left: 2px solid var(--color-border); font: 1.15rem/1.55 var(--book); white-space: pre-line; }
   h2 { margin: 2rem 0 0; font-size: 2rem; }
 </style>

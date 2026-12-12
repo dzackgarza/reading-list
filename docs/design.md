@@ -8,7 +8,7 @@ Open the [visual study](reading-list.html) in a browser. It shows four sample ro
 
 **Recognition.** Keep the publication year, title, authors and annotation in the same places from one entry to the next. Borrow the repeated citation structure of [arXiv](https://arxiv.org/list/math/recent). A cover gallery gives too much weight to books with artwork. A bare citation table loses the reason someone saved a work.
 
-**Curiosity.** Write one invitation into the mathematics. For Green and Tao, try “The primes have density zero. How can a theorem about sets of positive density help?” For a long book, suggest a chapter to start with. Let the reader follow an idea into another field. Use the work’s own terms and preserve the title, accents and notation. Typeset each mathematical expression as a unit with MathJax.
+**Curiosity.** Write one invitation into the mathematics. For Green and Tao, explain how a pseudorandom majorant lets a density argument apply to the primes. For a long book, suggest a chapter to start with. Let the reader follow an idea into another field. Use the work’s own terms and preserve the title, accents and notation. Typeset each mathematical expression as a unit with MathJax.
 
 **Continuity.** A reader who stops to look at one paper should return to the same place among its neighbours. Keep the list, the search and the current subject together.
 
@@ -33,7 +33,7 @@ Apply this design to the full published collection at `/reading/`. Use the same 
 
 Show the full collection with the newest additions first. Give the reader a single field labelled “Search by author, title, or topic” next to a Subject selector. [Numdam](https://www.numdam.org/journals/PMIHES/) separates search by field. A personal collection can combine those fields while keeping subjects available for exploration.
 
-Use the entries’ tags for the subject options. Start at “All subjects”. Match a typed fragment against titles, authors or tags without regard to case, then restrict the results to the selected subject. Update the count and rows together as the reader types. Keep the controls in place even when nothing matches. “Clear filters” restores the full list.
+Use the entries’ tags for the subject options. Start at “All subjects”. Show format and topics with each citation. Let the reader narrow the list by format and order the matches by date added, publication year, title or first author. Show twenty matches per page. Keep the page and criteria in the URL. Match a typed fragment against titles, authors or tags without regard to case, then restrict the results to the selected subject. Update the count and rows together as the reader types. Keep the controls in place even when nothing matches. “Clear filters” restores the full list.
 
 Try searching for Schramm. Select Probability, then clear the text. Other probability papers can now appear beside Schramm’s. Open his title for the full citation, date added, reading notes and source link. Browser Back restores the subject, search text and scroll position. The direct source link on the list lets the reader skip the detail page.
 
