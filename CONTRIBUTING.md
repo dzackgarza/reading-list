@@ -18,37 +18,19 @@ Copy [the entry template](src/content/reading/_template.md) to a descriptive fil
 
 ## READ001 · State the mathematics directly
 
-Write `reason` as a self-contained mathematical annotation. Begin with the objects, hypotheses and result. Give the theorem, section or example number in the cited version. For a construction, specify its input and output. For an algorithm, state what it computes or certifies. For a book or survey, identify a specific construction or comparison and its chapter.
+Use the [shared mathematical writing policy](https://github.com/dzackgarza/ai/blob/main/opencode/skills/mathematics/writing/policy/policy.md) for `reason` and the notes.
 
-State the result directly. A genuine mathematical question can follow it when the connection is clear. Omit rhetorical openings, suspense and promises of usefulness.
-
-Typeset the mathematical content in MathJax in both the index and the notes. Define symbols locally. Write a map with its domain and codomain, an action with its group and space, or a bound with its range of validity. Put each complete expression inside one pair of delimiters. Typesetting a parameter alone leaves the main assertion unspecified.
-
-Preserve the hypotheses, the map and every asserted property when adding research context. If the source proves injectivity and identifies the image, state both. Explain the connection to a current problem in the annotation itself. A consequence, an analogy or a natural follow-up question can supply that connection.
-
-For example, [Allcock and Dolgachev, Theorem 5.7(2)](https://arxiv.org/pdf/1809.07819#page=21) determines the restriction homomorphism. The second paragraph applies it to the [realization of finite actions on Coble covers](https://github.com/dzackgarza/research/issues/860).
-
-> Let $S$ be the Hessian Coble surface with $t=1/16$ over an algebraically closed field $k$ of characteristic zero. For the invariant rational curve $C$, restriction $\operatorname{Aut}(S)\to\operatorname{Aut}(C)\cong\operatorname{PGL}_2(k)$ is injective (Theorem 5.7(2)). Its image is $(\mathbb Z/2)^{\ast 4}\rtimes S_4$, where $S_4$ permutes the four free factors.
->
-> Over $\mathbb C$, let $\pi:X\to S$ be the K3 double cover with deck involution $\iota$. A finite subgroup $H\subseteq\operatorname{Aut}(X)$ commuting with $\iota$ descends to $S$. By injectivity of restriction, an element of $H$ acts trivially on $C$ precisely when it descends to the identity on $S$, hence precisely when it is a deck transformation. Thus $H/(H\cap\langle\iota\rangle)$ embeds in $(\mathbb Z/2)^{\ast 4}\rtimes S_4$. In particular, if $\iota\notin H$, the action of $H$ on $C$ is faithful.
->
-> Suppose a polarization-preserving involution of $S$ admits an involutive lift $g$ to $X$. The lifts $g$ and $\iota g$ induce the same action on $C$. On the anti-invariant period lattice $T_{\mathrm{Co}}$, their actions are $g^*$ and $-g^*$. Thus the fixed lattice of $\iota g$ is exactly $\ker(g^*+1)$ in $T_{\mathrm{Co}}$. If $g^*=1$ there, $\langle g\rangle$ acts faithfully on $C$ and trivially on the period lattice. It would be interesting to determine which involutions of $S$ admit such a lift.
+| Rule | Shared guidance |
+| --- | --- |
+| READ001 · Index annotation | [RESOURCE-41 · Write a mathematical research annotation](https://github.com/dzackgarza/ai/blob/main/opencode/skills/mathematics/writing/policy/references/resource-descriptions.md#resource-41-write-a-mathematical-research-annotation) |
+| READ006 · Results and deductions | [Citations and attribution](https://github.com/dzackgarza/ai/blob/main/opencode/skills/mathematics/writing/policy/references/citations.md) and [STANCE-22](https://github.com/dzackgarza/ai/blob/main/opencode/skills/mathematics/writing/policy/references/authorial-stance.md#stance-22-follow-a-result-with-a-mathematical-question) |
+| READ007 · Research questions | [Examples from papers](https://github.com/dzackgarza/ai/blob/main/opencode/skills/mathematics/writing/policy/references/authorial-stance.md#questions-suggested-by-a-result) and the [Coble surface entry](src/content/reading/allcock-dolgachev-tetrahedron-coble-enriques.md) |
 
 Use a YAML block scalar (`reason: >-`) to preserve TeX backslashes. Put longer derivations and source links in the Markdown body. Check that the index alone states the result and that the notation renders there and on the entry page.
 
 ## READ002 · Separate evidence from interpretation
 
 Keep the authors’ abstract or preface separate from the recommendation. Include the complete passage whenever it is available. Preserve wording, paragraph breaks, notation and attribution. Use `abstract` or `preface` for supplied text and `abstractUrl` or `prefaceUrl` for the original passage. To display the original pages in place, supply a direct PDF link with its page anchor and set `sourcePdf` to `abstract` or `preface`. For an abstract indexed by OpenAlex, set `openAlex` to the work identifier and verify the text against the original. Check the version against the citation. The site retrieves the arXiv abstract automatically when the entry identifies an arXiv version and supplies no abstract of its own. Use MathJax delimiters for mathematical expressions.
-
-Name the hypotheses behind a consequence. Attribute a published conjecture to its source and check its present status before calling it open. A paper can be worth reading for a method even after someone has settled its main question.
-
-## READ006 · Distinguish results, deductions and conjectures
-
-Apply [STANCE-22 in the shared mathematical writing policy](https://github.com/dzackgarza/ai/blob/main/opencode/skills/mathematics/writing/policy/references/authorial-stance.md#stance-22-follow-a-result-with-a-mathematical-question) to both the index annotation and the notes. Cite the source at the statement it establishes. Give the reason for a deduction in the annotation or the notes.
-
-## READ007 · Let the mathematics motivate the question
-
-For examples, see the [arXiv passages in STANCE-22](https://github.com/dzackgarza/ai/blob/main/opencode/skills/mathematics/writing/policy/references/authorial-stance.md#stance-22-follow-a-result-with-a-mathematical-question). In the Coble example, the opposite signs explain why the action on the curve can conceal a difference on the period lattice. The question about lifts can stand on its own. Check the current literature before describing a question as open.
 
 ## READ003 · Identify the work
 

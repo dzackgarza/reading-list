@@ -7,8 +7,6 @@ Copy the [entry template](https://github.com/dzackgarza/reading-list/blob/main/s
 
 Give the citation, source URL and date added. Choose a `format` and mathematical `tags`. Include the arXiv identifier when the main link goes to a publisher. Supply the authors’ abstract or preface with attribution, or link to the original passage.
 
-In `reason`, state the objects, hypotheses and result directly. Cite its theorem or section and specify how it bears on a current research problem. Use MathJax for complete expressions. Put longer arguments and links below the front matter.
-
-A natural follow-up question can explain the relevance of a result. State what suggests the question if the connection needs explanation. See READ001 and READ005–READ007 in the contributor guide.
+Follow [RESOURCE-41](https://github.com/dzackgarza/ai/blob/main/opencode/skills/mathematics/writing/policy/references/resource-descriptions.md#resource-41-write-a-mathematical-research-annotation) for `reason` and [READ005](https://github.com/dzackgarza/reading-list/blob/main/CONTRIBUTING.md#read005--choose-a-work-for-a-current-question) for the research connection. Put longer arguments and links below the front matter.
 
 Remove `draft: true`, open a pull request and check the preview.

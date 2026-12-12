@@ -8,9 +8,7 @@ addedDate: 2026-12-12
 format: paper
 tags: ["Arithmetic geometry", "Class field theory"]
 reason: >-
-  State the objects, hypotheses and result, with a theorem or section number.
-  Typeset complete expressions in MathJax. Specify the connection to a current research problem.
-  A natural follow-up question can make that connection clear.
+  Write the annotation here following READ001 and READ005 in CONTRIBUTING.md.
 draft: true
 ---
 
