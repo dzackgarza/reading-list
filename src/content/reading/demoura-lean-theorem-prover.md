@@ -7,9 +7,8 @@ url: "https://doi.org/10.1007/978-3-319-21401-6_26"
 doi: "10.1007/978-3-319-21401-6_26"
 addedDate: "2026-12-11"
 tags: ["Lean","Type theory","Formalization"]
-abstract: "It aims to bridge the gap between interactive and automated theorem proving…"
-excerpt: true
-abstractUrl: "https://www.microsoft.com/en-us/research/publication/the-lean-theorem-prover-system-description/"
+sourcePdf: abstract
+abstractUrl: "https://www.contrib.andrew.cmu.edu/~avigad/Papers/lean_system.pdf#page=1"
 format: "paper"
 reason: "If a Lean term checks after an implicit coercion, where did that coercion come from? Follow the elaborator’s constraints to the explicit term the kernel checks. This separates a failure to infer an argument from a failure of the proposed proof."
 ---

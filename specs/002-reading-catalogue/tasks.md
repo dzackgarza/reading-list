@@ -9,3 +9,8 @@ Paths: src/content.config.ts, src/data/catalogue.ts, src/content/reading/*.md, s
 Paths: src/content.config.ts
 
 - [x] T002 Restore the Markdown page loader and its schema for Astro.
+
+### Unit 3: T003
+Paths: src/content/reading/huybrechts-lectures-on-k3-surfaces.md, src/content/reading/nikulin-integral-symmetric-bilinear-forms.md, src/content/reading/demoura-lean-theorem-prover.md, src/content/reading/kondo-k3-surfaces.md, src/content.config.ts, src/pages/reading/[slug].astro, scripts/abstracts.py
+
+- [x] T003 Display complete source passages with their attribution.

@@ -5,7 +5,7 @@ import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 
-ids = json.load(sys.stdin)
+ids, works = json.load(sys.stdin)
 abstracts = {}
 for start in range(0, len(ids), 50):
     if start:
@@ -22,5 +22,12 @@ for start in range(0, len(ids), 50):
     missing = set(batch) - abstracts.keys()
     if missing:
         raise ValueError(f"No arXiv metadata for {sorted(missing)}")
+
+for work in works:
+    url = f"https://api.openalex.org/works/{work}?select=abstract_inverted_index"
+    with urllib.request.urlopen(url, timeout=30) as response:
+        index = json.load(response)["abstract_inverted_index"]
+    words = sorted((position, word) for word, positions in index.items() for position in positions)
+    abstracts[work] = " ".join(word for _, word in words)
 
 json.dump(abstracts, sys.stdout)

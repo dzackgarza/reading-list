@@ -7,9 +7,8 @@ url: "https://doi.org/10.1070/IM1980v014n01ABEH001060"
 doi: "10.1070/IM1980v014n01ABEH001060"
 addedDate: "2026-12-11"
 tags: ["Lattices","Discriminant forms","K3 surfaces"]
-abstract: "We set up the technique of discriminant-forms, which allows us to transfer many results for unimodular symmetric bilinear forms to the nonunimodular case…"
 abstractUrl: "https://www.mathnet.ru/eng/im1677"
-excerpt: true
+openAlex: "W2082239038"
 format: "paper"
 reason: "To classify even overlattices of an even integral lattice, search the isotropic subgroups of its finite discriminant form. Proposition 1.4.1 also gives the new discriminant form as an orthogonal quotient, so one finite calculation both constructs and distinguishes candidates."
 ---
