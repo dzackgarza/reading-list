@@ -10,5 +10,6 @@ tags: ["Lean","Type theory","Formalization"]
 sourcePdf: abstract
 abstractUrl: "https://www.contrib.andrew.cmu.edu/~avigad/Papers/lean_system.pdf#page=1"
 format: "paper"
+draft: true
 reason: "If a Lean term checks after an implicit coercion, where did that coercion come from? Follow the elaborator’s constraints to the explicit term the kernel checks. This separates a failure to infer an argument from a failure of the proposed proof."
 ---

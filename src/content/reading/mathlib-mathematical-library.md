@@ -9,5 +9,7 @@ addedDate: "2026-12-11"
 tags: ["Lean","Formalization","Type theory"]
 arxiv: "1910.09336"
 format: "paper"
-reason: "A theorem about groups should apply to the units of a ring without a second proof. Trace how type class inference finds inherited operations and laws. This is a design lesson for deciding where to put generic mathematics in a library."
+reason: "Why can Lean form the total complex of a first-quadrant double complex without a new construction of direct sums? Each antidiagonal is finite. The library’s account of type classes explains how to make that local proof available to the general construction."
 ---
+
+In [the first-quadrant calculation](https://github.com/dzackgarza/lean-categories/blob/HEAD/FC05U045Probe.lean), both coordinates of a pair with $i+j=n$ lie between zero and $n$, so the antidiagonal embeds into a finite square. Follow `firstQuadrantHasTotal` from the local `Finite` instance to `infer_instance`. The paper explains the design principle. The linked Lean code supplies the application.

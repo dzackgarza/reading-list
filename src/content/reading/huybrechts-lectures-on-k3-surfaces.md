@@ -10,5 +10,7 @@ tags: ["Complex algebraic geometry","Hodge theory","K3 surfaces","Derived catego
 prefaceUrl: "https://assets.cambridge.org/97811071/53042/frontmatter/9781107153042_frontmatter.pdf#page=8"
 sourcePdf: preface
 format: "textbook"
-reason: "Read the chapters on the ample cone and Torelli together. A Hodge isometry may send an ample class across a wall cut out by a rational curve. The cone condition explains exactly what extra check turns a cohomological match into a geometric isomorphism."
+reason: "Suppose a finite action on the Coble period lattice extends to Hodge isometries of the integral cohomology of a complex K3 cover. Which of them come from automorphisms? Read the ample cone and global Torelli chapters together. An isometry taking an ample class across a rational curve wall fails the cone test."
 ---
+
+For the [degree-two Coble family](https://github.com/dzackgarza/research/issues/860), apply the test to the whole group on the same marked cover. Descent also requires commutation with the covering involution, and the action must fix the pulled-back polarization.

@@ -9,5 +9,7 @@ addedDate: "2026-12-11"
 tags: ["Mirror symmetry","K3 surfaces","Moduli spaces","Hodge theory"]
 arxiv: "alg-geom/9502005"
 format: "paper"
-reason: "Start with a lattice polarization and split a hyperbolic plane off its orthogonal complement when possible. The residual lattice supplies a mirror polarization. This explains why the original Picard rank and the mirror family’s dimension coincide in this construction."
+reason: "What data does a cusp of a lattice-polarized K3 period space supply for a mirror construction? When a primitive isotropic vector belongs to a split hyperbolic plane in the polarization’s orthogonal complement, removing that plane leaves the mirror lattice. Its rank explains the mirror dimension count."
 ---
+
+For [integral cusp reduction](https://github.com/dzackgarza/research/issues/667), take the primitive null vector $f$ in the complement $N$. In the split case $N=U\oplus K$ with $f$ a basis vector of $U$, the quotient $f^\perp_N/\mathbb Z f$ recovers $K$. If the pairings of $f$ with $N$ have a common divisor greater than one, no integral vector pairs to one with $f$. The same splitting argument then fails.

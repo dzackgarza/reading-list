@@ -9,6 +9,7 @@ tags: ["Probability","Complex analysis","Stochastic processes"]
 arxiv: "math/9904022"
 doi: "10.1007/BF02803524"
 format: "paper"
+draft: true
 reason: "A random planar path can be encoded by one driving function. In Schramm’s conditional argument, conformal invariance and the rule for continuing after an initial segment force Brownian driving. The hypothesis matters here. The paper identifies the candidate limit before convergence is known."
 ---
 

@@ -10,5 +10,7 @@ tags: ["K3 surfaces","Lattices","Automorphisms","Hodge theory"]
 prefaceUrl: "https://ems.press/content/book-chapter-files/22500"
 sourcePdf: preface
 format: "textbook"
-reason: "Learn to compute with the Torelli theorem. Reflections in classes of square −2 move between chambers. Identifying the chamber containing an ample class lets you distinguish lattice symmetries that preserve the geometry from those that merely change chambers."
+reason: "A primitive isotropic class on a K3 cover can pair negatively with a smooth rational curve. Section 4.2 explains how reflections in classes of square $-2$ change the chamber. Use them to seek a nef representative before interpreting the class as a fibre."
 ---
+
+The [Coble fibration question](https://github.com/dzackgarza/research/issues/789) distinguishes two orbits in the invariant lattice. A reflection on the cover need not preserve that lattice. Check the action of the covering involution before using a chamber change to compare the two pencils.
