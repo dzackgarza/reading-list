@@ -9,7 +9,9 @@ tags: ["Enriques surfaces","Coble surfaces","Automorphisms"]
 doi: "10.5802/ahl.57"
 arxiv: "1809.07819"
 format: "paper"
-reason: "How much of a Coble automorphism can one recover from its action on the invariant rational curve? For the Hessian example at parameter $1/16$ in characteristic zero, restriction is faithful. The tetrahedral symmetries and reflections give an explicit group of Möbius transformations in which to test relations."
+reason: >-
+  Let $S$ be the Hessian Coble surface with $t=1/16$ over an algebraically closed field $k$ of characteristic zero. Restriction to the invariant rational curve $C$ gives an injection $\operatorname{Aut}(S)\to\operatorname{Aut}(C)$ with image $(\mathbb Z/2)^{\ast 4}\rtimes S_4$ in $\operatorname{PGL}_2(k)$, where $S_4$ permutes the four free factors (Theorem 5.7(2)).
+  For the K3 double cover of $S$ with deck involution $\iota$, a finite group of automorphisms commuting with $\iota$ therefore acts faithfully on $C$ exactly when it does not contain $\iota$. Faithfulness on the Coble period lattice is a separate question.
 ---
 
-[Finite actions on Coble covers](https://github.com/dzackgarza/research/issues/860) pose a different kernel question. An automorphism of the quotient acts on the rational curve here. To compare with a representation on the period lattice, one must also choose a lift to the K3 cover and compute its cohomological action.
+For a [finite action on the cover](https://github.com/dzackgarza/research/issues/860), let $H\subseteq\operatorname{Aut}(X)$ commute with $\iota$. An element acting trivially on $C$ descends to the identity on $S$ by injectivity. It is therefore a deck transformation, so $\ker(H\to\operatorname{Aut}(C))=H\cap\langle\iota\rangle$. For a degree-two polarization preserved by the action, the comparison with $\ker(H\to O(T_{\mathrm{Co}}))$ requires the induced action on the period lattice.

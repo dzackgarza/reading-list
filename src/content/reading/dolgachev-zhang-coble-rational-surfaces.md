@@ -8,7 +8,9 @@ addedDate: "2026-12-11"
 tags: ["Complex algebraic geometry","Coble surfaces","Automorphisms"]
 arxiv: "math/9909135"
 format: "paper"
-reason: "When does contracting an exceptional curve on a Coble surface recover an index-two Halphen pencil? In Theorem 2.5, track the moving part of the bi-anticanonical system twisted by twice the exceptional curve. Its arithmetic genus and self-intersection tell you when the theorem applies."
+reason: >-
+  Let $E$ be a $(-1)$-curve on a minimal Coble surface $X$ and $|M|$ the moving part of $|-2K_X+2E|$. If $p_a(M)=1$ and $M^2=0$, the system has no fixed part and contracting $E$ gives an index-two Halphen surface. The image of $E$ is a singular point of a nonmultiple fibre (Theorem 2.5).
+  In the ten-node plane model the associated pencil consists of sextics double at the nine nodes other than the one corresponding to $E$.
 ---
 
-For a minimal Coble surface $X$ and the exceptional curve $E$ in the theorem, the moving part $M$ of $|-2K_X+2E|$ must satisfy $p_a(M)=1$ and $M^2=0$. The construction blows up a singular point of a nonmultiple fibre. Compare [Cantat and Dolgachev, Proposition 3.1](https://arxiv.org/abs/1106.0930), which assumes an irreducible bi-anticanonical curve. In the labelled plane model, contracting the exceptional curve over a chosen node leaves the other nine points as the base points of the pencil.
+[Cantat and Dolgachev, Proposition 3.1](https://arxiv.org/abs/1106.0930) assumes an irreducible bi-anticanonical curve. In the labelled plane model the contraction of $E$ retains the other nine blowups. The pullback of the Halphen pencil is $|-2K_X+2E|$, since the contraction $\pi:X\to Y$ satisfies $K_X=\pi^*K_Y+E$.

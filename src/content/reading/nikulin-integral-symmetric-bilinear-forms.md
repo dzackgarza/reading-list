@@ -10,9 +10,11 @@ tags: ["Lattices","Discriminant forms","K3 surfaces"]
 abstractUrl: "https://www.mathnet.ru/eng/im1677"
 openAlex: "W2082239038"
 format: "paper"
-reason: "On the resolved double cover of a ten-nodal sextic, which half-sums of the exceptional curves and the pullback of a line can be integral? Proposition 1.4.1 turns the search for a primitive hull into a calculation with isotropic subgroups of the discriminant form."
+reason: >-
+  For a nondegenerate even lattice $L$, even overlattices correspond to isotropic subgroups $H$ of its discriminant form on $L^\vee/L$. The new discriminant form is the induced form on $H^\perp/H$ (Proposition 1.4.1).
+  On the resolved double plane of a ten-nodal sextic, half the sum of the pullback of a line and $r$ exceptional classes has square $(1-r)/2$. Evenness therefore restricts integral half-sums of this form in the primitive hull to $r\in\{1,5,9\}$.
 ---
 
-Write $h$ for the pullback of a line and $e_i$ for the exceptional classes. Since the classes are orthogonal with squares $2$ and $-2$, the square of $(h+\sum_{i\in I}e_i)/2$ is $(1-|I|)/2$. Evenness requires $|I|\equiv1\pmod 4$. This tests a candidate without proving it occurs on the surface. For a glue subgroup $H$, the new discriminant form lives on $H^\perp/H$. Compare the [sextic and quadric models](https://github.com/dzackgarza/research/issues/675) with the exceptional classes still labelled.
+Let $h$ be the pullback of a line and $e_i$ the exceptional classes. Orthogonality and the squares $h^2=2$ and $e_i^2=-2$ give the stated square for $(h+\sum_{i\in I}e_i)/2$ with $|I|=r$. Evenness is necessary. Actual membership in the primitive hull requires the corresponding discriminant class to lie in the glue subgroup. The labels record which exceptional curves occur in the [sextic and quadric models](https://github.com/dzackgarza/research/issues/675).
 
-For primitive embeddings into a unimodular even lattice, the discriminant forms of the two orthogonal pieces must cancel. This gives a first obstruction to a proposed Néron–Severi lattice for a K3 surface. The existence of a complement with the right signature is a separate question.
+For a primitive embedding in an even unimodular lattice, the discriminant form of the orthogonal complement must be isomorphic to the negative of the original form. Existence of such a complement with the required signature is a separate question.

@@ -6,10 +6,10 @@ venue: "Journal or publisher"
 url: "https://example.com/publication"
 addedDate: 2026-12-12
 format: paper
+tags: ["Arithmetic geometry", "Class field theory"]
 reason: >-
   State the objects, hypotheses and result, with a theorem or section number.
   Typeset complete expressions in MathJax. Specify the connection to a current research problem.
-reason: "Identify a mathematical obstacle, the step that resolves it and what the reader can do with the result."
 draft: true
 ---
 

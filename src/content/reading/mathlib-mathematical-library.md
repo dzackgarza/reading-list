@@ -9,7 +9,9 @@ addedDate: "2026-12-11"
 tags: ["Lean","Formalization","Type theory"]
 arxiv: "1910.09336"
 format: "paper"
-reason: "Why can Lean form the total complex of a first-quadrant double complex without a new construction of direct sums? Each antidiagonal is finite. The library’s account of type classes explains how to make that local proof available to the general construction."
+reason: >-
+  Lean synthesizes an instance of a type class by applying a registered instance and recursively solving its instance arguments (§4).
+  For a first-quadrant double complex $K$ in an abelian category, the antidiagonal $i+j=n$ has $n+1$ terms. A local finiteness instance lets Lean infer the existence of the sums $\bigoplus_{i+j=n}K_{i,j}$ defining the total complex, using only finite coproducts.
 ---
 
-In [the first-quadrant calculation](https://github.com/dzackgarza/lean-categories/blob/HEAD/FC05U045Probe.lean), both coordinates of a pair with $i+j=n$ lie between zero and $n$, so the antidiagonal embeds into a finite square. Follow `firstQuadrantHasTotal` from the local `Finite` instance to `infer_instance`. The paper explains the design principle. The linked Lean code supplies the application.
+In the [first-quadrant formalization](https://github.com/dzackgarza/lean-categories/blob/HEAD/FC05U045Probe.lean), both coordinates of each pair lie between $0$ and $n$. The injection into the finite square supplies the local `Finite` instance used by `firstQuadrantHasTotal`. The construction uses finiteness of the indexing set without choosing an ordering of its elements.

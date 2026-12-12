@@ -9,9 +9,11 @@ tags: ["K3 surfaces","Elliptic fibrations","Automorphisms","Lattices"]
 arxiv: "2210.01328"
 doi: "10.4171/RMI/1449"
 format: "paper"
-reason: "Could translations distinguish two candidate fibrations on a Coble cover? For an elliptic K3 surface with a section, Shimada computes the action of each section on the Néron–Severi lattice. Expressing both actions in one basis lets you compare their fixed classes."
+reason: >-
+  For a complex elliptic K3 surface $X$ with a zero section, Shimada computes the action $t_P^*$ on $\operatorname{NS}(X)$ of translation by a section $P$ in a fixed lattice basis (§4).
+  For two elliptic pencils with sections on a Coble cover, a translation in the first with $t_P^*F\ne F$ for the second fibre class $F$ preserves the first pencil and moves the second. It induces an automorphism of the Coble surface exactly when it commutes with the deck involution.
 ---
 
-For the [two invariant fibre types](https://github.com/dzackgarza/research/issues/789), first check whether each pencil has a section. To descend a translation, check that it commutes with the covering involution. The lattice calculation alone does not select a distinguished pencil.
+The [two invariant fibre types](https://github.com/dzackgarza/research/issues/789) give genus-one pencils. Applying the calculation to both requires a section of each. A class fixed by both translation groups lies in the intersection of $\ker(t_P^*-1)$ over their generators.
 
-The worked surface is birational to a double plane branched along a sextic of torus type with six cusps. Compare the generators arising from sections here with the chamber presentation for the Apéry–Fermi surface.
+Shimada’s example is birational to a double plane branched along a six-cuspidal sextic of torus type. The section translations are expressed in the same lattice as the chamber symmetries, so their products can be compared directly.

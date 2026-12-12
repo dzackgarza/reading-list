@@ -10,7 +10,9 @@ tags: ["Complex algebraic geometry","Hodge theory","K3 surfaces","Derived catego
 prefaceUrl: "https://assets.cambridge.org/97811071/53042/frontmatter/9781107153042_frontmatter.pdf#page=8"
 sourcePdf: preface
 format: "textbook"
-reason: "Suppose a finite action on the Coble period lattice extends to Hodge isometries of the integral cohomology of a complex K3 cover. Which of them come from automorphisms? Read the ample cone and global Torelli chapters together. An isometry taking an ample class across a rational curve wall fails the cone test."
+reason: >-
+  For a complex K3 surface $X$, an integral Hodge isometry of $H^2(X,\mathbb Z)$ is induced by a unique automorphism exactly when it takes a Kähler class to a Kähler class (Chapters 7–8).
+  Thus a finite group of Hodge isometries extending a prescribed Coble period action is realized on the cover if it fixes a common ample class. Commutation with the deck involution and preservation of the degree-two polarization still have to be verified.
 ---
 
-For the [degree-two Coble family](https://github.com/dzackgarza/research/issues/860), apply the test to the whole group on the same marked cover. Descent also requires commutation with the covering involution, and the action must fix the pulled-back polarization.
+In the [degree-two Coble family](https://github.com/dzackgarza/research/issues/860), let $\pi:X\to S$ be the cover and $h$ the polarization. If $\pi^*h$ is ample and fixed, it supplies the common class. A nef class on a wall can be fixed even by the reflection exchanging the adjacent chambers. In that case preserving the class alone does not establish the cone condition.
