@@ -9,7 +9,7 @@ addedDate: "2026-12-13"
 format: preprint
 tags: ["K3 surfaces", "Moduli spaces", "Lattices", "Arithmetic geometry"]
 reason: >-
-  Fix a primitive embedding $e:L\hookrightarrow\Lambda_{\mathrm{K3}}$ of an even hyperbolic lattice and put $\Pi=e(L)^\perp$. For a nonempty subset $\mathcal A$ of an $e$-small ample cone, the period morphism on the primitive polarization stack of embedding type $[e]$ over $\mathbb C$ identifies it with $[\mathcal D(\Pi)^\circ/\widetilde{\mathrm O}(\Pi)]$, where $\mathcal D(\Pi)^\circ$ omits the $(-2)$-root hyperplanes (Theorem 5.6). Definition 3.1 cuts the positive cone using ambient roots, not just roots of $L$; for $L=U(2)$ this accounts for the additional wall missed by the ordinary Weyl chamber. Taking a very small ample cone, defined using all primitive embedding types, yields separatedness of the arithmetic moduli stack outside a closed substack supported on the supersingular locus (Theorem 3.13). Which cone data on the K3 cover are compatible with the involution and forgetting morphisms in the Coble moduli problem?
+  Fix a primitive embedding $e:L\hookrightarrow\Lambda_{\mathrm{K3}}$ of an even hyperbolic lattice and put $\Pi=e(L)^\perp$. For a nonempty subset $\mathcal A$ of an $e$-small ample cone, the period morphism on the primitive polarization stack of embedding type $[e]$ over $\mathbb C$ identifies it with $[\mathcal D(\Pi)^\circ/\widetilde{\mathrm O}(\Pi)]$, where $\mathcal D(\Pi)^\circ$ omits the $(-2)$-root hyperplanes (Theorem 5.6). Definition 3.1 cuts the positive cone using ambient roots $\delta\notin e(L)^\perp$ with $\langle e(L),\delta\rangle$ hyperbolic; for $L=U(2)$ this accounts for the additional wall missed by the ordinary Weyl chamber. Taking a very small ample cone, defined using all primitive embedding types, yields separatedness of the closure of the primitive arithmetic moduli stack outside a closed substack supported on the supersingular locus (Theorem 3.13). Which cone data on the K3 cover are compatible with the involution and forgetting morphisms in the Coble moduli problem?
 abstractUrl: "https://arxiv.org/abs/2510.11477v1"
 ---
 
@@ -23,7 +23,7 @@ $$
 (ap+bq,\delta)=b-a.
 $$
 
-Thus $a=b$ is excluded from the small ample cones even though the ordinary positive Weyl chamber contains the whole quadrant. In fact every ambient root with perpendicular meeting $C$ gives this same wall: after changing its sign, write its pairings with $p,q$ as $-m,n$ with $m,n>0$. Its projection to $L_{\mathbb Q}$ has square $-mn$, and hyperbolicity of the enlarged lattice forces the nonzero complementary projection to have negative square $-2+mn$. Consequently $mn=1$ and $m=n=1$.
+Thus $a=b$ is excluded from the small ample cones even though the ordinary positive Weyl chamber contains the whole quadrant. In fact every $\delta\in\Delta^e(\Lambda_{\mathrm{K3}})$ whose perpendicular meets $C$ gives this same wall: after changing its sign, write its pairings with $p,q$ as $-m,n$ with $m,n>0$. Its projection to $L_{\mathbb Q}$ has square $-mn$, and hyperbolicity of the enlarged lattice forces the nonzero complementary projection to have negative square $-2+mn$. Consequently $mn=1$ and $m=n=1$.
 
 See the [explicit period-fibre calculation](https://github.com/dzackgarza/research/issues/959). Proposition 3.8 and Theorems 5.5–5.6 explain why fixing a small cone rather than the ordinary chamber changes the period identification.
 
