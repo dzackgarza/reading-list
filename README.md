@@ -16,4 +16,6 @@ npm run dev
 npm run build
 ```
 
+The repository’s `justfile` connects the Git hooks to the shared `ai-review-ci local-check` and the Astro content build. The publication regression is `node --test tests/reading-publication.test.mjs` (see the [developer guide](docs/developer-guide.md#content-schemas)).
+
 The site is built with Astro and deployed to GitHub Pages by `.github/workflows/deploy.yml`. Pull-request previews are handled by `.github/workflows/preview.yml`.
