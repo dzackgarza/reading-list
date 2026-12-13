@@ -9,11 +9,13 @@ addedDate: "2026-12-13"
 format: preprint
 tags: ["K3 surfaces", "Moduli spaces", "Lattices", "Arithmetic geometry"]
 reason: >-
-  Fix a primitive embedding $e:L\hookrightarrow\Lambda_{\mathrm{K3}}$ of an even hyperbolic lattice and put $\Pi=e(L)^\perp$. For a nonempty subset $\mathcal A$ of an $e$-small ample cone, the period morphism on the primitive polarization stack of embedding type $[e]$ over $\mathbb C$ identifies it with $[\mathcal D(\Pi)^\circ/\widetilde{\mathrm O}(\Pi)]$, where $\mathcal D(\Pi)^\circ$ omits the $(-2)$-root hyperplanes (Theorem 5.6). Definition 3.1 cuts the positive cone using ambient roots $\delta\notin e(L)^\perp$ with $\langle e(L),\delta\rangle$ hyperbolic; for $L=U(2)$ this accounts for the additional wall missed by the ordinary Weyl chamber. Taking a very small ample cone, defined using all primitive embedding types, yields separatedness of the closure of the primitive arithmetic moduli stack outside a closed substack supported on the supersingular locus (Theorem 3.13). Which cone data on the K3 cover are compatible with the involution and forgetting morphisms in the Coble moduli problem?
+  Fix a primitive embedding $e:L\hookrightarrow\Lambda_{\mathrm{K3}}$ of an even hyperbolic lattice and put $\Pi=e(L)^\perp$. For a nonempty subset $\mathcal A$ of an $e$-small ample cone, the period morphism on the primitive polarization stack of embedding type $[e]$ over $\mathbb C$ identifies it with $[\mathcal D(\Pi)^\circ/\widetilde{\mathrm O}(\Pi)]$, where $\mathcal D(\Pi)^\circ$ omits the $(-2)$-root hyperplanes and $\widetilde{\mathrm O}(\Pi)$ is the discriminant kernel (Theorem 5.6). Definition 3.1 cuts the positive cone using ambient roots $\delta\notin e(L)^\perp$ with $\langle e(L),\delta\rangle$ hyperbolic; for $L=U(2)$ this accounts for the additional wall missed by the ordinary Weyl chamber. Taking a very small ample cone, defined using all primitive embedding types, yields separatedness of the closure of the primitive arithmetic moduli stack outside a closed substack supported on the supersingular locus (Theorem 3.13). Which cone data on the K3 cover are compatible with the involution and forgetting morphisms in the Coble moduli problem?
 abstractUrl: "https://arxiv.org/abs/2510.11477v1"
 ---
 
 ## The extra wall for $U(2)$
+
+[Alexeev–Engel, Example 4.12](https://arxiv.org/html/2505.22557v4#S4), gives the small-cone wall criterion for $U(n)$. Specialize to $n=2$ using the embedding and mixed-root calculation in [research #959](https://github.com/dzackgarza/research/issues/959).
 
 Let $u_i,v_i$ be hyperbolic bases of two summands of $\Lambda_{\mathrm{K3}}$ and embed $L=U(2)$ by $p=u_1+u_2$, $q=v_1+v_2$. Its positive quadrant is $C=\{ap+bq:a,b>0\}$ and $(ap+bq)^2=4ab$, so $L$ has no roots of square $-2$.
 
@@ -24,6 +26,8 @@ $$
 $$
 
 Thus $a=b$ is excluded from the small ample cones even though the ordinary positive Weyl chamber contains the whole quadrant. In fact every $\delta\in\Delta^e(\Lambda_{\mathrm{K3}})$ whose perpendicular meets $C$ gives this same wall: after changing its sign, write its pairings with $p,q$ as $-m,n$ with $m,n>0$. Its projection to $L_{\mathbb Q}$ has square $-mn$, and hyperbolicity of the enlarged lattice forces the nonzero complementary projection to have negative square $-2+mn$. Consequently $mn=1$ and $m=n=1$.
+
+The inequality holds for every primitive embedding of $U(2)$: the complementary projection is nonzero by primitivity and the absence of roots in $L$. Thus even the union over all primitive embeddings in Definition 3.2 adds no further wall. Since the displayed embedding realizes $a=b$, the two very small ample cones in $C$ are exactly $\{a>b>0\}$ and $\{b>a>0\}$ in the coordinates $ap+bq$.
 
 See the [explicit period-fibre calculation](https://github.com/dzackgarza/research/issues/959). Proposition 3.8 and Theorems 5.5–5.6 explain why fixing a small cone rather than the ordinary chamber changes the period identification.
 
