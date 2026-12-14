@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ReadingEntryCard from '../../components/ReadingEntryCard.astro';
 import { getReadingEntries } from '../../utils/reading';
+import { archiveRow } from '../../utils/reading-archive';
 import { formats } from '../../data/catalogue';
 
 const entries = await getReadingEntries();
@@ -42,7 +43,7 @@ const available = [...new Set(entries.map(entry => entry.data.format))].sort();
   </search>
   <p id="empty" hidden>No matching works.</p>
   <div id="works">
-    {entries.map(entry => <ReadingEntryCard entry={entry} heading="h2" />)}
+    {entries.map(entry => <ReadingEntryCard entry={entry} heading="h2" archive={archiveRow(entry)} />)}
   </div>
   {!entries.length && <p>No entries yet.</p>}
   <nav hidden aria-label="Reading list pages">
@@ -53,6 +54,8 @@ const available = [...new Set(entries.map(entry => entry.data.format))].sort();
 </BaseLayout>
 
 <script>
+  import { matchingArchiveRows, type ArchiveRow } from '../../utils/reading-archive';
+
   const size = 20;
   const query = document.querySelector<HTMLInputElement>('search input')!;
   const subject = document.querySelector<HTMLSelectElement>('[name=subject]')!;
@@ -66,14 +69,11 @@ const available = [...new Set(entries.map(entry => entry.data.format))].sort();
   const page = pager.querySelector('select')!;
   const previous = pager.querySelector<HTMLButtonElement>('#previous')!;
   const next = pager.querySelector<HTMLButtonElement>('#next')!;
-  const collator = new Intl.Collator('en', { sensitivity: 'base', numeric: true });
-  const rows = Array.from(list.querySelectorAll('article'), row => {
-    const tags: string[] = JSON.parse(row.dataset.tags!);
-    const title = row.querySelector('h2')!.textContent!.trim();
-    const authors = row.querySelector('.reading-entry-authors')!.textContent!.trim();
-    const text = [title, authors, ...tags].join(' ').toLowerCase();
-    const added = row.querySelector('time')!.dateTime;
-    return { row, tags, title, text, added, author: authors.split(', ')[0], year: Number(row.dataset.year), id: row.dataset.id! };
+  const cards = new Map<string, HTMLElement>();
+  const rows = Array.from(list.querySelectorAll<HTMLElement>('article[data-archive]'), card => {
+    const record: ArchiveRow = JSON.parse(card.dataset.archive!);
+    cards.set(record.id, card);
+    return record;
   });
   const controls = { q: query, subject, format, sort: order };
   const initial = new URLSearchParams(location.search);
@@ -86,7 +86,7 @@ const available = [...new Set(entries.map(entry => entry.data.format))].sort();
     current = Math.max(1, Math.min(pages, Math.trunc(requested) || 1));
     const start = (current - 1) * size;
     const visible = matches.slice(start, start + size);
-    list.replaceChildren(...visible.map(item => item.row));
+    list.replaceChildren(...visible.map(item => cards.get(item.id)!));
     const range = pages > 1 ? `${start + 1}–${start + visible.length} of ` : '';
     count.value = range + (matches.length === 1 ? '1 work' : matches.length + ' works');
     pager.hidden = pages < 2;
@@ -104,21 +104,11 @@ const available = [...new Set(entries.map(entry => entry.data.format))].sort();
   }
 
   function filter(requested = 1) {
-    const term = query.value.trim().toLowerCase();
-    matches = rows.filter(item => item.text.includes(term)
-      && (!subject.value || item.tags.includes(subject.value))
-      && (!format.value || item.row.dataset.format === format.value));
-    matches.sort((a,b) => {
-      if (order.value === 'oldest' || order.value === 'newest') {
-        if (!a.year !== !b.year) return a.year ? -1 : 1;
-        if (a.year && a.year !== b.year) return order.value === 'oldest' ? a.year - b.year : b.year - a.year;
-      }
-      if (order.value === 'author') {
-        const byAuthor = collator.compare(a.author, b.author);
-        if (byAuthor) return byAuthor;
-      }
-      if (!order.value && a.added !== b.added) return b.added.localeCompare(a.added);
-      return collator.compare(a.title, b.title) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+    matches = matchingArchiveRows(rows, {
+      query: query.value,
+      subject: subject.value,
+      format: format.value,
+      sort: order.value,
     });
     clear.hidden = !Object.values(controls).some(control => control.value);
     empty.hidden = matches.length > 0 || rows.length === 0;

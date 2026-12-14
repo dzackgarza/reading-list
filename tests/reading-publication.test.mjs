@@ -11,7 +11,7 @@ const project = fileURLToPath(new URL('../', import.meta.url));
 test('reading publication at each deployment base', () => {
   const work = mkdtempSync(join(tmpdir(), 'reading-publication-'));
   try {
-    for (const name of ['src', 'public', 'package.json', 'astro.config.mjs', 'remark-base-links.mjs', 'tsconfig.json']) {
+    for (const name of ['src', 'public', 'scripts', 'package.json', 'astro.config.mjs', 'remark-base-links.mjs', 'tsconfig.json']) {
       cpSync(join(project, name), join(work, name), { recursive: true });
     }
     symlinkSync(join(project, 'node_modules'), join(work, 'node_modules'), 'dir');
@@ -58,6 +58,9 @@ test('reading publication at each deployment base', () => {
       assert.deepEqual(latest.slice(0, 7), [0, 1, 2, 3, 4, 5, 6]);
       assert.ok([7, 8].includes(latest[7]));
       assert.equal(all.length, 11);
+      assert.equal((archive.match(/<article\b[^>]*\bdata-archive=/g) ?? []).length, 11);
+      assert.doesNotMatch(home, /<article\b[^>]*\bdata-archive=/);
+      for (const html of [home, archive]) assert.doesNotMatch(html, /<article\b[^>]*\bdata-(?:tags|format|year|id)=/);
       assert.deepEqual([...all].sort((a, b) => a - b), Array.from({ length: 11 }, (_, i) => i));
       for (const html of [home, archive]) {
         const actualDates = dates(html);

@@ -82,8 +82,31 @@ an ending `.md`. `src/utils/reading.ts` owns collection filtering, descending
 detail routes also exclude explicit slugs beginning with `_`. Home shows the
 latest eight; the archive shows all published entries. Both use
 `ReadingEntryCard.astro`. Pass `entry` and set `heading` to `h3` on the
-home page or `h2` in the archive. The card labels the date added. The detail page renders its own full publication metadata
+home page or `h2` in the archive. The archive also passes the typed projection
+from `src/utils/reading-archive.ts`, which owns the existing normalized search and
+sort keys. Only archive cards serialize this projection; the browser never
+reconstructs publication metadata from card text or markup. The card labels
+the date added. The detail page renders its own full publication metadata
 and Markdown notes.
+
+After a production-base build (`npm run build`), run the browser regression
+with Python Playwright and Chromium available in your test environment:
+
+```sh
+python tests/reading-archive.browser.py
+```
+
+The browser test exercises the published archive at desktop and phone widths
+and builds a temporary 247-work fixture for filtering, sorting, pagination,
+history, static rendering and presentation-independent search. Use
+`--chrome /path/to/chromium` for an existing browser installation and
+`--baseline /path/to/pre-refactor-checkout` for a differential run (the
+baseline must have its dependencies installed). The legacy comparison retains
+the comma-split first-author key, even for a comma-bearing name. In the
+differential run, the baseline loads the real MathJax script after the archive
+initializes: otherwise typesetting can remove TeX delimiters from its scraped
+title before the archive reads it. The refactored archive searches the original
+bibliographic text independently of MathJax timing.
 
 ## Styling
 
