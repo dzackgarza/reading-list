@@ -9,7 +9,7 @@ build:
 
 [private]
 test:
-    @node --test tests/*.test.mjs
+    @node --test tests/reading-publication.test.mjs
 
 [private]
 test-commit:

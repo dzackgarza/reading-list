@@ -28,6 +28,8 @@ jobs:
     runs-on: ubuntu-latest
     if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
     steps:
+      - uses: actions/checkout@v7
+
       - name: Resolve manually requested preview
         id: resolve
         if: github.event_name == 'workflow_dispatch'
@@ -35,42 +37,28 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PR_NUMBER: ${{ inputs.pr_number }}
           EXPECTED_HEAD: ${{ inputs.head_sha }}
-        run: |
-          cat > "$RUNNER_TEMP/resolve-preview.sh" <<'BASH'
-          set -euo pipefail
-          [[ "$PR_NUMBER" =~ ^[1-9][0-9]*$ && "$EXPECTED_HEAD" =~ ^[0-9a-f]{40}$ ]]
-          resolved=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER" | jq -ce \
-            --arg repo "$GITHUB_REPOSITORY" --arg head "$EXPECTED_HEAD" '
-            select(.head.repo.full_name == $repo and .head.sha == $head) |
-            if .state == "closed" then
-              {action: "remove", merge_sha: ""}
-            elif .state == "open" and .mergeable == true then
-              .merge_commit_sha | select(type == "string" and test("^[0-9a-f]{40}$")) |
-              {action: "deploy", merge_sha: .}
-            else empty end')
-          action=$(jq -r .action <<< "$resolved")
-          merge_sha=$(jq -r .merge_sha <<< "$resolved")
-          if [[ -n "${EXPECTED_ACTION:-}" ]]; then
-            [[ "$action" == "$EXPECTED_ACTION" && "$merge_sha" == "${EXPECTED_SNAPSHOT:-}" ]]
-          fi
-          printf 'action=%s\nmerge_sha=%s\n' "$action" "$merge_sha" >> "$GITHUB_OUTPUT"
-          BASH
-          bash "$RUNNER_TEMP/resolve-preview.sh"
+        run: bash scripts/resolve-preview.sh
 
       - uses: actions/checkout@v7
+        if: github.event_name == 'workflow_dispatch' && steps.resolve.outputs.action == 'deploy'
         with:
-          ref: ${{ steps.resolve.outputs.merge_sha || github.sha }}
+          ref: ${{ steps.resolve.outputs.merge_sha }}
+          path: preview-build
+          persist-credentials: false
 
       - uses: actions/setup-node@v7
         if: github.event.action != 'closed' && steps.resolve.outputs.action != 'remove'
         with:
           node-version: 24
           cache: npm
+          cache-dependency-path: ${{ github.event_name == 'workflow_dispatch' && 'preview-build/package-lock.json' || 'package-lock.json' }}
 
       - run: npm ci
+        working-directory: ${{ github.event_name == 'workflow_dispatch' && 'preview-build' || '.' }}
         if: github.event.action != 'closed' && steps.resolve.outputs.action != 'remove'
 
       - run: npm run build
+        working-directory: ${{ github.event_name == 'workflow_dispatch' && 'preview-build' || '.' }}
         if: github.event.action != 'closed' && steps.resolve.outputs.action != 'remove'
         env:
           SITE_URL: ${{ vars.SITE_URL || format('https://{0}.github.io', github.repository_owner) }}
@@ -88,12 +76,12 @@ jobs:
           EXPECTED_HEAD: ${{ inputs.head_sha }}
           EXPECTED_ACTION: ${{ steps.resolve.outputs.action }}
           EXPECTED_SNAPSHOT: ${{ steps.resolve.outputs.merge_sha }}
-        run: bash "$RUNNER_TEMP/resolve-preview.sh"
+        run: bash scripts/resolve-preview.sh
 
       - uses: rossjrw/pr-preview-action@v1
         id: deploy
         with:
-          source-dir: dist
+          source-dir: ${{ github.event_name == 'workflow_dispatch' && 'preview-build/dist' || 'dist' }}
           pr-number: ${{ github.event.number || inputs.pr_number }}
           deploy-commit-message: Deploy preview for PR ${{ github.event.number || inputs.pr_number }}
           preview-branch: gh-pages

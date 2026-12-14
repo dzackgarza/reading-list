@@ -45,6 +45,22 @@ PR #12 closed ─────► │  pr-preview/pr-12/  removed                
   the same sticky comment with the preview URL or removal. Forks cannot be
   deployed or removed by this route.
 
+  To exercise the resolver against actual GitHub pull requests, authenticate
+  `gh` and choose an open mergeable same-repository PR and a closed one:
+
+  ```sh
+  GITHUB_REPOSITORY=owner/repo PREVIEW_TEST_OPEN_PR=12 PREVIEW_TEST_CLOSED_PR=11 \
+    node --test tests/preview-dispatch.live.mjs
+  ```
+
+  The live test calls GitHub's API without publishing anything. It checks the
+  returned deployment or removal decision and rejects stale heads, changed
+  snapshots, invalid inputs and incompatible states. To additionally test a
+  fork or a conflicting PR, supply `PREVIEW_TEST_FORK_REPO` and
+  `PREVIEW_TEST_FORK_PR`, or `PREVIEW_TEST_CONFLICT_REPO` and
+  `PREVIEW_TEST_CONFLICT_PR`. The ordinary publication tests do not require
+  GitHub credentials.
+
 ## Why "Deploy from a branch" and not the "GitHub Actions" Pages source
 
 GitHub's newer Pages source (`actions/deploy-pages`) publishes a single
