@@ -1,74 +1,102 @@
 name: Deploy PR preview
 
-# Builds every pull request with its own base path and publishes it to the
-# gh-pages branch under pr-preview/pr-<number>/, i.e.
-#   https://<owner>.github.io/<repo>/pr-preview/pr-<number>/
-#
-# The preview is rebuilt on every push to the PR, linked from a sticky
-# comment on the PR, and deleted when the PR is merged or closed.
-#
-# Pull requests from forks get a read-only token and can't push to gh-pages,
-# so they get a plain build check instead (the build-check job below).
 
 on:
   pull_request:
     types: [opened, reopened, synchronize, closed]
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: Pull request number
+        required: true
+        type: number
+      head_sha:
+        description: Exact reviewed pull request head SHA
+        required: true
+        type: string
 
 permissions:
   contents: write
   pull-requests: write
 
-# A newer push to the same PR cancels the older, still-running preview build.
 concurrency:
-  group: preview-${{ github.event.number }}
+  group: preview-${{ github.event.number || inputs.pr_number }}
   cancel-in-progress: true
 
 jobs:
   preview:
     runs-on: ubuntu-latest
-    if: github.event.pull_request.head.repo.full_name == github.repository
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
     steps:
       - uses: actions/checkout@v7
+        if: github.event_name == 'workflow_dispatch'
+
+      - name: Resolve manually requested preview
+        id: resolve
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ inputs.pr_number }}
+          EXPECTED_HEAD: ${{ inputs.head_sha }}
+        run: bash scripts/resolve-preview.sh
+
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ steps.resolve.outputs.merge_sha || github.sha }}
 
       - uses: actions/setup-node@v7
-        if: github.event.action != 'closed'
+        if: github.event.action != 'closed' && steps.resolve.outputs.action != 'remove'
         with:
           node-version: 24
           cache: npm
 
       - run: npm ci
-        if: github.event.action != 'closed'
+        if: github.event.action != 'closed' && steps.resolve.outputs.action != 'remove'
 
       - run: npm run build
-        if: github.event.action != 'closed'
+        if: github.event.action != 'closed' && steps.resolve.outputs.action != 'remove'
         env:
           SITE_URL: ${{ vars.SITE_URL || format('https://{0}.github.io', github.repository_owner) }}
-          # The production base path plus this PR's preview directory.
-          BASE_PATH: ${{ vars.BASE_PATH || format('/{0}', github.event.repository.name) }}/pr-preview/pr-${{ github.event.number }}
-          # Shows the "Preview of pull request #N" ribbon and keeps the
-          # preview out of search engines (see src/layouts/BaseLayout.astro).
-          PUBLIC_PR_NUMBER: ${{ github.event.number }}
+          BASE_PATH: ${{ vars.BASE_PATH || format('/{0}', github.event.repository.name) }}/pr-preview/pr-${{ github.event.number || inputs.pr_number }}
+          PUBLIC_PR_NUMBER: ${{ github.event.number || inputs.pr_number }}
           PUBLIC_REPO_URL: ${{ github.server_url }}/${{ github.repository }}
 
-      # No .nojekyll here: the one deploy.yml puts at the branch root covers
-      # every preview, and one inside pr-preview/pr-N/ would survive the
-      # preview's removal (the deploy action never deletes .nojekyll files).
+
+      - name: Recheck manually requested preview
+        id: recheck
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ inputs.pr_number }}
+          EXPECTED_HEAD: ${{ inputs.head_sha }}
+          EXPECTED_ACTION: ${{ steps.resolve.outputs.action }}
+          EXPECTED_SNAPSHOT: ${{ steps.resolve.outputs.merge_sha }}
+        shell: bash
+        run: git show "$GITHUB_SHA:scripts/resolve-preview.sh" | bash
 
       - uses: rossjrw/pr-preview-action@v1
+        id: deploy
         with:
           source-dir: dist
+          pr-number: ${{ github.event.number || inputs.pr_number }}
+          deploy-commit-message: Deploy preview for PR ${{ github.event.number || inputs.pr_number }}
           preview-branch: gh-pages
           umbrella-dir: pr-preview
-          # Deploy on opened/reopened/synchronize, remove on closed.
-          action: ${{ github.event.action == 'closed' && 'remove' || 'deploy' }}
-          # Set the PREVIEW_BASE_URL repository variable to your custom
-          # domain (e.g. www.example.com) once you have one; empty means
-          # <owner>.github.io/<repo>.
+          action: ${{ steps.resolve.outputs.action || (github.event.action == 'closed' && 'remove' || 'deploy') }}
+          comment: ${{ github.event_name != 'workflow_dispatch' }}
+          remove-commit-message: Remove preview for PR ${{ github.event.number || inputs.pr_number }}
           pages-base-url: ${{ vars.PREVIEW_BASE_URL }}
+
+      - uses: marocchino/sticky-pull-request-comment@67d0dec7b07ed060a405f9b2a64b8ab319fdd7db
+        if: github.event_name == 'workflow_dispatch'
+        with:
+          number: ${{ inputs.pr_number }}
+          header: pr-preview
+          message: ${{ steps.resolve.outputs.action == 'remove' && 'The PR preview was removed.' || format('Preview deployed at {0}', steps.deploy.outputs.preview-url) }}
 
   build-check:
     runs-on: ubuntu-latest
-    if: github.event.action != 'closed' && github.event.pull_request.head.repo.full_name != github.repository
+    if: github.event_name == 'pull_request' && github.event.action != 'closed' && github.event.pull_request.head.repo.full_name != github.repository
     permissions:
       contents: read
     steps:

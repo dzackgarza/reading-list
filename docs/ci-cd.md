@@ -29,7 +29,37 @@ PR #12 closed ─────► │  pr-preview/pr-12/  removed                
   [`rossjrw/pr-preview-action`](https://github.com/rossjrw/pr-preview-action),
   which commits it to `gh-pages/pr-preview/pr-<number>/` and posts or
   updates a sticky comment with the URL. On `closed` it skips the build and
-  deletes that directory instead.
+  deletes that directory instead. If an automatic preview event is missing, a
+  maintainer can request the same preview without closing the pull request or
+  deploying to production:
+
+  ```sh
+  gh workflow run preview.yml --ref main -f pr_number=12 -f head_sha="$reviewed_head_sha"
+  ```
+
+  The manual run resolves a same-repository PR at the supplied head. If it is
+  open and mergeable, it builds the current merge snapshot; if it is closed,
+  it removes the preview without building. It rechecks the state, head and
+  merge snapshot before publishing. It uses the same preview directory,
+  concurrency group and deployment action as the automatic run, and updates
+  the same sticky comment with the preview URL or removal. Forks cannot be
+  deployed or removed by this route.
+
+  To exercise the resolver against actual GitHub pull requests, authenticate
+  `gh` and choose an open mergeable same-repository PR and a closed one:
+
+  ```sh
+  GITHUB_REPOSITORY=owner/repo PREVIEW_TEST_OPEN_PR=12 PREVIEW_TEST_CLOSED_PR=11 \
+    node --test tests/preview-dispatch.live.mjs
+  ```
+
+  The live test calls GitHub's API without publishing anything. It checks the
+  returned deployment or removal decision and rejects stale heads, changed
+  snapshots, invalid inputs and incompatible states. To additionally test a
+  fork or a conflicting PR, supply `PREVIEW_TEST_FORK_REPO` and
+  `PREVIEW_TEST_FORK_PR`, or `PREVIEW_TEST_CONFLICT_REPO` and
+  `PREVIEW_TEST_CONFLICT_PR`. The ordinary publication tests do not require
+  GitHub credentials.
 
 ## Why "Deploy from a branch" and not the "GitHub Actions" Pages source
 
@@ -139,8 +169,8 @@ it.
 
 ## Housekeeping
 
-- **Stale previews:** if a run was cancelled when a PR closed, its directory
-  can linger. Delete it on the `gh-pages` branch (or re-open and close the PR).
+- **Stale previews:** if a close event was missed, dispatch the preview
+  workflow with the closed PR number and its exact head SHA as above.
 - **Branch size:** each deploy is a commit with the full site. For a site
   with many large images, consider occasionally squashing `gh-pages` history
   (the branch is regenerated output; nothing on it is hand-edited).
