@@ -24,6 +24,7 @@
     "esbuild": true
   },
   "devDependencies": {
-    "@types/node": "22.20.8"
+    "@types/node": "22.20.8",
+    "hast-util-from-html": "2.1.0"
   }
 }

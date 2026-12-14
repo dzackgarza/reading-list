@@ -91,7 +91,9 @@ and Markdown notes.
 
 `src/data/reading-sources.ts` owns publication-source retrieval and presentation
 policy during static route generation. The detail route receives ordered,
-resolved sections; it does not fetch or infer source metadata. arXiv requests
+resolved sections; it does not fetch or infer source metadata. A section may
+be link-only (no text), and an embed URL is present only for a selected PDF
+passage. arXiv requests
 retain batches of fifty with three seconds between batches, exact and
 versionless ID matching, and XML text extraction. OpenAlex abstracts retain
 numeric-position order, with Unicode code-point word order for ties. Existing

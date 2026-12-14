@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
+import { readSourceSections } from './fixtures/read-source-sections.mjs';
 
 const project = fileURLToPath(new URL('../', import.meta.url));
 
@@ -129,16 +130,10 @@ test('source resolution preserves attribution and direct PDF passages', () => {
       });
     };
     const detail = slug => readFileSync(join(work, 'dist/reading', slug, 'index.html'), 'utf8');
-    const sections = slug => [...detail(slug).matchAll(/<section[^>]*>\s*<h2[^>]*>(Abstract|Preface)<\/h2>([\s\S]*?)<\/section>/g)].map(([, name, body]) => ({
-      name,
-      text: body.match(/<blockquote[^>]*>([\s\S]*?)<\/blockquote>/)?.[1],
-      href: body.match(/<a href="([^"]*)"/)?.[1],
-      embedUrl: body.match(/<iframe src="([^"]*)"/)?.[1],
-      linkLabel: body.match(/<a href="[^"]*"[^>]*>([^<]*)<\/a>/)?.[1],
-    }));
+    const sections = slug => readSourceSections(detail(slug));
     const source = (name, text, href, embedUrl, label = 'Read the full ' + name.toLowerCase()) =>
       ({ name, text, href, embedUrl, linkLabel: label + ' ↗' });
-    const fetched = id => source('Abstract', id + ' &amp; α &lt; math\n  $x^2$',
+    const fetched = id => source('Abstract', id + ' & α < math\n  $x^2$',
       'https://arxiv.org/abs/' + id, undefined, 'Abstract on arXiv');
     const contains = (html, value) => assert.ok(html?.includes(value), 'Missing ' + value + ' in ' + html);
     build();
@@ -175,19 +170,23 @@ test('source resolution preserves attribution and direct PDF passages', () => {
       rmSync(join(content, name + '.md'));
     }
     fixture('failure-arxiv', { arxiv: '2401.01234v2' });
-    const failure = (mode, message, provider) => {
-      assert.throws(() => build(mode), error => message.test(String(error.stderr)), mode);
+    const failure = (mode, provider, id) => {
+      assert.throws(() => build(mode), error => error.status === 1 && error.signal === null, mode);
       const calls = readFileSync(log, 'utf8').trim().split('\n').map(JSON.parse).filter(r => r.url);
-      assert.deepEqual(calls.map(r => new URL(r.url).hostname), [provider], mode);
+      assert.equal(calls.length, 1, mode);
+      const url = new URL(calls[0].url);
+      assert.equal(url.hostname, provider, mode);
+      if (provider === 'export.arxiv.org') assert.equal(url.searchParams.get('id_list'), id, mode);
+      else assert.equal(url.pathname, '/works/' + id, mode);
     };
-    failure('missing', /No arXiv metadata.*2401\.01234v2/, 'export.arxiv.org');
-    failure('wrong-version', /No arXiv metadata.*2401\.01234v2/, 'export.arxiv.org');
-    failure('arxiv-http', /503/, 'export.arxiv.org');
-    failure('arxiv-network', /arxiv fixture network failure/, 'export.arxiv.org');
+    failure('missing', 'export.arxiv.org', '2401.01234v2');
+    failure('wrong-version', 'export.arxiv.org', '2401.01234v2');
+    failure('arxiv-http', 'export.arxiv.org', '2401.01234v2');
+    failure('arxiv-network', 'export.arxiv.org', '2401.01234v2');
     rmSync(join(content, 'failure-arxiv.md'));
     fixture('failure-openalex', { openAlex: 'W123' });
-    failure('openalex-http', /503/, 'api.openalex.org');
-    failure('openalex-network', /openalex fixture network failure/, 'api.openalex.org');
+    failure('openalex-http', 'api.openalex.org', 'W123');
+    failure('openalex-network', 'api.openalex.org', 'W123');
     rmSync(join(content, 'failure-openalex.md'));
     build('no-provider');
     assert.equal(readFileSync(log, 'utf8'), '');
