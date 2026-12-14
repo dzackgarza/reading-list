@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
+import { readSourceSections } from './fixtures/read-source-sections.mjs';
 
 const project = fileURLToPath(new URL('../', import.meta.url));
 
@@ -82,6 +83,113 @@ test('reading publication at each deployment base', () => {
       assert.equal(home.includes('name="robots" content="noindex, nofollow"'), preview);
       assert.equal(home.includes('pull request #12'), preview);
     }
+  } finally {
+    rmSync(work, { recursive: true, force: true });
+  }
+});
+
+test('source resolution preserves attribution and direct PDF passages', () => {
+  const work = mkdtempSync(join(tmpdir(), 'reading-sources-'));
+  try {
+    for (const name of ['src', 'public', 'scripts', 'package.json', 'astro.config.mjs', 'remark-base-links.mjs', 'tsconfig.json']) {
+      cpSync(join(project, name), join(work, name), { recursive: true });
+    }
+    symlinkSync(join(project, 'node_modules'), join(work, 'node_modules'), 'dir');
+    const content = join(work, 'src/content/reading');
+    rmSync(content, { recursive: true });
+    mkdirSync(content);
+    const fixture = (slug, fields = {}) => {
+      const data = { title: slug, url: 'https://example.org/' + slug, format: 'paper', tags: ['Lattices'],
+        reason: 'Reason $x^2$', addedDate: '2026-12-01', ...fields };
+      writeFileSync(join(content, slug + '.md'), ['---', ...Object.entries(data).map(([k, v]) => k + ': ' + JSON.stringify(v)), '---', '', 'Separate notes.'].join('\n'));
+    };
+    fixture('arxiv-pdf', { arxiv: '2401.01234v2', abstractUrl: 'https://example.org/original.pdf#page=7',
+      sourcePdf: 'abstract', preface: 'Supplied preface', prefaceUrl: 'https://example.org/preface.pdf#page=3' });
+    fixture('legacy', { url: 'https://arxiv.org/pdf/math/0311048.pdf?download=1' });
+    fixture('both-providers', { arxiv: '2601.00000', openAlex: 'W123', abstractUrl: 'https://example.org/attribution' });
+    for (let i = 1; i <= 48; i++) fixture('batch-' + i, { arxiv: '2601.' + String(i).padStart(5, '0') });
+    fixture('supplied-both', { arxiv: '2601.99999', openAlex: 'W124', abstract: 'Supplied abstract', abstractUrl: 'https://example.org/supplied' });
+    fixture('supplied', { arxiv: '2601.99998', abstract: 'Supplied without link' });
+    fixture('pdf-abstract', { abstractUrl: 'https://example.org/abstract.pdf#page=2', sourcePdf: 'abstract' });
+    fixture('pdf-preface', { prefaceUrl: 'https://example.org/preface.pdf#page=4', sourcePdf: 'preface' });
+    fixture('neither');
+    fixture('draft-source', { arxiv: '2601.99997', draft: true });
+    fixture('excluded-source', { arxiv: '2601.99996', slug: '_excluded-source' });
+    const config = join(work, 'astro.config.mjs');
+    writeFileSync(config, readFileSync(config, 'utf8').replace(
+      'export default defineConfig({', "export default defineConfig({ cacheDir: './.fixture-cache',"));
+    const log = join(work, 'requests.jsonl');
+    const mock = fileURLToPath(new URL('fixtures/reading-source-fetch.mjs', import.meta.url));
+    const build = (mode = 'ok') => {
+      rmSync(join(work, '.fixture-cache'), { recursive: true, force: true });
+      writeFileSync(log, '');
+      execFileSync(process.execPath, [join(work, 'node_modules/.bin/astro'), 'build'], {
+        cwd: work, env: { ...process.env, BASE_PATH: '/', ASTRO_TELEMETRY_DISABLED: '1',
+          NODE_OPTIONS: [process.env.NODE_OPTIONS, '--import=' + mock].filter(Boolean).join(' '),
+          READING_SOURCE_MODE: mode, READING_SOURCE_LOG: log }, stdio: 'pipe',
+      });
+    };
+    const detail = slug => readFileSync(join(work, 'dist/reading', slug, 'index.html'), 'utf8');
+    const sections = slug => readSourceSections(detail(slug));
+    const source = (name, text, href, embedUrl, label = 'Read the full ' + name.toLowerCase()) =>
+      ({ name, text, href, embedUrl, linkLabel: label + ' ↗' });
+    const fetched = id => source('Abstract', id + ' & α < math\n  $x^2$',
+      'https://arxiv.org/abs/' + id, undefined, 'Abstract on arXiv');
+    const contains = (html, value) => assert.ok(html?.includes(value), 'Missing ' + value + ' in ' + html);
+    build();
+    assert.deepEqual(sections('arxiv-pdf'), [
+      { ...fetched('2401.01234v2'), embedUrl: 'https://example.org/original.pdf#page=7' },
+      source('Preface', 'Supplied preface', 'https://example.org/preface.pdf#page=3'),
+    ]);
+    assert.deepEqual(sections('legacy'), [fetched('math/0311048')]);
+    for (let i = 1; i <= 48; i++) {
+      assert.deepEqual(sections('batch-' + i), [fetched('2601.' + String(i).padStart(5, '0'))]);
+    }
+    assert.deepEqual(sections('both-providers'), [source('Abstract', 'a z a b z', 'https://example.org/attribution')]);
+    assert.deepEqual(sections('supplied-both'), [source('Abstract', 'Supplied abstract', 'https://example.org/supplied')]);
+    assert.deepEqual(sections('supplied'), [source('Abstract', 'Supplied without link', 'https://example.org/supplied')]);
+    const abstractPdf = 'https://example.org/abstract.pdf#page=2';
+    const prefacePdf = 'https://example.org/preface.pdf#page=4';
+    assert.deepEqual(sections('pdf-abstract'), [source('Abstract', undefined, abstractPdf, abstractPdf)]);
+    assert.deepEqual(sections('pdf-preface'), [source('Preface', undefined, prefacePdf, prefacePdf)]);
+    assert.deepEqual(sections('neither'), []);
+    contains(detail('neither'), 'Separate notes.');
+    contains(detail('neither'), 'Reason $x^2$');
+    assert.ok(!existsSync(join(work, 'dist/reading/draft-source')));
+    assert.ok(!existsSync(join(work, 'dist/reading/_excluded-source')));
+    const records = readFileSync(log, 'utf8').trim().split('\n').map(JSON.parse);
+    const requests = records.filter(r => r.url);
+    const arxiv = requests.filter(r => new URL(r.url).hostname === 'export.arxiv.org');
+    const batches = arxiv.map(r => new URL(r.url).searchParams.get('id_list').split(','));
+    assert.deepEqual(batches.map(batch => batch.length), [50, 1]);
+    assert.ok(arxiv[1].at - arxiv[0].at >= 3000, 'arXiv pacing');
+    assert.deepEqual([...batches.flat()].sort(), ['2401.01234v2', 'math/0311048', ...Array.from({ length: 49 }, (_, i) => '2601.' + String(i).padStart(5, '0'))].sort());
+    assert.deepEqual(requests.slice(2).map(r => new URL(r.url).pathname).sort(), ['/works/W123', '/works/W124']);
+    assert.deepEqual(records.filter(r => 'timeout' in r).map(r => r.timeout), [30000, 30000, 30000, 30000]);
+    for (const name of ['arxiv-pdf', 'legacy', 'both-providers', 'supplied-both', ...Array.from({ length: 48 }, (_, i) => 'batch-' + (i + 1))]) {
+      rmSync(join(content, name + '.md'));
+    }
+    fixture('failure-arxiv', { arxiv: '2401.01234v2' });
+    const failure = (mode, provider, id) => {
+      assert.throws(() => build(mode), error => error.status === 1 && error.signal === null, mode);
+      const calls = readFileSync(log, 'utf8').trim().split('\n').map(JSON.parse).filter(r => r.url);
+      assert.equal(calls.length, 1, mode);
+      const url = new URL(calls[0].url);
+      assert.equal(url.hostname, provider, mode);
+      if (provider === 'export.arxiv.org') assert.equal(url.searchParams.get('id_list'), id, mode);
+      else assert.equal(url.pathname, '/works/' + id, mode);
+    };
+    failure('missing', 'export.arxiv.org', '2401.01234v2');
+    failure('wrong-version', 'export.arxiv.org', '2401.01234v2');
+    failure('arxiv-http', 'export.arxiv.org', '2401.01234v2');
+    failure('arxiv-network', 'export.arxiv.org', '2401.01234v2');
+    rmSync(join(content, 'failure-arxiv.md'));
+    fixture('failure-openalex', { openAlex: 'W123' });
+    failure('openalex-http', 'api.openalex.org', 'W123');
+    failure('openalex-network', 'api.openalex.org', 'W123');
+    rmSync(join(content, 'failure-openalex.md'));
+    build('no-provider');
+    assert.equal(readFileSync(log, 'utf8'), '');
   } finally {
     rmSync(work, { recursive: true, force: true });
   }
