@@ -114,9 +114,13 @@ test('source resolution preserves attribution and direct PDF passages', () => {
     fixture('neither');
     fixture('draft-source', { arxiv: '2601.99997', draft: true });
     fixture('excluded-source', { arxiv: '2601.99996', slug: '_excluded-source' });
+    const config = join(work, 'astro.config.mjs');
+    writeFileSync(config, readFileSync(config, 'utf8').replace(
+      'export default defineConfig({', "export default defineConfig({ cacheDir: './.fixture-cache',"));
     const log = join(work, 'requests.jsonl');
     const mock = fileURLToPath(new URL('fixtures/reading-source-fetch.mjs', import.meta.url));
     const build = (mode = 'ok') => {
+      rmSync(join(work, '.fixture-cache'), { recursive: true, force: true });
       writeFileSync(log, '');
       execFileSync(process.execPath, [join(work, 'node_modules/.bin/astro'), 'build'], {
         cwd: work, env: { ...process.env, BASE_PATH: '/', ASTRO_TELEMETRY_DISABLED: '1',
@@ -125,34 +129,35 @@ test('source resolution preserves attribution and direct PDF passages', () => {
       });
     };
     const detail = slug => readFileSync(join(work, 'dist/reading', slug, 'index.html'), 'utf8');
-    const section = (slug, heading) => detail(slug).match(new RegExp('<section[^>]*>\\s*<h2[^>]*>' + heading + '</h2>([\\s\\S]*?)</section>'))?.[1];
+    const sections = slug => [...detail(slug).matchAll(/<section[^>]*>\s*<h2[^>]*>(Abstract|Preface)<\/h2>([\s\S]*?)<\/section>/g)].map(([, name, body]) => ({
+      name,
+      text: body.match(/<blockquote[^>]*>([\s\S]*?)<\/blockquote>/)?.[1],
+      href: body.match(/<a href="([^"]*)"/)?.[1],
+      embedUrl: body.match(/<iframe src="([^"]*)"/)?.[1],
+      linkLabel: body.match(/<a href="[^"]*"[^>]*>([^<]*)<\/a>/)?.[1],
+    }));
+    const source = (name, text, href, embedUrl, label = 'Read the full ' + name.toLowerCase()) =>
+      ({ name, text, href, embedUrl, linkLabel: label + ' ↗' });
+    const fetched = id => source('Abstract', id + ' &amp; α &lt; math\n  $x^2$',
+      'https://arxiv.org/abs/' + id, undefined, 'Abstract on arXiv');
     const contains = (html, value) => assert.ok(html?.includes(value), 'Missing ' + value + ' in ' + html);
     build();
-    const abstract = section('arxiv-pdf', 'Abstract');
-    contains(abstract, '2401.01234v2 &amp; α &lt; math\n  $x^2$');
-    contains(abstract, 'href="https://arxiv.org/abs/2401.01234v2"');
-    contains(abstract, 'Abstract on arXiv');
-    contains(abstract, 'src="https://example.org/original.pdf#page=7"');
-    contains(section('arxiv-pdf', 'Preface'), 'Supplied preface');
-    contains(section('arxiv-pdf', 'Preface'), 'href="https://example.org/preface.pdf#page=3"');
-    assert.ok(detail('arxiv-pdf').indexOf('>Abstract</h2>') < detail('arxiv-pdf').indexOf('>Preface</h2>'));
-    contains(section('legacy', 'Abstract'), 'math/0311048 &amp; α &lt; math');
-    contains(section('legacy', 'Abstract'), 'href="https://arxiv.org/abs/math/0311048"');
-    contains(section('batch-48', 'Abstract'), '2601.00048 &amp; α &lt; math');
-    contains(section('both-providers', 'Abstract'), 'a z a b z');
-    contains(section('both-providers', 'Abstract'), 'href="https://example.org/attribution"');
-    contains(section('both-providers', 'Abstract'), 'Read the full abstract');
-    contains(section('supplied-both', 'Abstract'), 'Supplied abstract');
-    contains(section('supplied-both', 'Abstract'), 'href="https://example.org/supplied"');
-    assert.ok(!section('supplied-both', 'Abstract').includes('a z a b z'));
-    contains(section('supplied', 'Abstract'), 'Supplied without link');
-    contains(section('supplied', 'Abstract'), 'href="https://example.org/supplied"');
-    contains(section('pdf-abstract', 'Abstract'), 'src="https://example.org/abstract.pdf#page=2"');
-    contains(section('pdf-abstract', 'Abstract'), 'href="https://example.org/abstract.pdf#page=2"');
-    contains(section('pdf-preface', 'Preface'), 'src="https://example.org/preface.pdf#page=4"');
-    contains(section('pdf-preface', 'Preface'), 'href="https://example.org/preface.pdf#page=4"');
-    assert.equal(section('neither', 'Abstract'), undefined);
-    assert.equal(section('neither', 'Preface'), undefined);
+    assert.deepEqual(sections('arxiv-pdf'), [
+      { ...fetched('2401.01234v2'), embedUrl: 'https://example.org/original.pdf#page=7' },
+      source('Preface', 'Supplied preface', 'https://example.org/preface.pdf#page=3'),
+    ]);
+    assert.deepEqual(sections('legacy'), [fetched('math/0311048')]);
+    for (let i = 1; i <= 48; i++) {
+      assert.deepEqual(sections('batch-' + i), [fetched('2601.' + String(i).padStart(5, '0'))]);
+    }
+    assert.deepEqual(sections('both-providers'), [source('Abstract', 'a z a b z', 'https://example.org/attribution')]);
+    assert.deepEqual(sections('supplied-both'), [source('Abstract', 'Supplied abstract', 'https://example.org/supplied')]);
+    assert.deepEqual(sections('supplied'), [source('Abstract', 'Supplied without link', 'https://example.org/supplied')]);
+    const abstractPdf = 'https://example.org/abstract.pdf#page=2';
+    const prefacePdf = 'https://example.org/preface.pdf#page=4';
+    assert.deepEqual(sections('pdf-abstract'), [source('Abstract', undefined, abstractPdf, abstractPdf)]);
+    assert.deepEqual(sections('pdf-preface'), [source('Preface', undefined, prefacePdf, prefacePdf)]);
+    assert.deepEqual(sections('neither'), []);
     contains(detail('neither'), 'Separate notes.');
     contains(detail('neither'), 'Reason $x^2$');
     assert.ok(!existsSync(join(work, 'dist/reading/draft-source')));
@@ -166,13 +171,25 @@ test('source resolution preserves attribution and direct PDF passages', () => {
     assert.deepEqual([...batches.flat()].sort(), ['2401.01234v2', 'math/0311048', ...Array.from({ length: 49 }, (_, i) => '2601.' + String(i).padStart(5, '0'))].sort());
     assert.deepEqual(requests.slice(2).map(r => new URL(r.url).pathname).sort(), ['/works/W123', '/works/W124']);
     assert.deepEqual(records.filter(r => 'timeout' in r).map(r => r.timeout), [30000, 30000, 30000, 30000]);
-    for (const [mode, message] of [['missing', /No arXiv metadata/], ['http-error', /503/], ['network-error', /fixture network failure/]]) {
-      assert.throws(() => build(mode), error => message.test(String(error.stderr)), mode);
-    }
     for (const name of ['arxiv-pdf', 'legacy', 'both-providers', 'supplied-both', ...Array.from({ length: 48 }, (_, i) => 'batch-' + (i + 1))]) {
       rmSync(join(content, name + '.md'));
     }
-    build('network-error');
+    fixture('failure-arxiv', { arxiv: '2401.01234v2' });
+    const failure = (mode, message, provider) => {
+      assert.throws(() => build(mode), error => message.test(String(error.stderr)), mode);
+      const calls = readFileSync(log, 'utf8').trim().split('\n').map(JSON.parse).filter(r => r.url);
+      assert.deepEqual(calls.map(r => new URL(r.url).hostname), [provider], mode);
+    };
+    failure('missing', /No arXiv metadata.*2401\.01234v2/, 'export.arxiv.org');
+    failure('wrong-version', /No arXiv metadata.*2401\.01234v2/, 'export.arxiv.org');
+    failure('arxiv-http', /503/, 'export.arxiv.org');
+    failure('arxiv-network', /arxiv fixture network failure/, 'export.arxiv.org');
+    rmSync(join(content, 'failure-arxiv.md'));
+    fixture('failure-openalex', { openAlex: 'W123' });
+    failure('openalex-http', /503/, 'api.openalex.org');
+    failure('openalex-network', /openalex fixture network failure/, 'api.openalex.org');
+    rmSync(join(content, 'failure-openalex.md'));
+    build('no-provider');
     assert.equal(readFileSync(log, 'utf8'), '');
   } finally {
     rmSync(work, { recursive: true, force: true });

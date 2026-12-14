@@ -8,7 +8,7 @@ Follow [CONTRIBUTING.md](CONTRIBUTING.md) for citation fields, source attributio
 
 ## Local development
 
-Requires Node.js 22.12 or newer and Python 3. The build uses the [arXiv API](https://info.arxiv.org/help/api/user-manual.html) for abstracts of linked arXiv records. The arXiv symbol comes from [Simple Icons](https://github.com/simple-icons/simple-icons/blob/14.15.0/icons/arxiv.svg).
+Requires Node.js 22.12 or newer. The build uses the [arXiv API](https://info.arxiv.org/help/api/user-manual.html) and the OpenAlex API for source abstracts at build time. The arXiv symbol comes from [Simple Icons](https://github.com/simple-icons/simple-icons/blob/14.15.0/icons/arxiv.svg).
 
 ```sh
 npm ci

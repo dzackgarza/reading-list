@@ -22,7 +22,7 @@ Exercise the published bibliography and a separate collection of several hundred
 
 ## Display defaults
 
-Show the abstract first and the preface second when both exist. For each, use supplied source text and its attribution link, or a direct passage link when only a link is available. An arXiv abstract belongs to the linked arXiv version. Omit a section when neither text nor a passage link exists. The recommendation and citation stand on their own.
+Show the abstract first and the preface second when both exist. For each, use supplied source text and its attribution link, or a direct passage link when only a link is available. An arXiv abstract belongs to the linked arXiv version. If fetched arXiv text accompanies an explicitly supplied original PDF passage selected by `sourcePdf: abstract`, retain the arXiv attribution and embed the supplied PDF URL including its page anchor. Omit a section when neither text nor a passage link exists. The recommendation and citation stand on their own.
 
 Use an open book for a textbook, a printed page for a paper, a clock on a page for a preprint, a bound volume for a monograph, a notebook for lecture notes, a compass for a survey, a graduation cap for a thesis and a pen for a manuscript.
 

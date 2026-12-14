@@ -1,26 +1,19 @@
 ---
-import { execFileSync } from 'node:child_process';
+import { resolveReadingSources } from '../../data/reading-sources';
 import WorkLabels from '../../components/WorkLabels.astro';
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageBanner from '../../components/PageBanner.astro';
-import { arxivId, formatAddedDate, getReadingEntries, readingSlug } from '../../utils/reading';
+import { formatAddedDate, getReadingEntries, readingSlug } from '../../utils/reading';
 import { withBase } from '../../utils/base';
 export async function getStaticPaths() {
   const entries = await getReadingEntries({ forRoutes: true });
-  const ids = entries.filter(entry => !entry.data.abstract).map(arxivId).filter(Boolean);
-  const works = entries.map(entry => entry.data.openAlex).filter(Boolean);
-  const abstracts: Record<string, string> = ids.length || works.length ? JSON.parse(execFileSync('python3', ['scripts/abstracts.py'], {
-    input: JSON.stringify([ids, works]), encoding: 'utf8', maxBuffer: 8 * 1024 * 1024
-  })) : {};
-  return entries.map(entry => ({ params: { slug: readingSlug(entry) }, props: { entry, imported: abstracts[entry.data.openAlex ?? arxivId(entry) ?? ''] } }));
+  return (await resolveReadingSources(entries)).map(({ entry, sources }) => ({
+    params: { slug: readingSlug(entry) }, props: { entry, sources },
+  }));
 }
-const { entry, imported } = Astro.props;
-const { abstract, abstractUrl, preface, prefaceUrl, sourcePdf, openAlex, reason } = entry.data;
-const sources = [
-  { name: 'Abstract', text: abstract ?? imported, link: imported && !openAlex ? 'https://arxiv.org/abs/' + arxivId(entry) : abstractUrl },
-  { name: 'Preface', text: preface, link: prefaceUrl },
-].filter(item => item.text || item.link);
+const { entry, sources } = Astro.props;
+const { reason } = entry.data;
 const { Content } = await render(entry);
 const hasBody = (entry.body?.trim().length ?? 0) > 0;
 ---
@@ -38,12 +31,12 @@ const hasBody = (entry.body?.trim().length ?? 0) > 0;
     <h2>Why read this</h2>
     <p class="summary">{reason}</p>
     <p><a class="btn btn-accent" href={entry.data.url} target="_blank" rel="noopener noreferrer">Open publication ↗</a></p>
-    {sources.map(({name, text, link}) => (
+    {sources.map(({ name, text, href, embedUrl, linkLabel }) => (
       <section>
         <h2>{name}</h2>
         {text && <blockquote>{text}</blockquote>}
-        {link && sourcePdf === name.toLowerCase() && <iframe src={link} title={name + ' — ' + entry.data.title} loading="lazy"></iframe>}
-        <a href={link ?? entry.data.url}>{imported && !openAlex && name === 'Abstract' ? 'Abstract on arXiv' : 'Read the full ' + name.toLowerCase()} ↗</a>
+        {embedUrl && <iframe src={embedUrl} title={name + ' — ' + entry.data.title} loading="lazy"></iframe>}
+        <a href={href}>{linkLabel} ↗</a>
       </section>
     ))}
     {hasBody && <section><h2>Notes</h2><div class="prose"><Content /></div></section>}

@@ -89,6 +89,18 @@ reconstructs publication metadata from card text or markup. The card labels
 the date added. The detail page renders its own full publication metadata
 and Markdown notes.
 
+`src/data/reading-sources.ts` owns publication-source retrieval and presentation
+policy during static route generation. The detail route receives ordered,
+resolved sections; it does not fetch or infer source metadata. arXiv requests
+retain batches of fifty with three seconds between batches, exact and
+versionless ID matching, and XML text extraction. OpenAlex abstracts retain
+numeric-position order, with Unicode code-point word order for ties. Existing
+frontmatter and provider precedence are unchanged. An explicitly selected PDF
+passage is embedded at its supplied URL even when fetched arXiv text has a
+separate attribution URL. Missing metadata or provider failure fails the build.
+The publication regression covers these cases with mocked HTTP responses.
+
+
 After a production-base build (`npm run build`), run the browser regression
 with Python Playwright and Chromium available in your test environment:
 
