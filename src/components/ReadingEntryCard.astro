@@ -1,17 +1,19 @@
 ---
 import WorkLabels from './WorkLabels.astro';
 import { formatAddedDate, readingHref, type ReadingEntry } from '../utils/reading';
+import type { ArchiveRow } from '../utils/reading-archive';
 
 interface Props {
   entry: ReadingEntry;
   heading: 'h2' | 'h3';
+  archive?: ArchiveRow;
 }
 
-const { entry, heading: Heading } = Astro.props;
-const { title, authors, year, tags, url, reason, addedDate } = entry.data;
+const { entry, heading: Heading, archive } = Astro.props;
+const { title, authors, year, url, reason, addedDate } = entry.data;
 ---
 
-<article class="reading-entry" data-tags={JSON.stringify(tags)} data-format={entry.data.format} data-year={year} data-id={entry.id}>
+<article class="reading-entry" data-archive={archive === undefined ? undefined : JSON.stringify(archive)}>
   <span class="reading-entry-year">{year}</span>
   <Heading><a href={readingHref(entry)}>{title}</a></Heading>
   <div class="reading-entry-authors">{authors.join(', ')}</div>
