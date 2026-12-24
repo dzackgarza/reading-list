@@ -23,7 +23,12 @@ PR #12 closed ─────► │  pr-preview/pr-12/  removed                
 - **`deploy.yml`**: on every push to `main` (and on demand via
   *Run workflow*): `npm ci`, `npm run build`, `touch dist/.nojekyll`, then
   [`JamesIves/github-pages-deploy-action`](https://github.com/JamesIves/github-pages-deploy-action)
-  commits `dist/` to the root of `gh-pages`.
+  commits `dist/` to the root of `gh-pages`. To deploy by hand, name the
+  repository, because `gh` can resolve a fork to its upstream:
+
+  ```sh
+  gh workflow run deploy.yml -R dzackgarza/reading-list --ref main
+  ```
 - **`preview.yml`**: on `pull_request` `opened`, `reopened`, `synchronize` and
   `closed`: builds with a preview base path and hands `dist/` to
   [`rossjrw/pr-preview-action`](https://github.com/rossjrw/pr-preview-action),
@@ -34,7 +39,7 @@ PR #12 closed ─────► │  pr-preview/pr-12/  removed                
   deploying to production:
 
   ```sh
-  gh workflow run preview.yml --ref main -f pr_number=12 -f head_sha="$reviewed_head_sha"
+  gh workflow run preview.yml -R dzackgarza/reading-list --ref main -f pr_number=12 -f head_sha="$reviewed_head_sha"
   ```
 
   The manual run resolves a same-repository PR at the supplied head. If it is
