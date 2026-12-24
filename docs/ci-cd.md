@@ -29,6 +29,10 @@ PR #12 closed ─────► │  pr-preview/pr-12/  removed                
   ```sh
   gh workflow run deploy.yml -R dzackgarza/reading-list --ref main
   ```
+
+  GitHub disables push and pull-request workflows on a new fork, although
+  manual runs still work and the API reports the workflows as active. The
+  owner enables them once, with the button on the repository's Actions page.
 - **`preview.yml`**: on `pull_request` `opened`, `reopened`, `synchronize` and
   `closed`: builds with a preview base path and hands `dist/` to
   [`rossjrw/pr-preview-action`](https://github.com/rossjrw/pr-preview-action),
