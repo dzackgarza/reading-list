@@ -11,15 +11,15 @@ export const formats = {
 
 export const topics = [
   'Algebra', 'Algebraic geometry', 'Algebraic topology', 'Analysis', 'Arithmetic geometry',
-  'Automorphic forms', 'Automorphisms', 'Category theory', 'Class field theory',
+  'Automorphic forms', 'Automorphisms', 'Birational geometry', 'Category theory', 'Class field theory',
   'Combinatorics', 'Commutative algebra', 'Complex algebraic geometry', 'Complex analysis',
   'Computational mathematics', 'Derived categories', 'Differential geometry', 'Dynamics',
   'Elliptic fibrations', 'Formalization', 'Functional analysis', 'Geometric analysis',
   'Geometric topology', 'Group theory', 'Hodge theory', 'Homological algebra',
   'Homotopy theory', 'K3 surfaces', 'Lattices', 'Lean', 'Logic', 'Mathematical physics',
   'Measure theory', 'Mirror symmetry', 'Moduli spaces', 'Number theory', 'PDE',
-  'Probability', 'Representation theory', 'Riemannian geometry', 'Set theory',
+  'Probability', 'Projective geometry', 'Representation theory', 'Riemannian geometry', 'Set theory',
   'Stochastic processes', 'Symplectic geometry', 'Type theory',
   'Coble surfaces', 'Enriques surfaces', 'Discriminant forms', 'Flat geometry',
-  'Perfectoid spaces', 'Ricci flow', 'Topos theory', 'Translation surfaces',
+  'Perfectoid spaces', 'Ricci flow', 'Topos theory', 'Translation surfaces', 'Vertex algebras',
 ] as const;
