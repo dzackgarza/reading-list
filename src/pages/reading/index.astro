@@ -186,7 +186,10 @@ const available = [...new Set(entries.map(entry => entry.data.format))].sort();
     if (!search.hidden) query.focus();
   });
   search.addEventListener('keydown', event => {
-    if (compact.matches && (event.key === 'Escape' || (event.key === 'Enter' && event.target === query))) {
+    if (!compact.matches || event.isComposing) return;
+    if (event.key === 'Escape' || (event.key === 'Enter' && event.target === query)) {
+      event.preventDefault();
+      if (!empty.hidden) return;
       setSearch(false);
       toggle.focus();
       window.scrollTo(0, 0);
