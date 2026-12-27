@@ -39,7 +39,7 @@ Try searching for Schramm. Select Probability, then clear the text. Other probab
 
 ## Short windows
 
-At tile height, lead with one complete citation. Keep the rosette, search and work selector in a single line. The rosette opens the full index. The title opens the notes. Give the annotation the rest of the window and let it scroll. Use the same archive rows, search, order and MathJax as the full index. Preserve the selected work as the window changes size.
+At tile height, lead with one complete citation. Keep the rosette, search and work selector in a single line. Reserve space for the work selector so the search button stays in place as matches change. The rosette opens the full index. The title opens the notes. Give the annotation the rest of the window and let it scroll. Use the same archive rows, search, order and MathJax as the full index. Preserve the selected work as the window changes size.
 
 Check the first citation and a long title at 303 × 333 and 198 × 215 pixels. At 64 × 64, show a link to the collection with the work count. Compare the embedded view on dark paper with the ordinary index at 390 and 1280 pixels.
 
