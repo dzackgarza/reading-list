@@ -272,14 +272,69 @@ def exercise_late_mathjax(browser, url):
     page.close()
 
 
-def test_late_mathjax():
+@contextmanager
+def archive_fixture(rows):
     with tempfile.TemporaryDirectory() as folder, sync_playwright() as playwright:
         root = Path(folder)
-        fixture = build_fixture(PROJECT, root / "fixture", fixtures()[:SIZE + 1])
+        fixture = build_fixture(PROJECT, root / "fixture", rows)
         with serving(fixture, root / "server") as url:
             browser = playwright.chromium.launch()
-            exercise_late_mathjax(browser, url)
-            browser.close()
+            try:
+                yield browser, url
+            finally:
+                browser.close()
+
+
+def test_late_mathjax():
+    with archive_fixture(fixtures()[:SIZE + 1]) as (browser, url):
+        exercise_late_mathjax(browser, url)
+
+
+def exercise_compact_archive(browser, url):
+    page = browser.new_page(viewport={"width": 303, "height": 333})
+    page.set_content(f'<style>body{{margin:0}}iframe{{display:block;width:100vw;height:100vh;border:none}}</style>'
+                     f'<iframe name="archive" src="{url}/reading/"></iframe>')
+    archive = page.frame(name="archive")
+    card = archive.locator("#works article")
+    expect(card).to_have_count(1)
+    expect(archive.locator("search")).to_be_hidden()
+    expect(card.locator("h2")).to_be_in_viewport()
+    first = ids(archive)
+    archive.locator("#next").click()
+    second = ids(archive)
+    assert second != first
+    for width, height in [(198, 215), (180, 240), (320, 160), (303, 333)]:
+        page.set_viewport_size({"width": width, "height": height})
+        expect(card.locator("h2")).to_be_in_viewport()
+        assert ids(archive) == second
+        assert archive.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        archive.get_by_role("button", name="Search and filter").click()
+        expect(archive.locator("search input")).to_be_focused()
+        assert archive.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        archive.locator("search input").press("Escape")
+    archive.locator("[name=page]").select_option("22")
+    chosen = ids(archive)
+    page.set_viewport_size({"width": 1280, "height": 800})
+    expect(archive.locator("search")).to_be_visible()
+    expect(archive.locator("[name=page]")).to_have_value("2")
+    assert chosen[0] in ids(archive)
+    page.set_viewport_size({"width": 303, "height": 333})
+    expect(card).to_have_count(1)
+    assert ids(archive) == chosen
+    archive.get_by_role("button", name="Search and filter").click()
+    archive.locator("search input").fill("nonexistent work")
+    expect(archive.locator("#empty")).to_be_visible()
+    archive.locator("search button").click()
+    assert ids(archive) == first
+    page.set_viewport_size({"width": 64, "height": 64})
+    expect(archive.get_by_role("link", name="Open full reading list")).to_be_in_viewport()
+    assert archive.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.close()
+
+
+def test_compact_archive():
+    with archive_fixture(fixtures()) as (browser, url):
+        exercise_compact_archive(browser, url)
 
 
 def exercise_published(browser, url, screenshots):
@@ -335,6 +390,7 @@ def main():
                 exercise_published(browser, url, args.screenshots)
             with serving(fixture, work / "fixture-server") as url:
                 exercise_late_mathjax(browser, url)
+                exercise_compact_archive(browser, url)
                 current = exercise_fixture(browser, url, rows)
             if baseline:
                 with serving(baseline, work / "baseline-server") as url:

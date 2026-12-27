@@ -4,6 +4,7 @@ import ReadingEntryCard from '../../components/ReadingEntryCard.astro';
 import { getReadingEntries } from '../../utils/reading';
 import { archiveRow } from '../../utils/reading-archive';
 import { formats } from '../../data/catalogue';
+import { withBase } from '../../utils/base';
 
 const entries = await getReadingEntries();
 const subjects = [...new Set(entries.flatMap(entry => entry.data.tags))].sort((a, b) => a.localeCompare(b));
@@ -12,10 +13,20 @@ const available = [...new Set(entries.map(entry => entry.data.format))].sort();
 
 <BaseLayout title="Reading list">
   <div class="index-heading">
-    <h1>Reading list</h1>
+    <a class="archive-open" href={withBase('/reading/')} target="_blank" rel="noopener" aria-label="Open full reading list" title="Open full reading list">
+      <img alt="" width="26" height="26" src={withBase('/favicon.svg')} />
+      <span>{entries.length}</span>
+    </a>
+    <h1>Reading<span> list</span></h1>
     <output class="label" aria-live="polite">{entries.length} works</output>
+    <button class="archive-search" aria-label="Search and filter" aria-expanded="false" aria-controls="filters">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <circle cx="10.5" cy="10.5" r="7" /><path d="m16 16 5 5" />
+        <path d="m5 12 5 5 9-10" />
+      </svg>
+    </button>
   </div>
-  <search>
+  <search id="filters">
     <label>
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
         <circle cx="10" cy="10" r="7" /><path d="m15 15 7 7" />
@@ -47,16 +58,21 @@ const available = [...new Set(entries.map(entry => entry.data.format))].sort();
   </div>
   {!entries.length && <p>No entries yet.</p>}
   <nav hidden aria-label="Reading list pages">
-    <button id="previous">← Previous</button>
-    <label>Page <select name="page" aria-label="Page"></select></label>
-    <button id="next">Next →</button>
+    <button id="previous" aria-label="Previous"><span>← Previous</span></button>
+    <label><span>Page</span> <select name="page" aria-label="Page"></select></label>
+    <button id="next" aria-label="Next"><span>Next →</span></button>
   </nav>
 </BaseLayout>
 
 <script>
   import { matchingArchiveRows, type ArchiveRow } from '../../utils/reading-archive';
 
-  const size = 20;
+  const pageSize = 20;
+  const compact = matchMedia('(max-width: 48rem) and (max-height: 30rem), (max-width: 22rem) and (max-height: 38rem)');
+  const heading = document.querySelector<HTMLElement>('.index-heading')!;
+  const archiveLink = heading.querySelector<HTMLAnchorElement>('.archive-open')!;
+  const toggle = heading.querySelector<HTMLButtonElement>('.archive-search')!;
+  const search = document.querySelector('search')!;
   const query = document.querySelector<HTMLInputElement>('search input')!;
   const subject = document.querySelector<HTMLSelectElement>('[name=subject]')!;
   const format = document.querySelector<HTMLSelectElement>('[name=format]')!;
@@ -76,18 +92,28 @@ const available = [...new Set(entries.map(entry => entry.data.format))].sort();
     return record;
   });
   const controls = { q: query, subject, format, sort: order };
+  const placeholder = query.placeholder;
   const initial = new URLSearchParams(location.search);
   for (const [key, control] of Object.entries(controls)) control.value = initial.get(key) ?? '';
-  let current = 1;
   let matches = rows;
+  let size = pageSize;
+  let selected = 0;
 
-  function display(requested: number) {
+  function display(index: number) {
+    selected = Math.max(0, Math.min(index, matches.length - 1));
     const pages = Math.ceil(matches.length / size);
-    current = Math.max(1, Math.min(pages, Math.trunc(requested) || 1));
+    const current = Math.floor(selected / size) + 1;
     const start = (current - 1) * size;
     const visible = matches.slice(start, start + size);
     list.replaceChildren(...visible.map(item => cards.get(item.id)!));
-    const range = pages > 1 ? `${start + 1}–${start + visible.length} of ` : '';
+    const math = window.MathJax;
+    if (math?.startup?.promise) {
+      math.startup.promise = math.startup.promise
+        .then(() => math.typesetPromise([list]))
+        .catch(error => console.error('Could not typeset the reading list', error));
+    }
+    const end = size === 1 ? '' : '–' + (start + visible.length);
+    const range = pages > 1 ? `${start + 1}${end} of ` : '';
     count.value = range + (matches.length === 1 ? '1 work' : matches.length + ' works');
     pager.hidden = pages < 2;
     previous.disabled = current === 1;
@@ -98,12 +124,17 @@ const available = [...new Set(entries.map(entry => entry.data.format))].sort();
       if (control.value) url.searchParams.set(key, control.value);
       else url.searchParams.delete(key);
     }
-    if (current > 1) url.searchParams.set('page', String(current));
+    const archivePage = Math.floor(selected / pageSize) + 1;
+    if (archivePage > 1) url.searchParams.set('page', String(archivePage));
     else url.searchParams.delete('page');
+    if (compact.matches && visible.length) url.searchParams.set('work', visible[0].id);
+    else url.searchParams.delete('work');
+    archiveLink.href = url.href;
+    archiveLink.querySelector('span')!.textContent = String(matches.length);
     history.replaceState(history.state, '', url);
   }
 
-  function filter(requested = 1) {
+  function filter(offset = 0, work?: string | null) {
     matches = matchingArchiveRows(rows, {
       query: query.value,
       subject: subject.value,
@@ -111,17 +142,56 @@ const available = [...new Set(entries.map(entry => entry.data.format))].sort();
       sort: order.value,
     });
     clear.hidden = !Object.values(controls).some(control => control.value);
+    toggle.classList.toggle('has-filters', !clear.hidden);
     empty.hidden = matches.length > 0 || rows.length === 0;
     const pages = Math.ceil(matches.length / size);
-    page.replaceChildren(...Array.from({ length: pages }, (_, i) => new Option(`${i+1} of ${pages}`, String(i+1))));
-    display(requested);
+    const separator = compact.matches ? ' / ' : ' of ';
+    page.replaceChildren(...Array.from({ length: pages }, (_, i) => new Option(`${i + 1}${separator}${pages}`, String(i + 1))));
+    const index = work ? matches.findIndex(item => item.id === work) : -1;
+    display(index < 0 ? offset : index);
+  }
+
+  function setSearch(expanded: boolean) {
+    const show = expanded || !empty.hidden;
+    toggle.setAttribute('aria-expanded', String(show));
+    toggle.setAttribute('aria-label', show ? 'Show results' : 'Search and filter');
+    search.hidden = compact.matches && !show;
+  }
+
+  function layout(offset: number, work?: string | null) {
+    document.documentElement.classList.toggle('is-compact', compact.matches);
+    size = compact.matches ? 1 : pageSize;
+    query.placeholder = compact.matches ? 'Search works' : placeholder;
+    if (compact.matches) heading.append(pager);
+    else list.after(pager);
+    filter(offset, work);
+    setSearch(search.contains(document.activeElement));
+    if (compact.matches) window.scrollTo(0, 0);
+    else if (matches[selected] && selected % size !== 0) {
+      cards.get(matches[selected].id)!.scrollIntoView();
+    }
   }
 
   function jump(target: number) {
-    display(target);
-    document.querySelector('search')!.scrollIntoView();
+    display((target - 1) * size);
+    if (compact.matches) {
+      setSearch(false);
+      window.scrollTo(0, 0);
+    } else search.scrollIntoView();
   }
 
+  toggle.addEventListener('click', () => {
+    setSearch(search.hidden);
+    window.scrollTo(0, 0);
+    if (!search.hidden) query.focus();
+  });
+  search.addEventListener('keydown', event => {
+    if (compact.matches && (event.key === 'Escape' || (event.key === 'Enter' && event.target === query))) {
+      setSearch(false);
+      toggle.focus();
+      window.scrollTo(0, 0);
+    }
+  });
   query.addEventListener('input', () => filter());
   for (const control of [subject, format, order]) control.addEventListener('change', () => filter());
   clear.addEventListener('click', () => {
@@ -129,14 +199,15 @@ const available = [...new Set(entries.map(entry => entry.data.format))].sort();
     filter();
     query.focus();
   });
-  previous.addEventListener('click', () => jump(current - 1));
-  next.addEventListener('click', () => jump(current + 1));
+  previous.addEventListener('click', () => jump(Number(page.value) - 1));
+  next.addEventListener('click', () => jump(Number(page.value) + 1));
   page.addEventListener('change', () => jump(Number(page.value)));
-  filter(Number(initial.get('page')));
+  compact.addEventListener('change', () => layout(selected));
+  layout(((Math.trunc(Number(initial.get('page'))) || 1) - 1) * pageSize, initial.get('work'));
 </script>
 
 <style>
-  search, nav:not([hidden]), label, .catalogue-options { display: flex; align-items: center; gap: .7rem; }
+  search:not([hidden]), nav:not([hidden]), label, .catalogue-options { display: flex; align-items: center; gap: .7rem; }
   search { flex-wrap: wrap; padding-block: .7rem; border-block: 1px solid var(--color-text-muted); }
   search label { flex: 1 1 17rem; min-width: 0; color: var(--color-primary); }
   input, select, button { font: .93rem var(--sans); background: var(--paper); color: var(--ink); border: none; padding: .5rem 0; }
@@ -150,11 +221,115 @@ const available = [...new Set(entries.map(entry => entry.data.format))].sort();
   .catalogue-options { flex: 1 1 33rem; justify-content: space-between; min-width: 0; }
   nav { padding-top: 1.25rem; justify-content: space-between; }
   @media (max-width: 42rem) {
-    search { display: grid; grid-template-columns: 1fr 1fr; }
+    search:not([hidden]) { display: grid; grid-template-columns: 1fr 1fr; }
     search label { grid-column: 1 / -1; }
     .catalogue-options { display: contents; }
     [name=sort] { grid-column: 1; }
     button, nav, nav select { font-size: .82rem; }
     search button { grid-column: 2; grid-row: 3; justify-self: end; }
+  }
+  .archive-open, .archive-open span, .archive-search { display: none; }
+  :global(.is-compact) .index-heading {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: .4rem;
+    margin: 0;
+    padding: .3rem 0;
+    background: var(--paper);
+    border-bottom: 3px double var(--color-border);
+  }
+  :global(.is-compact) .archive-open { display: grid; justify-items: center; align-items: center; text-decoration: none; }
+  :global(.is-embedded) .archive-open img { filter: brightness(2.4) saturate(.65); }
+  :global(.is-compact) h1 { font: italic 1.06rem var(--book); white-space: nowrap; letter-spacing: -.02em; }
+  :global(.is-compact) output {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  :global(.is-compact) .index-heading button {
+    display: grid;
+    place-items: center;
+    background: transparent;
+    color: var(--ink);
+    width: 2rem;
+    height: 2.2rem;
+    padding: 0;
+    border-radius: .45rem;
+  }
+  :global(.is-compact) .index-heading button:enabled:is(:hover, :focus-visible, .has-filters) {
+    background: var(--color-bg-alt);
+    color: var(--color-primary);
+  }
+  .archive-search { margin-left: auto; }
+  .archive-search svg { width: 1.1rem; }
+  .archive-search[aria-expanded="true"] svg > :not(:last-child),
+  .archive-search[aria-expanded="false"] path:last-child { display: none; }
+  :global(.is-compact) nav:not([hidden]) { padding: 0; gap: 0; }
+  :global(.is-compact) nav span { display: none; }
+  :global(.is-compact) nav select {
+    -webkit-appearance: none;
+    appearance: none;
+    text-align: center;
+    text-align-last: center;
+    font-variant-numeric: tabular-nums;
+    font-size: .78rem;
+    font-weight: 500;
+    padding-inline: .15rem;
+  }
+  :global(.is-compact) nav button::after {
+    content: "";
+    width: .42rem;
+    height: .42rem;
+    border: solid currentColor;
+    border-width: 1.6px 1.6px 0 0;
+    transform: rotate(45deg);
+  }
+  :global(.is-compact) #previous::after { transform: rotate(-135deg); }
+  :global(.is-compact) search { gap: .4rem .7rem; border-top: 0; border-color: var(--color-border); }
+  :global(.is-compact) search input { padding: .5rem; border-radius: .35rem; background: var(--color-bg-alt); }
+  :global(.is-compact) search input:focus-visible { outline-width: 1px; outline-offset: 0; }
+  :global(.is-compact) search :is(select, button) { font-size: .8rem; }
+  :global(.is-compact) search label svg { display: none; }
+  :global(.is-compact) #empty { font: 1.07rem var(--book); }
+  :global(.is-compact) #works::after {
+    content: "";
+    display: block;
+    position: sticky;
+    bottom: 0;
+    height: 1rem;
+    margin-top: -1rem;
+    pointer-events: none;
+    background: linear-gradient(transparent, var(--paper));
+  }
+  @media (max-width: 21rem) {
+    :global(.is-compact) h1 span { display: none; }
+  }
+  @media (max-height: 12rem) {
+    :global(.is-compact) .index-heading { padding-block: 0; }
+    :global(.is-compact) search { padding-block: .4rem; row-gap: .25rem; }
+  }
+  @media (max-width: 17rem) {
+    :global(.is-compact) h1 { position: absolute; clip-path: inset(50%); width: 1px; overflow: hidden; }
+    :global(.is-compact) .index-heading { gap: .125rem; }
+    :global(.is-compact) .archive-open img { width: 22px; height: 22px; }
+    :global(.is-compact) search:not([hidden]) { display: flex; flex-flow: column nowrap; align-items: stretch; gap: .2rem; }
+    :global(.is-compact) search :is(label, select, input) { width: 100%; min-width: 0; }
+    :global(.is-compact) search label { flex: none; }
+    :global(.is-compact) search button { order: 1; text-align: left; }
+    :global(.is-compact) .index-heading button { width: 1.75rem; }
+    :global(.is-compact) nav select { font-size: .72rem; }
+  }
+  @media (max-width: 10.5rem), (max-height: 7rem) {
+    :global(.is-compact) .index-heading { height: 100dvh; justify-content: center; padding: 0; border: none; }
+    :global(.is-compact) .index-heading :is(nav, h1, button), :global(.is-compact) #works,
+    :global(.is-compact) #empty, :global(.is-compact) search { display: none; }
+    :global(.is-compact) .archive-open { width: 100%; height: 100%; align-content: center; gap: .2rem; }
+    :global(.is-compact) .archive-open img { width: 30px; height: 30px; }
+    :global(.is-compact) .archive-open span { display: block; font: 500 .8rem var(--sans); }
   }
 </style>

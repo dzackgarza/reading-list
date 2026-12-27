@@ -52,6 +52,7 @@ const noindex = !site.indexable || Boolean(prNumber);
 		<meta name="twitter:description" content={description} />
 		<meta name="twitter:image" content={ogImageURL} />
 		<script is:inline>
+			if (window.self !== window.top) document.documentElement.classList.add('is-embedded')
 			window.MathJax = {
 				tex: {
 					inlineMath: [['$', '$'], ['\\(', '\\)']],
@@ -59,7 +60,7 @@ const noindex = !site.indexable || Boolean(prNumber);
 				}
 			}
 		</script>
-		<script is:inline defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+		<script is:inline async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
 	</head>
 	<body>
 		<a class="skip-link" href="#main">Skip to content</a>
@@ -100,6 +101,23 @@ const noindex = !site.indexable || Boolean(prNumber);
 		--book: Georgia, 'FreeSerif', 'Times New Roman', serif;
 		--sans: Inter, system-ui, sans-serif;
 	}
+	:root.is-embedded {
+		color-scheme: dark;
+		--paper: #131820;
+		--ink: #f5f1e8;
+		--color-primary: #94dcca;
+		--color-text-muted: #b7c2cc;
+		--color-border: #35404c;
+		--color-bg-alt: #1e2732;
+		--accent: #efba86;
+	}
+	.is-embedded .masthead img { filter: brightness(2.4) saturate(.65); }
+	:root.is-compact { --book: Georgia, 'Noto Serif', 'FreeSerif', 'Times New Roman', serif; }
+	.is-compact .masthead, .is-compact footer { display: none; }
+	.is-compact main.wrap { width: min(100% - 2 * clamp(.625rem, 5vw, 1.5rem), 40rem); }
+	.is-compact mjx-container[jax="SVG"] > svg { max-width: 100%; height: auto; }
+	.is-compact .reading-entry { scroll-margin-top: 3.3rem; }
+	.is-compact .skip-link:focus { z-index: 2; }
 	* { box-sizing: border-box; }
 	body { margin: 0; color: var(--ink); background: var(--paper); font: 1rem/1.55 var(--sans); }
 	.wrap { width: min(88%, 64rem); margin-inline: auto; }

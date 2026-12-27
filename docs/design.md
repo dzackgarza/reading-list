@@ -37,6 +37,12 @@ Use the entries’ tags for the subject options. Start at “All subjects”. Sh
 
 Try searching for Schramm. Select Probability, then clear the text. Other probability papers can now appear beside Schramm’s. Open his title for the full citation, date added, reading notes and source link. Browser Back restores the subject, search text and scroll position. The direct source link on the list lets the reader skip the detail page.
 
+## Short windows
+
+At tile height, lead with one complete citation. Keep the rosette, search and work selector in a single line. The rosette opens the full index. The title opens the notes. Give the annotation the rest of the window and let it scroll. Use the same archive rows, search, order and MathJax as the full index. Preserve the selected work as the window changes size.
+
+Check the first citation and a long title at 303 × 333 and 198 × 215 pixels. At 64 × 64, show a link to the collection with the work count. Compare the embedded view on dark paper with the ordinary index at 390 and 1280 pixels.
+
 ## Judging a change
 
 Verify the actual site with the complete collection. On the home page, follow the link to the index. Check the initial count against the published entries. Try the Schramm example, a query with no matches and a reset. Open a title partway down the list and return with Back. Check that the same entry is in view with the previous filters. Follow a publication link and compare its destination with the entry’s URL.

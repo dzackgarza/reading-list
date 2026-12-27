@@ -122,6 +122,14 @@ initializes: otherwise typesetting can remove TeX delimiters from its scraped
 title before the archive reads it. The refactored archive searches the original
 bibliographic text independently of MathJax timing.
 
+For focused checks with Playwright Chromium installed, use
+`just test-archive compact_archive` for the short window and
+`just test-archive late_mathjax` for formulas on subsequent pages.
+The compact index shows one existing card at a time. Its `work` parameter
+identifies that record, while `page` still addresses groups of twenty.
+Open the index in a frame to check the dark palette and resize the frame
+with a work selected. See [Short windows](design.md#short-windows).
+
 ## Styling
 
 Use [The annotated index](design.md) for the visual direction, browsing
