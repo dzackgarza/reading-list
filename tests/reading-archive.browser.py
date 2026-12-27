@@ -15,7 +15,7 @@ import tempfile
 from threading import Thread
 from urllib.parse import parse_qs, urlsplit
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 PROJECT = Path(__file__).resolve().parents[1]
 BASE = "/reading-list"
@@ -254,6 +254,34 @@ def exercise_fixture(browser, url, rows, *, fixed=True):
     return results
 
 
+def exercise_late_mathjax(browser, url):
+    """Load the real typesetter after paging has detached the other cards."""
+    page = browser.new_page()
+    mathjax = "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"
+    page.route(mathjax, lambda route: route.fulfill(content_type="application/javascript", body=""))
+    page.goto(url + "/reading/")
+    expect(page.locator("#works article")).to_have_count(SIZE)
+    page.add_script_tag(url=mathjax + "?after-archive=1")
+    page.evaluate("MathJax.startup.promise.then(() => true)")
+    formula = page.locator("#works article").first.locator("p mjx-container svg")
+    expect(formula).to_be_visible()
+    page.locator("#next").click()
+    expect(formula, "A newly displayed recommendation must typeset its formula").to_be_visible()
+    page.locator("#previous").click()
+    expect(formula).to_have_count(1)
+    page.close()
+
+
+def test_late_mathjax():
+    with tempfile.TemporaryDirectory() as folder, sync_playwright() as playwright:
+        root = Path(folder)
+        fixture = build_fixture(PROJECT, root / "fixture", fixtures()[:SIZE + 1])
+        with serving(fixture, root / "server") as url:
+            browser = playwright.chromium.launch()
+            exercise_late_mathjax(browser, url)
+            browser.close()
+
+
 def exercise_published(browser, url, screenshots):
     for width in (1280, 390):
         page = browser.new_page(viewport={"width": width, "height": 900})
@@ -306,6 +334,7 @@ def main():
             with serving(PROJECT / "dist", work / "published-server") as url:
                 exercise_published(browser, url, args.screenshots)
             with serving(fixture, work / "fixture-server") as url:
+                exercise_late_mathjax(browser, url)
                 current = exercise_fixture(browser, url, rows)
             if baseline:
                 with serving(baseline, work / "baseline-server") as url:
