@@ -321,6 +321,14 @@ def exercise_compact_archive(browser, url):
     page.set_viewport_size({"width": 303, "height": 333})
     expect(card).to_have_count(1)
     assert ids(archive) == chosen
+    title = json.loads(card.get_attribute("data-archive"))["title"]
+    for key in ("Enter", "Escape"):
+        archive.get_by_role("button", name="Search and filter").click()
+        archive.locator("search input").fill(title)
+        archive.locator("search input").press(key)
+        assert archive.locator("search").is_hidden(), f"{key} reopened the search controls"
+        assert archive.locator("search input").input_value() == title
+        assert chosen[0] in ids(archive)
     archive.get_by_role("button", name="Search and filter").click()
     archive.locator("search input").fill("nonexistent work")
     expect(archive.locator("#empty")).to_be_visible()
