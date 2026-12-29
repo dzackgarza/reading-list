@@ -1,0 +1,67 @@
+{
+  "schema_version": "speckit.plan.v1",
+  "feature": "001-annotated-index",
+  "title": "Reading list",
+  "issue": null,
+  "workflow": "owner-sdd",
+  "requirements": [],
+  "milestones": [
+    {
+      "id": "v1.0",
+      "title": "Reading list",
+      "deliverable": "Reading list",
+      "inspect": "see plan.md",
+      "acceptance_cmd": "just test",
+      "budget_hours": 2
+    }
+  ],
+  "units": [
+    {
+      "id": "U01",
+      "milestone_id": "v1.0",
+      "paths": [
+        "src/layouts/BaseLayout.astro",
+        "src/pages/index.astro",
+        "src/pages/reading/*.astro",
+        "src/components/*.astro",
+        "src/data/nav.ts",
+        "public/favicon.svg"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T001"
+      ]
+    },
+    {
+      "id": "U02",
+      "milestone_id": "v1.0",
+      "paths": [
+        "docs/developer-guide.md"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T002"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "T001",
+      "description": "Apply [the annotated index](../../docs/design.md) to the home page, full collection and details using the shared Astro layout and entry component. Preserve the date added as compact metadata. Implement search, subjects, count, reset and return navigation. Verify the deployed views and publication links using the [plan](plan.md).",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    },
+    {
+      "id": "T002",
+      "description": "Reconcile the banner and reading entry instructions with their component inputs (R1 and R2).",
+      "prerequisites": [],
+      "requirements": [],
+      "acceptance": "see spec.md and plan.md",
+      "expected_evidence": "verification output"
+    }
+  ]
+}
